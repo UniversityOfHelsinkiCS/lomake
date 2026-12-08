@@ -28,7 +28,7 @@ export default function SearchInput({ placeholder, setSearchValue }: SearchAutoc
           ),
         },
       }}
-      style={{ width: 350 }}
+      style={{ minWidth: '300px' }}
     />
   )
 }
