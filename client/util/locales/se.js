@@ -495,25 +495,6 @@ export default {
     role: 'Huvudroll',
     selectForm: 'Välj ett formulär',
     openForms: 'Sista dagarna för att fylla i öppna formulär',
-    tempAccess: 'Rättighetsförvaltning',
-    tempAccessMangement: 'Hantering av tillfälliga rättigheter',
-    tempAccessInfo1:
-      'Vid behov kan användaren beviljas tillfällig läs- eller skrivbehörighet till ett specifikt utbildningsprogram.',
-    tempAccessInfo2:
-      'Förmånstagaren måste TIDIGARE ha REGISTRERAD sig på blanketten. Ett e-postmeddelande om beviljandet av rättigheten skickas till chefen för det aktuella utbildningsprogrammet.',
-    tempAccessNote:
-      'Denna funktion är endast avsedd för exceptionella situationer. IAM-grupper ska i första hand användas för att distribuera rättigheter.',
-    receiverEmail: 'Bidragstagarens e-postadress helsinki.fi',
-    accessProgramme: 'Det utbildningsprogram som rättigheterna tillerkänns',
-    endOfAccess: 'Användningsrättens utgångsdatum',
-    kojoEmail: 'E-postadress till chefen för utbildningsprogrammet',
-    writingRight: 'Skrivtillstånd',
-    giveWritingRights: 'Ge skrivbehörighet',
-    saveRight: 'Spara rätt',
-    tempAccesses: 'Beviljas tillfälliga rättigheter',
-    expired: 'Visa har löpt ut',
-    endsIn: 'Slut',
-    confirm: 'Ta bort användaren {{firstname}} {{lastname}}s tillfälliga åtkomst till programmet {{progName}}?',
   },
 
   tracking: 'Planering och uppföljning',

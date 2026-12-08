@@ -1,9 +1,7 @@
 /* eslint-disable @typescript-eslint/require-await */
-import { Op } from 'sequelize'
 import logger from '../util/logger.js'
 import lastRestart from '../util/lastRestart.js'
 import { isAdmin } from '../util/common.js'
-import sendNewTempAccessNotification from './mailController.js'
 import User from '../models/user.js'
 
 const { getLastRestart } = lastRestart
@@ -43,15 +41,18 @@ const getLogoutUrl = async (req, res) => {
     if (logoutUrl) {
       return res
         .status(200)
+        .set('Cache-Control', 'no-store')
         .send({ logoutUrl: `${logoutUrl}?return=${returnUrl ?? ''}` })
         .end()
     }
     return res
       .status(200)
-      .send({ logoutUrl: returnUrl ?? '' })
+      .set('Cache-Control', 'no-store')
+      .send({ logoutUrl: returnUrl || '' })
       .end()
   } catch (error) {
-    return res.status(500).json({ message: 'Error with logout', error })
+    logger.error(`Logout: ${error}`)
+    return res.status(500).json({ message: `Error with logout ${error}` })
   }
 }
 
@@ -79,96 +80,4 @@ const getProgrammesUsers = async (req, res) => {
   }
 }
 
-const saveTempAccess = async (req, res) => {
-  try {
-    const newAccess = req.body
-    const email = newAccess.email.toLowerCase()
-
-    const user = await User.findOne({
-      where: {
-        email: {
-          [Op.iLike]: email,
-        },
-      },
-    })
-
-    if (!user) return res.status(400).json({ error: 'user not found' })
-
-    const temps = user.tempAccess
-    let brandNew = false
-    let toUpdate = []
-
-    const oldAccess = temps.find(access => access.programme === newAccess.programme)
-    if (oldAccess) {
-      toUpdate = temps.map(t => {
-        if (t.programme === newAccess.programme) {
-          return {
-            ...t,
-            endDate: newAccess.endDate,
-            writingRights: newAccess.writingRights,
-            lastEditor: newAccess.givenBy,
-            editedAt: new Date(),
-          }
-        }
-        return t
-      })
-    } else {
-      brandNew = true
-      toUpdate = [
-        ...temps,
-        {
-          programme: newAccess.programme,
-          createdAt: new Date(),
-          endDate: newAccess.endDate,
-          writingRights: newAccess.writingRights,
-          lastEditor: newAccess.givenBy,
-          editedAt: new Date(),
-        },
-      ]
-    }
-
-    const updatedUser = await user.update({ tempAccess: toUpdate })
-
-    if (updatedUser) {
-      if (brandNew) {
-        await sendNewTempAccessNotification(
-          `${user.firstname} ${user.lastname}`,
-          newAccess.progNames,
-          newAccess.kojoEmail
-        )
-      }
-      return res.status(200).json(updatedUser)
-    }
-    return res.status({})
-  } catch (e) {
-    logger.error(e.message)
-    return res.status(500).json({ error: 'Database error' })
-  }
-}
-
-const deleteTempAccess = async (req, res) => {
-  try {
-    const user = await User.findOne({
-      where: {
-        uid: req.params.uid,
-      },
-    })
-
-    const temps = user.tempAccess
-    const toUpdate = temps.filter(t => t.programme !== req.params.programme)
-
-    const updatedUser = await user.update({ tempAccess: toUpdate })
-    if (updatedUser) {
-      logger.info(
-        `Temporary access of user ${user.uid} to programme ${req.params.programme} was deleted by ${req.user.firstname} ${req.user.lastname}`
-      )
-      return res.status(200).json(updatedUser)
-    }
-    return res.status({})
-  } catch (e) {
-    logger.error(e.message)
-    return res.status(500).json({ error: 'Database error' })
-  }
-}
-
-export default { getCurrentUser, getLogoutUrl, getAllUsers, getProgrammesUsers, saveTempAccess, deleteTempAccess }
+export default { getCurrentUser, getLogoutUrl, getAllUsers, getProgrammesUsers }

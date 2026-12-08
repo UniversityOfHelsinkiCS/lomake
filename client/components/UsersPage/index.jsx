@@ -10,7 +10,6 @@ import IamTable from './IamTable'
 import DeadlineInfo from './DeadlineInfo'
 import DeadlineSetting from './DeadlineSetting'
 import UpdateStudyprogrammes from './UpdateStudyprogrammes'
-import TempAccess from './TempAccess'
 import Debug from './Debug'
 import KeyData from './KeyData'
 
@@ -32,7 +31,6 @@ const UsersPage = () => {
     { menuItem: t('users:users'), render: () => <UserTable /> },
     { menuItem: t('users:iams'), render: () => <IamTable /> },
     { menuItem: t('users:deadline'), render: () => <DeadlineInfo /> },
-    { menuItem: t('users:tempAccess'), render: () => <TempAccess /> },
   ]
 
   if (isSuperAdmin(user)) {

@@ -501,29 +501,6 @@ export default {
     lastLogin: 'Last login',
     specialGroup: 'Access groups',
     role: 'Main role',
-
-    tempAccess: 'Manage accesses',
-    tempAccessMangement: 'Manage temporary accesses',
-    tempAccessInfo1: `
-      If necessary, an user can be given temporary reading and writing rights to certain programmes.
-    `,
-    tempAccessInfo2: `
-      The recipient of the temporary right must have LOGGED IN PREVIOUSLY to the form.
-      Upon saving, the director of the chosen programme will be sent a notification email.
-    `,
-    tempAccessNote:
-      'This feature is meant only for exceptional situations. Rights should be primarily managed via IAM groups.',
-    receiverEmail: 'Helsinki.fi-email of the access recipient',
-    accessProgramme: 'Programme to give access to',
-    endOfAccess: 'Last day of access',
-    kojoEmail: 'Programme director email',
-    giveWritingRights: 'Give writing rights',
-    saveRight: 'Save access right',
-    tempAccesses: 'Temporary accesses',
-    expired: 'Show expired',
-    writingRight: 'Writing right',
-    endsIn: 'Until',
-    confirm: 'Delete temporary access right of {{firstname}} {{lastname}} to programme {{progName}}?',
     openForms: 'The last dates for filling in open forms',
     uploadKeydata: 'Upload key figures',
   },

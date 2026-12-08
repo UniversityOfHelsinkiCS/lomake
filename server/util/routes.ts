@@ -24,6 +24,7 @@ import {
   requireRead,
   requireEmployee,
 } from '../middleware/accessControlMiddleware.js'
+import { inProduction } from '../util/common.js'
 import { getJoryMapFromJami, getOrganisationData } from './jami.js'
 
 const router = Router()
@@ -74,8 +75,6 @@ router.post('/programmes/:programme/toggleLock/:form', requireProgrammeOwner, st
 router.post('/programmes/update', checkAdmin, studyprogrammes.updateAll)
 
 router.get('/users', checkAdmin, users.getAllUsers)
-router.post('/users/tempAccess', checkAdmin, users.saveTempAccess)
-router.delete('/users/tempAccess/:uid/:programme', checkAdmin, users.deleteTempAccess)
 
 router.get('/deadlines', requireRead, deadlines.get)
 router.post('/deadlines', checkAdmin, deadlines.createOrUpdate)
@@ -174,13 +173,15 @@ router.get('/jory-map', requireEmployee, async (_, res) => {
 })
 
 // Not used in production
-router.get('/cypress/seed', notInProduction, cypress.seed)
-router.get('/cypress/createAnswers/:form', notInProduction, cypress.createAnswers)
-router.get('/cypress/createFacultyAnswers/:form', notInProduction, cypress.createFacultyAnswers)
-router.get('/cypress/initKeydata', notInProduction, cypress.initKeyData)
-router.get('/cypress/initInterventionProcedures', notInProduction, cypress.initInterventionProcedures)
-router.get('/cypress/initReports', notInProduction, cypress.initReports)
-router.get('/cypress/resetDocuments', notInProduction, cypress.resetDocuments)
-router.get('/cypress/resetQualityDocuments', notInProduction, cypress.resetQualityDocuments)
+if (!inProduction) {
+  router.get('/cypress/seed', notInProduction, cypress.seed)
+  router.get('/cypress/createAnswers/:form', notInProduction, cypress.createAnswers)
+  router.get('/cypress/createFacultyAnswers/:form', notInProduction, cypress.createFacultyAnswers)
+  router.get('/cypress/initKeydata', notInProduction, cypress.initKeyData)
+  router.get('/cypress/initInterventionProcedures', notInProduction, cypress.initInterventionProcedures)
+  router.get('/cypress/initReports', notInProduction, cypress.initReports)
+  router.get('/cypress/resetDocuments', notInProduction, cypress.resetDocuments)
+  router.get('/cypress/resetQualityDocuments', notInProduction, cypress.resetQualityDocuments)
+}
 
 export default router

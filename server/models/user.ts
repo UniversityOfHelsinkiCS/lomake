@@ -21,7 +21,6 @@ class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
   declare specialGroup: Record<string, any>
   declare lastLogin: Date
   declare iamGroups: string[]
-  declare tempAccess: Record<string, any>[]
   declare createdAt: CreationOptional<Date>
   declare updatedAt: CreationOptional<Date>
 }
@@ -41,7 +40,6 @@ User.init(
     specialGroup: JSONB,
     lastLogin: DATE,
     iamGroups: ARRAY(STRING),
-    tempAccess: ARRAY(JSONB),
     createdAt: DATE,
     updatedAt: DATE,
   },

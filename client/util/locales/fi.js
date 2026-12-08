@@ -492,26 +492,6 @@ export default {
     lastLogin: 'Kirjautunut viimeksi',
     specialGroup: 'Käyttöoikeusryhmät',
     role: 'Ensisijainen rooli',
-
-    tempAccess: 'Oikeuksien hallinta',
-    tempAccessMangement: 'Väliaikaisten oikeuksien hallinta',
-    tempAccessInfo1:
-      'Käyttäjälle voidaan tarvittaessa myöntää väliaikainen luku- tai kirjoitusoikeus tiettyyn koulutusohjelmaan.',
-    tempAccessInfo2:
-      'Oikeuden saajan tulee olla jo AIEMMIN KIRJAUTUNUT lomakkeelle. Oikeuden myöntämisestä lähetetään sähköposti-ilmoitus kyseisen koulutusohjelman johtajalle.',
-    tempAccessNote:
-      'Tämä toiminto on tarkoitettu vain poikkeustilanteisiin. Oikeuksien jaossa tulisi ensisijaisesti käyttää IAM-ryhmiä.',
-    receiverEmail: 'Oikeuden saajan helsinki.fi-sähköpostiosoite',
-    accessProgramme: 'Koulutusohjelma, johon oikeudet annetaan',
-    endOfAccess: 'Käyttöoikeuden viimeinen voimassaolopäivä',
-    kojoEmail: 'Koulutusohjelman johtajan sähköpostiosoite',
-    giveWritingRights: 'Anna kirjoitusoikeudet',
-    saveRight: 'Tallenna oikeus',
-    tempAccesses: 'Annetut väliaikaiset oikeudet',
-    expired: 'Näytä vanhentuneet',
-    writingRight: 'Kirjoitusoikeus',
-    endsIn: 'Päättyy',
-    confirm: 'Poista käyttäjän {{firstname}} {{lastname}} väliaikainen oikeus ohjelmaan {{progName}}?',
     uploadKeydata: 'Lataa avainluvut',
   },
   facultyTracking: {
