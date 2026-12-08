@@ -43,7 +43,10 @@ const store = configureStore({
     [RTKApi.reducerPath]: RTKApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware()
+    getDefaultMiddleware({
+      immutableCheck: false,
+      serializableCheck: false,
+    })
       .concat(RTKApi.middleware)
       .concat(handleRequest),
   devTools: process.env.NODE_ENV !== 'production',
