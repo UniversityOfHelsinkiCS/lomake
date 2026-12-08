@@ -84,6 +84,7 @@ AGENTS.md
 **/toska_login
 cypress.env.json
 /cypress/
+**/.vitest
 
 # disallow secrects
 .env
@@ -119,6 +120,7 @@ dev/*
 build
 scripts/my_username
 .nvmrc
+userlist.csv
 
 # exclusions here
 !.env.template
