@@ -11,46 +11,6 @@ const formKeys = {
 
 const forms = [
   {
-    key: 1,
-    name: 'Vuosiseuranta 2019 - 2023',
-    type: 'yearlyAssessment',
-  },
-  {
-    key: 2,
-    name: 'Koulutusuudistusarviointi - koulutusohjelmat',
-    type: 'degree-reform',
-  },
-  {
-    key: 3,
-    name: 'Koulutusuudistusarviointi - yksilöt',
-    type: 'degree-reform',
-  },
-  {
-    key: 4,
-    name: 'Katselmus - koulutusohjelmat',
-    type: 'evaluation',
-  },
-  {
-    key: 5,
-    name: 'Katselmus - tiedekunnat',
-    type: 'evaluation',
-  },
-  {
-    key: 6,
-    name: 'Katselmus - yliopisto',
-    type: 'evaluation',
-  },
-  {
-    key: 7,
-    name: 'Katselmus - toimeenpano',
-    type: 'evaluation',
-  },
-  {
-    key: 8,
-    name: 'Toimenpiteiden toteutus ja seuranta tiedekunnissa',
-    type: 'evaluation',
-  },
-  {
     key: 10,
     name: 'Vuosiseuranta - UUSI',
     type: 'yearlyAssessment',
