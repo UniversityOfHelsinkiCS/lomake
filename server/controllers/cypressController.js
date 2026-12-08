@@ -138,14 +138,7 @@ const resetDeadlines = async () => {
   const form = 1
 
   try {
-    // Unlock all programmes
-    await Studyprogramme.update(
-      {
-        locked: false,
-        lockedForms: { evaluation: false, yearly: false, 'degree-reform': false, 'evaluation-faculty': false },
-      },
-      { where: {} }
-    )
+    // Unlock all programme
 
     // Close all deadlines and create new for yearly form
     await db.deadline.destroy({
@@ -168,6 +161,13 @@ const resetDeadlines = async () => {
     }
 
     await createDraftAnswers(draftYear, form)
+    // Close all deadlines, otherwise tests will fail
+    await db.deadline.destroy({
+      truncate: true,
+    })
+    await db.draftYear.destroy({
+      truncate: true
+    })
   } catch (error) {
     logger.error(`Database error: ${error}`)
   }

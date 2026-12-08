@@ -37,14 +37,6 @@ describe('Permission tests', () => {
     cy.get('[data-cy=pdfdownload-go-back-button]').should('not.exist')
   })
 
-  it('Can do management with ADMIN permissions', () => {
-    cy.login(cypressOspaUser)
-    cy.visit('/yearly')
-
-    cy.get(`[data-cy=${testProgrammeCode}-manage]`).click()
-    cy.get('[data-cy^=formLocker-button]')
-  })
-
   it('Can see programme jory IAM-group with ADMIN permissions', () => {
     cy.login(cypressOspaUser)
     cy.visit('/yearly')

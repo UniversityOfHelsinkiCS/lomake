@@ -13,43 +13,10 @@ Cypress.Commands.add('login', uid => {
   cy.log('Logged in as', uid)
 })
 
-/**
- * Writes text to custom editor used in form.
- * Can be used to "paste" long texts.
- */
-Cypress.Commands.add('copyToTextField', (editorName, textToBeTyped) => {
-  cy.get(editorName)
-    .find('.editor-class')
-    .find('.DraftEditor-root')
-    .find('.DraftEditor-editorContainer')
-    .find('.public-DraftEditor-content')
-    .then(input => {
-      const textarea = input.get(0)
-      textarea.dispatchEvent(new Event('focus'))
-
-      const textEvent = document.createEvent('TextEvent')
-      textEvent.initTextEvent('textInput', true, true, null, textToBeTyped)
-      textarea.dispatchEvent(textEvent)
-
-      textarea.dispatchEvent(new Event('blur'))
-    })
-})
-
 Cypress.Commands.add('writeToTextField', (editorName, textToBeTyped) => {
   cy.get(editorName).click().type(`{moveToEnd}${textToBeTyped}`)
 })
 
-Cypress.Commands.add('getEditorInputLength', editorName => {
-  cy.get(editorName)
-    .find('.editor-class')
-    .find('.DraftEditor-root')
-    .find('.DraftEditor-editorContainer')
-    .find('.public-DraftEditor-content')
-    .then(input => {
-      const textarea = input.get(0)
-      return textarea.textContent.length
-    })
-})
 
 Cypress.Commands.add('getYearSelector', () => {
   cy.get('[data-cy=yearSelector]').click()
@@ -120,41 +87,6 @@ Cypress.Commands.add('hasSpecialGroups', (uid, ...specialGroup) => {
   })
 })
 
-Cypress.Commands.add('typeInEditor', (questionId, textToBeTyped, flakyness = 24) => {
-  // focus to aquire lock
-
-  const attempt = Cypress.currentRetry + 1
-  cy.get(`[data-cy=textarea-${questionId}]`)
-    .find('.editor-class')
-    .click()
-    .wait(500 * attempt)
-    .find('[contenteditable]')
-    .focus()
-  // TRUST ME THIS IS NEEDED
-  cy.get(`[data-cy=textarea-${questionId}]`)
-    .find('[contenteditable]')
-    .click()
-    .type(`${textToBeTyped}${' '.repeat(flakyness)}`, { delay: 0 })
-    .wait(1000 * attempt)
-
-  cy.get(`[data-cy=save-button-${questionId}]`).click()
-})
-
-Cypress.Commands.add('createDeadline', (draftYear, form, key) => {
-  cy.get('[data-cy=draft-year-selector]').click()
-  cy.get(`[data-cy=draft-year-${draftYear}]`).click()
-
-  cy.get('[data-cy=form-selector]').click()
-  cy.get(`[data-cy=form-${form}-${key}]`).click()
-
-  cy.get('.react-datepicker__input-container > input').click() // Open datepicked
-  cy.get('.react-datepicker__navigation--next').click() // Go to next month
-  cy.get('.react-datepicker__year-read-view--down-arrow').click()
-  cy.get('.react-datepicker__year-dropdown > :nth-child(8)').click()
-  cy.get('.react-datepicker__day--014').click() // Select 14th day
-
-  cy.get('[data-cy=updateDeadline]').click()
-})
 
 Cypress.Commands.add('closeDeadline', (draftYear, form, key) => {
   cy.get('[data-cy=draft-year-selector]').click()

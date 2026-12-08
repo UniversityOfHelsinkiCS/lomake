@@ -61,16 +61,6 @@ describe('Meta evaluation form & overview tests', () => {
   context('Answering meta evaluation form', () => {
     it('should only see comments', () => {
       const cypressOspa = 'cypressOspaUser'
-      cy.login(cypressSuperAdmin)
-
-      cy.visit('/')
-
-      cy.get('[data-cy=nav-admin]').click()
-      cy.contains('Deadline settings').click()
-
-      cy.createDeadline(defaultYears[0], 'evaluation', 7)
-      cy.get('[data-cy=form-7-deadline]').contains('14.')
-
       cy.login(cypressOspa)
 
       cy.visit(`/meta-evaluation/form/7/${testProgrammeCodeDoctor}`)

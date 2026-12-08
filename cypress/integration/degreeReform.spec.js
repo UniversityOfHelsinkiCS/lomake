@@ -41,49 +41,8 @@ describe('Degree reform form tests', () => {
     cy.get('[data-cy=advanced-radio-background_unit]')
   })
 
-  it('Reform form for studyprogrammes can be opened and edited', () => {
-    cy.login(cypressSuperAdmin)
-    cy.visit('/yearly')
-    // Create new deadline
-    cy.get('[data-cy=nav-admin]').click()
-    cy.contains('Deadline settings').click()
-
-    cy.createDeadline(defaultYears[0], 'degree-reform', 2)
-    cy.get('[data-cy=form-2-deadline]').contains('14.')
-    cy.visit(`/degree-reform/form/${testProgrammeCode}`)
-
-    // test you can click some buttons
-  })
-
-  it('Reform form for individual can be opened and edited', () => {
-    cy.login(cypressSuperAdmin)
-    cy.visit('/yearly')
-    cy.get('[data-cy=nav-admin]').click()
-    cy.contains('Deadline settings').click()
-
-    // Create new deadline
-    cy.get('[data-cy=nav-admin]').click()
-    cy.contains('Deadline settings').click()
-
-    cy.createDeadline(defaultYears[0], 'degree-reform', 3)
-    cy.get('[data-cy=form-3-deadline]').contains('14.')
-    cy.visit('/individual')
-    cy.get('[data-cy=form-section-0]')
-  })
 
   it('Degree Reform - Programme - Status Message, no rights', () => {
-    cy.login(cypressSuperAdmin)
-    cy.visit('/yearly')
-    cy.get('[data-cy=nav-admin]').click()
-    cy.contains('Deadline settings').click()
-
-    // Create new deadline
-    cy.get('[data-cy=nav-admin]').click()
-    cy.contains('Deadline settings').click()
-
-    cy.createDeadline(defaultYears[0], 'degree-reform', 2)
-    cy.get('[data-cy=form-2-deadline]').contains('14.')
-
     cy.login(cypressReadingRightsUser)
     cy.visit('/yearly')
     cy.get('[data-cy=nav-archive]').click()

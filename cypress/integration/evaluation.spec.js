@@ -13,8 +13,7 @@ import '../support/commands'
 describe('Evaluation forms tests', () => {
   // Cypress.stop()
   // return
-  const cypressSuperAdmin = 'cypressSuperAdminUser'
-
+ 
   beforeEach(() => {
     // ADD THESE WHEN FORM OPENED TO ALL
     // const user = 'cypressUser'

@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-import { defaultYears, testProgrammeCode } from '../../config/common'
+import { testProgrammeCode } from '../../config/common'
 import '../support/commands'
 
 describe('Form Notification tests', () => {
