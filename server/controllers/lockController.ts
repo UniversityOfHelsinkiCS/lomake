@@ -54,9 +54,9 @@ const getCurrentUser = async (req: Request & { user: User }) => {
 
   if (!inProduction && loggedInAs && isDevSuperAdminUid(user.uid)) {
     const user = await getUserByUid(loggedInAs)
+    logger.info({ message: `logged in as ${loggedInAs}` })
     return user
   }
-
   return user
 }
 
@@ -116,7 +116,7 @@ const fetchLocks = async (req: Request & { user: User }, res: Response) => {
     if (!isDegreeStudentOrEmployee(currentUser) && !isAdmin(currentUser)) {
       return res.status(401).json({ error: 'Unauthorized' })
     }
-    return res.json(serializeLockMap(room))
+    return res.json(serializeLockMap(room as string))
   } catch (error: Error) {
     logger.error(error)
     return res.status(500).json({ error })
