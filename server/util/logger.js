@@ -17,11 +17,12 @@ const levels = {
   silly: 6,
 }
 
-const printFormat = printf(({ level, message, timestamp, userAgent, userId, mockingAs }) => {
+const printFormat = printf(({ level, message, timestamp, userAgent, userId, mockingAs, stack }) => {
   const logMessage = `${timestamp} ${levels[level]}: ${message}`
   const userAgentString = `${JSON.stringify({ userAgent: userAgent ?? '', userId: userId ?? '', level })}`
   const mocking = mockingAs ? JSON.stringify({ mockingAs }) : ''
-  return logMessage + ' ' + userAgentString + ' ' + mocking
+  const errorStack = stack ? JSON.stringify(stack) : ''
+  return logMessage + ' ' + userAgentString + ' ' + mocking + '\n' + errorStack
 })
 
 transports.push(
