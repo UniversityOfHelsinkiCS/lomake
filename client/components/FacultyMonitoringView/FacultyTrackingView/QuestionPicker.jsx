@@ -20,7 +20,8 @@ const QuestionPicker = ({ index, label, questionsList, form }) => {
     if (JSON.stringify(questionsInSection) !== JSON.stringify(sectionQuestions)) {
       setSectionQuestions(questionsInSection)
     }
-  }, [allSelectedQuestions, questionsList, sectionQuestions])
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionsList, sectionQuestions])
 
   const updateAllSelectedQuestions = newQuestion => {
     const otherSectionQuestions = allSelectedQuestions.filter(id => !questionsList.some(question => question.id === id))

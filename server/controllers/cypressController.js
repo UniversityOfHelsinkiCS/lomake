@@ -166,7 +166,7 @@ const resetDeadlines = async () => {
       truncate: true,
     })
     await db.draftYear.destroy({
-      truncate: true
+      truncate: true,
     })
   } catch (error) {
     logger.error(`Database error: ${error}`)
