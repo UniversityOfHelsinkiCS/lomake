@@ -83,7 +83,8 @@ AGENTS.md
 *.ini
 **/toska_login
 cypress.env.json
-/cypress/
+/cypress/downloads
+/cypress/screenshots
 **/.vitest
 
 # disallow secrects
