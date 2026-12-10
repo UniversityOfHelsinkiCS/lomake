@@ -15,7 +15,7 @@ describe('Textfield tests', () => {
     cy.get('[data-cy=form-selector]').click()
     cy.get(`[data-cy=form-yearlyAssessment-10]`).click()
     const day = new Date().getDate()
-    const dayString = day < 10 ? `00${day}` : `${day}`
+    const dayString = day < 10 ? `00${day}` : `0${day}`
     cy.get('.react-datepicker__input-container > input').click() // Open datepicker
 
     cy.get(`.react-datepicker__day--${dayString}`).click() // take same day, tests will fail just once a year, if year not set
