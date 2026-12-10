@@ -8,15 +8,14 @@ import ScrollToTop from './components/ScrollToTop'
 import App from './components/App'
 import './assets/custom.scss'
 import './assets/fonts/fonts.scss'
-
 import store from './redux'
-import { basePath } from '../config/common'
+import { basePath, inProduction } from '../config/common'
 
 import './util/i18n'
 import { initSentry } from './util/sentry'
 import { cypressUids, setHeaders } from '@/config/mockHeaders'
 
-if (process.env.NODE_ENV === 'production') {
+if (inProduction) {
   initSentry()
 }
 
