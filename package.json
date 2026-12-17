@@ -37,7 +37,7 @@
     "@sentry/node": "11.21.0",
     "@sentry/vite-plugin": "11.21.0",
     "@uiw/react-md-editor": "4.0.4",
-    "@vitejs/plugin-react": "6.1.1",
+    "@vitejs/plugin-react": "6.3.1",
     "axios": "1.20.0",
     "compression": "1.8.2",
     "date-fns": "4.4.0",
@@ -76,7 +76,7 @@
     "umzug": "3.8.3",
     "unfuck-spa-shibboleth-session": "github:grp-toska/unfuck-spa-shibboleth-session#v5.0.1",
     "uuid": "14.0.2",
-    "vite": "8.3.5",
+    "vite": "8.4.2",
     "winston": "3.19.0",
     "winston-loki": "6.1.7",
     "xlsx": "0.18.5",
@@ -108,7 +108,7 @@
     "ts-node": "10.9.2",
     "typescript": "5.7.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   },
   "browserslist": {
     "production": [
