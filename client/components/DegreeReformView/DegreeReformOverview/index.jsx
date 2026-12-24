@@ -11,7 +11,7 @@ import { useVisibleOverviewProgrammes } from '../../../util/overview'
 import useDebounce from '../../../util/useDebounce'
 import CustomModal from '../../Generic/CustomModal'
 import NoPermissions from '../../Generic/NoPermissions'
-import { getForm, filterFromUrl } from '../../../util/common'
+import { filterFromUrl } from '../../../util/common'
 import { getFacultyReformAnswers, getUniversityReformAnswers } from '../../../redux/reformAnswerReducer'
 import { YearSelector } from '../../Generic/YearSelector'
 import ColorTable from '../../OverviewPage/ColorTable'
@@ -183,7 +183,7 @@ const DegreeReformOverview = () => {
           closeModal={() => setProgramControlsToShow(null)}
           title={`${t('overview:accessRights')} - ${programControlsToShow.name[lang] || programControlsToShow.name.en}`}
         >
-          <ProgramControlsContent form={getForm(formType)} programKey={programControlsToShow.key} />
+          <ProgramControlsContent programKey={programControlsToShow.key} />
         </CustomModal>
       )}
 

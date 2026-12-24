@@ -84,7 +84,7 @@ const ProgrammeLevelOverview = () => {
           closeModal={() => setProgramControlsToShow(null)}
           title={`${t('overview:accessRights')} - ${programControlsToShow.name[lang] ?? programControlsToShow.name.en}`}
         >
-          <ProgramControlsContent form={form} programKey={programControlsToShow.key} />
+          <ProgramControlsContent programKey={programControlsToShow.key} />
         </CustomModal>
       ) : null}
 
