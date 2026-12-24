@@ -53,7 +53,7 @@ if (inProduction || inStaging) {
   const DIST_PATH = path.resolve(dirname(fileURLToPath(import.meta.url)), '../build')
   const INDEX_PATH = path.resolve(DIST_PATH, 'index.html')
   app.use(express.static(DIST_PATH))
-  app.get(/.*/, (_, res) => res.sendFile(INDEX_PATH))
+  app.get('*splat', (_, res) => res.sendFile(INDEX_PATH))
 }
 
 app.use(errorMiddleware)
