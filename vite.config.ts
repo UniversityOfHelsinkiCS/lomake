@@ -2,7 +2,7 @@ import { sentryVitePlugin } from '@sentry/vite-plugin'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { AliasOptions, defineConfig } from 'vite'
-const root = path.resolve(import.meta.dirname, './');
+const root = path.resolve(import.meta.dirname, './')
 
 export default defineConfig({
   plugins: [react(), sentryVitePlugin({})],

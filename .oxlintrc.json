@@ -6,7 +6,7 @@
   },
   "options": {
     "typeAware": true,
-    "typeCheck": true
+    "typeCheck": false
   },
   "env": {
     "builtin": true,

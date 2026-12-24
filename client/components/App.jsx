@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -54,7 +53,7 @@ const App = () => {
 
     if (linkLang && lang !== linkLang && ['fi', 'se', 'en'].includes(linkLang)) {
       dispatch(setLanguage(linkLang))
-      i18n.changeLanguage(linkLang)
+      void i18n.changeLanguage(linkLang)
     }
 
     // TODO: Define policy for default year

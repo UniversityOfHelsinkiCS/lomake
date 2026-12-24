@@ -64,7 +64,7 @@ jobs:
           registry: registry.version.helsinki.fi
           username: kontit
           password: ${{ secrets.VERSION_PUSH_SECRET }}
- 
+
       - name: docker compose up -d
         run: docker compose up -d
 
@@ -116,7 +116,6 @@ jobs:
           registry: registry.version.helsinki.fi/toska/openshift/kontit/
           username: kontit
           password: ${{ secrets.VERSION_PUSH_SECRET }}
-
 
   report_success:
     name: 'Report deployment success to Tilku-channel'

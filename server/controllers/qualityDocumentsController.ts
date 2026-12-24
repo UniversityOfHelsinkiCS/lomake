@@ -80,9 +80,7 @@ const validationOperation = async (req: Request): Promise<ValidateOperationRespo
 
   resultData.success = true
   resultData.qualityDocuments = qualityDocuments
-  // eslint-disable-next-line prettier/prettier
-  resultData.programme = studyProgramme.key,
-  resultData.status = 200
+  ;((resultData.programme = studyProgramme.key), (resultData.status = 200))
   resultData.data = data
 
   return resultData

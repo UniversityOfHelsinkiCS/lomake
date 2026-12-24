@@ -50,7 +50,7 @@ jobs:
             happypath,
             programmeHomeView,
             report,
-            intervention
+            intervention,
           ]
     name: Run tests
     runs-on: ubuntu-latest
@@ -61,7 +61,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
- 
+
       - name: npm ci
         run: npm ci --no-audit --no-fund
 

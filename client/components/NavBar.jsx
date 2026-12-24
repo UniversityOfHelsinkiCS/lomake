@@ -184,8 +184,7 @@ const NavBar = () => {
 
   const setLanguageCode = code => {
     dispatch(setLanguage(code))
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    i18n.changeLanguage(code)
+    void i18n.changeLanguage(code)
   }
 
   const handleLogout = () => dispatch(logoutAction())

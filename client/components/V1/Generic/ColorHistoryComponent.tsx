@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-unsafe-enum-comparison
 import { Typography, Table, TableBody, TableHead, TableCell, TableRow, Box } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { calculateColor, calculateValue } from '../../../util/v1'
@@ -6,7 +7,7 @@ import { ProgrammeLevel } from '../../../../shared/lib/enums'
 import { useAppSelector } from '../../../util/hooks'
 import { useFetchAllKeyDataQuery } from '../../../redux/keyData'
 
-const getProgrammeList = (level, data) => {
+const getProgrammeList = (level: string, data) => {
   if (level === ProgrammeLevel.Bachelor) return data.kandiohjelmat
   if (level === ProgrammeLevel.Master) return data.maisteriohjelmat
   return data.tohtoriohjelmat

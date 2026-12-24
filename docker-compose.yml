@@ -51,7 +51,7 @@ services:
       jami-db:
         condition: service_started
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:3003/ping')"]
+      test: ['CMD', 'node', '-e', "fetch('http://localhost:3003/ping')"]
       interval: 15m
       retries: 5
       start_period: 30s

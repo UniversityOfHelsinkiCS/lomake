@@ -12,8 +12,6 @@ import {
 } from '../../config/common.js'
 
 type User = any
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 type Error = any
 
 type LockMap = {

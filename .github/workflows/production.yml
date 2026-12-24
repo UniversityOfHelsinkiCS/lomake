@@ -36,7 +36,6 @@ jobs:
           username: kontit
           password: ${{ secrets.VERSION_PUSH_SECRET }}
 
-
   report_success:
     name: 'Report release success to Tilku-channel'
     runs-on: ubuntu-latest

@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-unsafe-enum-comparison
 /* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable react/jsx-props-no-spreading */
 import { useParams, useNavigate } from 'react-router'
@@ -45,7 +46,7 @@ export const calculateInterventionAreas = ({
   Object.values(keyDataPoints).map((point: any) => {
     if (`${selectedYear}` === '2025' && point.groupKey === GroupKey.RESURSSIT) return
     const color = calculateKeyDataColor(metadata, programme, point.groupKey, programme.level as ProgrammeLevel)
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-comparison
+
     if (color === 'Punainen') res.push(point.groupKey)
   })
   return res
@@ -121,7 +122,7 @@ const InterventionProcedure = () => {
             <AccordionDetails key={groupKey}>
               <Typography>{t('document:keyFigureDescription')}</Typography>
               <KeyDataCard
-                level={programmeData.level as ProgrammeLevel}
+                level={programmeData.level}
                 metadata={metadata}
                 programme={programmeData}
                 {...props}

@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-sort-props */
-/* eslint-disable prettier/prettier */
 import React, { Fragment } from 'react'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router'
@@ -73,12 +72,13 @@ const TableRow = ({
   return (
     <React.Fragment key={question.id}>
       <div className="table-container-row-link-committee">
-        {form === 6 ?
-          <div>{questionLabel}</div> :
+        {form === 6 ? (
+          <div>{questionLabel}</div>
+        ) : (
           <Link data-cy="colortable-link-to-[question-fill-this]" to={targetURL}>
             {questionLabel}
           </Link>
-        }
+        )}
       </div>
 
       {tableIds.map(upperLevel => {
@@ -89,7 +89,7 @@ const TableRow = ({
             return (
               <>
                 <div key={`${question.id}-${upperLevel.title}-${level}`} />
-                {isGap ? <div className="committee-table-square-gap" /> : null }
+                {isGap ? <div className="committee-table-square-gap" /> : null}
               </>
             )
           }
@@ -125,5 +125,4 @@ const TableRow = ({
   )
 }
 
- 
 export default TableRow

@@ -229,7 +229,7 @@ export const modifiedQuestions = (lang, form) => {
 
   return attributes
 }
-
+// old doctoral schools
 const doctoralSchools = {
   social: [
     'T920101',
@@ -615,7 +615,7 @@ export const getFilters = filter => {
   })
   return filters
 }
-
+// Only in archive
 export const getForm = formType => {
   if (formType === 'yearly') {
     return 1
