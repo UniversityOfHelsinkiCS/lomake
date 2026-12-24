@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 // DO NOT CHANGE ORDER, will yield to sequelize not initialized before use -error
 import express from 'express'
-import * as Sentry from '@sentry/node'
 import path from 'path'
-import { fileURLToPath } from 'url'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import http from 'http'
 import dotenv from 'dotenv'
 import compression from 'compression'
@@ -18,7 +18,6 @@ import { inStaging, inProduction } from '../config/common.js'
 import shibbolethCharsetMiddleware from './middleware/shibbolethCharsetMiddleware.js'
 import startDeadlineWatcher from './scripts/deadlineWatcher.js'
 import seed from './scripts/seed.js'
-import getUserList from './scripts/getUserList.js'
 import createTempAnswers from './scripts/createTempAnswers.js'
 import routes from './util/routes.js'
 import initializeSentry from './util/sentry.js'
@@ -26,9 +25,6 @@ import initializeSentry from './util/sentry.js'
 import { initializeDatabaseConnection } from './database/connection.js'
 import { testJami } from './util/jami.js'
 import { checkEmployeeOrStudent } from './middleware/accessControlMiddleware.js'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
 
 dotenv.config()
 
@@ -54,13 +50,12 @@ app.use(checkEmployeeOrStudent)
 app.use('/api', routes)
 
 if (inProduction || inStaging) {
-  const DIST_PATH = path.resolve(__dirname, '../build')
+  const DIST_PATH = path.resolve(dirname(fileURLToPath(import.meta.url)), '../build')
   const INDEX_PATH = path.resolve(DIST_PATH, 'index.html')
   app.use(express.static(DIST_PATH))
-  app.get('*splat', (_, res) => res.sendFile(INDEX_PATH))
+  app.get(/.*/, (_, res) => res.sendFile(INDEX_PATH))
 }
 
-Sentry.setupExpressErrorHandler(app)
 app.use(errorMiddleware)
 
 initializeDatabaseConnection().then(async () => {
@@ -69,9 +64,6 @@ initializeDatabaseConnection().then(async () => {
     switch (process.argv[2]) {
       case 'seed':
         await seed()
-        return
-      case 'getUserList':
-        await getUserList()
         return
       case 'generateMissingTempAnswers':
         await createTempAnswers()
@@ -84,8 +76,7 @@ initializeDatabaseConnection().then(async () => {
   server.listen(PORT, async () => {
     logger.info(`Server started on port ${PORT}`)
     await testJami()
-    // oxlint-disable-next-line typescript/no-floating-promises
-    startDeadlineWatcher()
+    void startDeadlineWatcher()
   })
 })
 
