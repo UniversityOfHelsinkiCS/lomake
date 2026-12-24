@@ -19,7 +19,7 @@ describe('ReportPage tests', () => {
     cy.get('[data-cy=nav-report]').click()
     cy.get('[data-cy=report-programmes-list]').should('have.length', 1)
   })
-  // Skip for now, 
+  // Skip for now,
   it.skip('User should not be able to see answers in fields where there are none', () => {
     cy.login(user)
     cy.visit('/yearly')

@@ -34,10 +34,6 @@ describe('SuperAdmin user tests', () => {
     cy.get(`[data-cy=draft-year-${defaultYears[1]}]`).click()
     cy.get('[data-cy=updateDeadline]').should('be.disabled')
     cy.get('[data-cy=previousDeadline-warning]')
-
-
-
-
   })
 
   it('Old text exist', () => {

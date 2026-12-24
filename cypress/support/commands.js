@@ -17,7 +17,6 @@ Cypress.Commands.add('writeToTextField', (editorName, textToBeTyped) => {
   cy.get(editorName).click().type(`{moveToEnd}${textToBeTyped}`)
 })
 
-
 Cypress.Commands.add('getYearSelector', () => {
   cy.get('[data-cy=yearSelector]').click()
   cy.get('[data-cy=yearSelector]').then(newEl => {
@@ -86,7 +85,6 @@ Cypress.Commands.add('hasSpecialGroups', (uid, ...specialGroup) => {
     cy.get('[data-cy^=user-access-groups]').contains(sg)
   })
 })
-
 
 Cypress.Commands.add('closeDeadline', (draftYear, form, key) => {
   cy.get('[data-cy=draft-year-selector]').click()

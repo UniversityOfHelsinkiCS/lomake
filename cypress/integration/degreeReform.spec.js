@@ -41,7 +41,6 @@ describe('Degree reform form tests', () => {
     cy.get('[data-cy=advanced-radio-background_unit]')
   })
 
-
   it('Degree Reform - Programme - Status Message, no rights', () => {
     cy.login(cypressReadingRightsUser)
     cy.visit('/yearly')
