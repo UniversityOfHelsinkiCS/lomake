@@ -11,7 +11,7 @@
 
 .users-green {
   color: colors.$green;
-  filter: brightness(0.9)
+  filter: brightness(0.9);
 }
 
 .users-green:hover {
@@ -73,7 +73,7 @@
 }
 
 .deadline-warning {
-  color: colors.$red
+  color: colors.$red;
 }
 
 .temp-access-details {
@@ -84,13 +84,13 @@
 }
 
 .temp-access-info {
-  padding-bottom: 10px
+  padding-bottom: 10px;
 }
 
 .temp-access-input {
-  margin-bottom: 1em
+  margin-bottom: 1em;
 }
 
 .temp-access-table-container {
-  margin-top: 3em
+  margin-top: 3em;
 }

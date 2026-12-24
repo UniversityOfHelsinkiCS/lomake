@@ -1,7 +1,7 @@
 @use '../../../assets/colors.scss';
 
 .summary-container {
- padding: 1em;
+  padding: 1em;
 }
 
 @mixin answer-circle-basics {
@@ -26,7 +26,7 @@
   }
   &-circle-gray {
     @include answer-circle-basics;
-    background: rgb(128,128,128);
+    background: rgb(128, 128, 128);
   }
 }
 
@@ -53,10 +53,9 @@
   }
   &-gray {
     @include big-circle-basics;
-    background: rgb(128,128,128);
+    background: rgb(128, 128, 128);
   }
 }
-
 
 .measures-count-circle {
   display: flexbox;
@@ -64,7 +63,6 @@
   border-radius: 20%;
   padding: 5px;
   background: colors.$background-blue;
-  
 }
 
 .old-answer-text {

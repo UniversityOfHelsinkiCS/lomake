@@ -1,7 +1,7 @@
 @use '../../../assets/colors.scss';
 
 .summary-container {
- padding: 1em;
+  padding: 1em;
 }
 
 @mixin answer-circle-basics {
@@ -53,14 +53,12 @@
   }
 }
 
-
 .measures-count-circle {
   display: flexbox;
   align-items: center;
   border-radius: 20%;
   padding: 5px;
   background: colors.$background-blue;
-  
 }
 
 .old-answer-text {
