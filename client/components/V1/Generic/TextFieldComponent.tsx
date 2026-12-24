@@ -27,13 +27,13 @@ const TextFieldComponent = ({ id, type, children }: TextFieldComponentProps) => 
   const viewOnly = useAppSelector(({ form }: { form: Record<string, any> }) => form.viewOnly)
 
   const { data, isLoading } = useGetReportQuery(
-    { studyprogrammeKey, year },
+    { studyprogrammeKey: studyprogrammeKey || '', year: year || '2026' },
     {
       pollingInterval: 1000,
     }
   )
   const { data: lockMap } = useFetchLockQuery(
-    { room: studyprogrammeKey },
+    { room: studyprogrammeKey || '' },
     {
       pollingInterval: 1000,
     }
@@ -47,8 +47,8 @@ const TextFieldComponent = ({ id, type, children }: TextFieldComponentProps) => 
     id,
     content,
     dataFromRedux,
-    studyprogrammeKey,
-    year,
+    studyprogrammeKey: studyprogrammeKey || '',
+    year: year || '2026' ,
   })
 
   const textFieldRef = useRef<HTMLInputElement>(null)
@@ -105,7 +105,7 @@ const TextFieldComponent = ({ id, type, children }: TextFieldComponentProps) => 
   }, [hasUnsavedChanges, t, dataFromRedux, content])
 
   if (viewOnly) {
-    return <TextFieldCard id={id} studyprogrammeKey={studyprogrammeKey} t={t} type={type} year={year} />
+    return <TextFieldCard id={id} studyprogrammeKey={studyprogrammeKey || ''} t={t} type={type} year={year || '2026'} />
   }
 
   return (
