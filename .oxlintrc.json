@@ -1,18 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "import",
-    "typescript",
-    "unicorn"
-  ],
-  "jsPlugins": [
-    "eslint-plugin-prettier"
-  ],
+  "plugins": ["import", "typescript"],
   "categories": {
     "correctness": "off"
   },
   "options": {
-    "typeAware": true
+    "typeAware": true,
+    "typeCheck": true
   },
   "env": {
     "builtin": true,
@@ -21,27 +15,10 @@
     "node": true
   },
   "settings": {
-    "import-x/extensions": [
-      ".ts",
-      ".tsx",
-      ".cts",
-      ".mts",
-      ".js",
-      ".jsx",
-      ".cjs",
-      ".mjs"
-    ],
-    "import-x/external-module-folders": [
-      "node_modules",
-      "node_modules/@types"
-    ],
+    "import-x/extensions": [".ts", ".tsx", ".cts", ".mts", ".js", ".jsx", ".cjs", ".mjs"],
+    "import-x/external-module-folders": ["node_modules", "node_modules/@types"],
     "import-x/parsers": {
-      "@typescript-eslint/parser": [
-        ".ts",
-        ".tsx",
-        ".cts",
-        ".mts"
-      ]
+      "@typescript-eslint/parser": [".ts", ".tsx", ".cts", ".mts"]
     },
     "import-x/resolver": {
       "typescript": true
@@ -147,12 +124,8 @@
     "no-param-reassign": "error",
     "no-promise-executor-return": "error",
     "no-return-assign": "error",
-    "object-shorthand": [
-      "error",
-      "always"
-    ],
+    "object-shorthand": ["error", "always"],
     "prefer-const": "error",
-    "prettier/prettier": "error",
     "import/namespace": "error",
     "import/default": "error",
     "import/export": "error",
@@ -219,12 +192,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.ts",
-        "**/*.tsx",
-        "**/*.mts",
-        "**/*.cts"
-      ],
+      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",
         "getter-return": "off",
@@ -249,18 +217,14 @@
       }
     },
     {
-      "files": [
-        "server/util/routes/*.{ts,js}"
-      ],
+      "files": ["server/util/routes/*.{ts,js}"],
       "rules": {
         "typescript/no-misused-promises": "off",
         "typescript/consistent-return": "off"
       }
     },
     {
-      "files": [
-        "client/**/*.{js,jsx,mjs,cjs,ts,tsx}"
-      ],
+      "files": ["client/**/*.{js,jsx,mjs,cjs,ts,tsx}"],
       "rules": {
         "react/display-name": "off",
         "react/jsx-key": "error",
@@ -292,31 +256,21 @@
         "react/no-array-index-key": "error",
         "react/no-unstable-nested-components": "warn",
         "react/no-this-in-sfc": "error",
-        "react/jsx-boolean-value": [
-          "error",
-          "never"
-        ],
+        "react/jsx-boolean-value": ["error", "never"],
         "react/jsx-filename-extension": [
           "error",
           {
             "allow": "as-needed",
-            "extensions": [
-              ".jsx",
-              ".tsx"
-            ]
+            "extensions": [".jsx", ".tsx"]
           }
         ],
         "react/jsx-no-useless-fragment": "error",
         "react/jsx-props-no-spreading": "warn"
       },
-      "plugins": [
-        "react"
-      ]
+      "plugins": ["react"]
     },
     {
-      "files": [
-        "cypress/**/*.js"
-      ],
+      "files": ["cypress/**/*.js"],
       "rules": {
         "cypress/no-assigning-return-values": "error",
         "cypress/no-unnecessary-waiting": "error",
@@ -345,27 +299,21 @@
       }
     },
     {
-      "files": [
-        "server/**/*.js"
-      ],
+      "files": ["server/**/*.js"],
       "rules": {
         "import/no-commonjs": "off",
         "typescript/no-require-imports": "off"
       }
     },
     {
-      "files": [
-        "server/database/**/*.js"
-      ],
+      "files": ["server/database/**/*.js"],
       "rules": {
         "no-empty-function": "off",
         "typescript/require-await": "off"
       }
     },
     {
-      "files": [
-        "server/**/*.{js,ts}"
-      ],
+      "files": ["server/**/*.{js,ts}"],
       "rules": {
         "no-await-in-loop": "off",
         "no-promise-executor-return": "off"
