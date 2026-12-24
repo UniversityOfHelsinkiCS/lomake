@@ -36,7 +36,7 @@ const DropdownFilter = ({ size, handleFilterChange, selectedRadio, version }) =>
             return s.international
           }
           if (version === 'doctoral') {
-            return s.key.startsWith('T')
+            return s.key.startsWith('T') || s.key.startsWith('D')
           }
           if (version === 'all') {
             return true
