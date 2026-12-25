@@ -1,12 +1,20 @@
 import { useState } from 'react'
-import { Accordion, Grid, Icon, Label, Dropdown } from 'semantic-ui-react'
+import { Dropdown } from 'semantic-ui-react'
+import Grid from '@mui/material/Grid'
+import Accordion from '@mui/material/Accordion'
+import AccordionSummary from '@mui/material/AccordionSummary'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
+import Chip from '@mui/material/Chip'
+import Box from '@mui/material/Box'
+import Divider from '@mui/material/Divider'
 import { useTranslation } from 'react-i18next'
 import { romanize } from '../../util/common'
 import { useSelector } from 'react-redux'
 import { formKeys } from '../../../config/data'
 import QuestionTitle from './QuestionTitle'
 
-const Question = ({ answers, question, chosenProgrammes, handleClick, showing, meta }) => {
+const Question = ({ answers, question, chosenProgrammes, meta }) => {
   const { t } = useTranslation()
   const [chosenColor, setChosenColor] = useState('all')
   const form = useSelector(({ filters }) => filters.form)
@@ -25,21 +33,22 @@ const Question = ({ answers, question, chosenProgrammes, handleClick, showing, m
   const handleChange = (_, { value }) => setChosenColor(value)
 
   return (
-    <>
-      <Accordion.Title
-        active={showing === question.id}
+    <Accordion sx={{ marginBottom: 1}}>
+      <AccordionSummary
         data-cy={`report-question-${question.id}`}
-        // eslint-disable-next-line react/jsx-sort-props
-        className="question-header"
         id={question.labelIndex}
         index={question.id}
-        onClick={handleClick}
+        expandIcon={<ArrowDropDownIcon />}
+        aria-controls={question.labelIndex}
+        key={question.id}
       >
-        <Grid>
-          <Grid.Column className="question-caret noprint" width={1}>
-            {chosenProgrammes.length > 1 && <Icon name={`caret ${showing === question.id ? 'down' : 'right'}`} />}
-          </Grid.Column>
-          <Grid.Column width={11}>
+        <Grid           container
+          direction="row"
+          sx={{
+            justifyContent: "space-between",
+          }}>
+          <Box width={10} />
+          <Box width={1100}>
             <span>
               <small className="question-title">
                 {form === formKeys.META_EVALUATION || form === formKeys.FACULTY_MONITORING
@@ -52,16 +61,13 @@ const Question = ({ answers, question, chosenProgrammes, handleClick, showing, m
             </p>
             <p className="question-description">{question.description}</p>
             <p className="question-extrainfo">{question.extrainfo}</p>
-          </Grid.Column>
-          <Grid.Column floated="right" width={4}>
-            <Label className="question-answered-label" data-cy={`answered-label-${question.id}`} size="large">
-              {answers.length} / {chosenProgrammes.length}
-            </Label>
-          </Grid.Column>
+          </Box>
+          <Chip className="question-answered-label" data-cy={`answered-label-${question.id}`} label={`${answers.length} / ${chosenProgrammes.length}`} size="medium" />
         </Grid>
-      </Accordion.Title>
+      </AccordionSummary>
+      <Divider />
       {answers ? (
-        <Accordion.Content active={showing === question.id} className="question-content">
+        <AccordionDetails className="question-content">
           {chosenProgrammes.length > 1 && <div className="ui divider" />}
           <div className="color-buttons noprint" style={{ paddingBottom: '1em' }}>
             <Dropdown
@@ -102,9 +108,9 @@ const Question = ({ answers, question, chosenProgrammes, handleClick, showing, m
           ) : (
             <h4>{t('noData')}</h4>
           )}
-        </Accordion.Content>
+        </AccordionDetails>
       ) : null}
-    </>
+    </Accordion>
   )
 }
 

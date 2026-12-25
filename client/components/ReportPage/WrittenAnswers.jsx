@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { useSelector } from 'react-redux'
-import { Accordion, Grid } from 'semantic-ui-react'
+import Divider from '@mui/material/Divider'
+import Grid from '@mui/material/Grid'
+import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
 import { getLabel } from '../../util/common'
 import NoPermissions from '../Generic/NoPermissions'
@@ -16,19 +18,11 @@ const WrittenAnswers = ({
   chosenProgrammes,
   allAnswers,
   questionsList,
-  showing,
-  setShowing,
   meta = false,
 }) => {
   const { t } = useTranslation()
   const componentRef = useRef()
   const questions = useSelector(({ filters }) => filters.questions)
-
-  const handleClick = (e, titleProps) => {
-    const { index } = titleProps
-    const newIndex = showing === index ? -1 : index
-    setShowing(newIndex)
-  }
 
   const checkIfContent = question => {
     const answer = allAnswers.get(question.id)
@@ -45,27 +39,36 @@ const WrittenAnswers = ({
 
   return (
     <div ref={componentRef}>
-      <Accordion className="tab-pane" fluid>
-        <Grid className="header">
-          <Grid.Row className="noprint">
-            <Grid.Column floated="right">
-              <div className="side-note-large">
-                <PDFDownload componentRef={componentRef} />
-              </div>
-              <p className="report side-note-small">{t('report:pdfNotification')}</p>
-            </Grid.Column>
-          </Grid.Row>
-          <Grid.Column className="left" width={4}>
-            {t('report:question')}
-          </Grid.Column>
-          <Grid.Column className="center" width={6}>
-            {year} - {t('writtenAnswers')}
-          </Grid.Column>
-          <Grid.Column className="right" floated="right" width={5}>
-            {t('report:answered')} / {t('allProgrammes')}
-          </Grid.Column>
+      <Grid container className="header">
+        <Grid direction="row" className="no-print">
+          <Grid direction="column" floated="right">
+            <div className="side-note-large">
+              <PDFDownload componentRef={componentRef} />
+            </div>
+            <p><strong>{t('report:pdfNotification')}</strong></p>
+          </Grid>
         </Grid>
-        <div className="ui divider" />
+      </Grid>
+      <Grid
+        container
+        direction="row"
+        sx={{
+          justifyContent: "space-around",
+          alignItems: "left",
+        }}
+      >
+        <Typography variant='h4'>
+          {t('report:question')}
+        </Typography>
+        <Typography variant='h4'>
+          {year} - {t('writtenAnswers')}
+        </Typography>
+        <Typography variant='h4'>
+          {t('report:answered')} / {t('allProgrammes')}
+        </Typography>
+      </Grid>
+      <Divider />
+
         {questionsList.map(
           question =>
             questions.selected.includes(getLabel(question)) &&
@@ -80,25 +83,20 @@ const WrittenAnswers = ({
                   <Question
                     answers={allAnswers.get(question.id).filter(p => p.answer || p.comment)}
                     chosenProgrammes={chosenProgrammes}
-                    handleClick={handleClick}
                     meta
                     question={question}
-                    showing={
-                      chosenProgrammes.length < 2 || questions.open.includes(getLabel(question)) ? question.id : showing
-                    }
                     year={year}
                   />
                 )}
-                <div className="ui divider" />
+                <Divider />
               </div>
             ) : (
               <div key={question.id}>
                 <DisabledQuestion chosenProgrammes={chosenProgrammes} question={question} />
-                <div className="ui divider" />
+                <Divider />
               </div>
             ))
         )}
-      </Accordion>
     </div>
   )
 }

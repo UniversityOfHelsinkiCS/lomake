@@ -1,5 +1,11 @@
-import { Accordion, Grid } from 'semantic-ui-react'
-import { Chip } from '@mui/material'
+import Grid from '@mui/material/Grid'
+import Accordion from '@mui/material/Accordion'
+import AccordionSummary from '@mui/material/AccordionSummary'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
+import Chip from '@mui/material/Chip'
+import Box from '@mui/material/Box'
+import Divider from '@mui/material/Divider'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import { formKeys } from '../../../config/data'
@@ -12,17 +18,23 @@ const SingleProgramQuestion = ({ answers, question }) => {
   const form = useSelector(({ filters }) => filters.form)
 
   return (
-    <>
-      <Accordion.Title
-        active
-        className="question-header"
-        data-cy={`report-question-${question.id}`}
-        id={question.labelIndex}
-        index={question.id}
-      >
-        <Grid>
-          <Grid.Column className="question-caret noprint" width={1} />
-          <Grid.Column width={11}>
+    <Accordion sx={{ marginBottom: 1 }}>
+      <AccordionSummary
+          expandIcon={<ArrowDropDownIcon />}
+          aria-controls={question.labelIndex}
+          data-cy={`report-question-${question.id}`}
+          id={question.labelIndex}
+          key={question.id}
+        >
+        <Grid
+          container
+          direction="row"
+          sx={{
+            justifyContent: "space-between",
+          }}
+        > 
+          <Box width={10} />
+          <Box width={1100}>
             <span>
               <small className="question-title">
                 {form === formKeys.META_EVALUATION || form === formKeys.FACULTY_MONITORING
@@ -34,13 +46,12 @@ const SingleProgramQuestion = ({ answers, question }) => {
               {question.labelIndex}. {question.label.toUpperCase()}
             </p>
             <p className="question-description">{question.description}</p>
-          </Grid.Column>
-          <Grid.Column floated="right" width={4}>
-            <Chip className="question-answered-label" label="1 / 1" size="medium" />
-          </Grid.Column>
+          </Box>
+          <Chip className="question-answered-label" label="1 / 1" size="medium" />
         </Grid>
-      </Accordion.Title>
-      <Accordion.Content active className="question-content">
+      </AccordionSummary>
+      <Divider />
+      <AccordionDetails className="question-content">
         {answers
           ?.sort((a, b) => a.name.localeCompare(b.name))
           .map(programme => (
@@ -67,8 +78,8 @@ const SingleProgramQuestion = ({ answers, question }) => {
               </ul>
             </div>
           ))}
-      </Accordion.Content>
-    </>
+      </AccordionDetails>
+    </Accordion>
   )
 }
 
