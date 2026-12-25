@@ -76,7 +76,6 @@ export default {
     'read-more': 'Se mer',
     'read-less': 'Se mindre',
     otherTextBox: 'Något annat, vilket?',
-    send: 'Skicka',
     what: 'Vad',
     chooseFaculty: 'Välj en fakultet',
     chooseForm: 'Välj en svaren',
@@ -183,10 +182,6 @@ export default {
     universityActionSummaryTitle:
       'Fakulteterna antecknade sina utvecklingsobjekt och de åtgärder som behövs på följande sätt:',
     facultySummaryTitle: 'Ledningsgrupperna för fakultetens utbildningsprogram svarade på följande sätt:',
-    materialsUniversity:
-      'I blanketten har man lagt till en sammanfattning av svaren på översyn från fakulteten.<br /><br />I Oodikone har skapats en vy som stöd för översynen. I denna vy har man samlat in statistik om fakultetens studerande och hur deras studier framskrider. Nedan länk till Oodikone.',
-    materialsFaculty:
-      'I blanketten har man lagt till en sammanfattning av svaren på översyn från fakultetens utbildningsprogram.<br><br>I Oodikone har skapats en vy som stöd för översynen. I denna vy har man samlat in statistik om fakultetens studerande och hur deras studier framskrider. Nedan länk till fakultetens vy.',
     facultyInfo:
       'Denna översyn tar ett bredare grepp på situationen för <strong>fakultetets utbildningsprogram</strong> under de senaste tre åren.',
     canChange: 'Du kan redigera svaren efter att du har sparat',
@@ -242,12 +237,7 @@ export default {
     addMissing: 'Lägg till ett alternativ',
     progSummaryTitle: 'Svaren på årsuppföljningens frågor om temat under observationsperioden',
     materials: 'Bakgrundsmaterial',
-    materialsProg:
-      'Via länken nedan kan ni läsa alla svar som antecknats i samband med årsuppföljningen.<br/>På detta formulär har det dessutom till flera av frågorna bifogats en sammanfattning av de senaste tre årens svar på årsuppföljningens frågor om respektive tema.<br/>Till stöd för översynen har det skapats en vy i Oodikone. I vyn har det sammanställts central statistik om studenterna vid ert utbildningsprogram och er fakultet samt om studenternas studieframsteg. Nedan finns en länk till vyn på både program- och fakultetsnivå. ',
     summaryLinkProg: 'Granska alla svar från tidigare årsuppföljningar',
-    oodikoneProg: 'Granska utbildningsprogrammets uppgifter i Oodikone',
-    oodikoneFaculty: 'Granska fakultetens uppgifter i Oodikone',
-    oodikoneUniversity: 'Granska uppgifter i Oodikone',
     formReady: 'Svaren har sparats',
     modifyForm: 'Redigera svaren',
     modifyPlan: 'Redigera planen',

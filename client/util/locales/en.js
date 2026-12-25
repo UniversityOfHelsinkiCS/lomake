@@ -60,7 +60,6 @@ export default {
     colors_red: 'only red',
     colors_gray: 'Only gray',
     answers: 'answers',
-
     email: 'Email',
     cancel: 'Cancel',
     edit: 'Edit',
@@ -78,7 +77,6 @@ export default {
     'read-more': 'Show more',
     'read-less': 'Show less',
     otherTextBox: 'Other, please specify',
-    send: 'Send',
     what: 'What',
     chooseFaculty: 'Choose faculty',
     chooseForm: 'Choose form',
@@ -250,12 +248,7 @@ export default {
     universityActionSummaryTitle:
       'The faculties recorded their development areas and their required measures as follows:',
     materials: 'Supporting materials',
-    materialsProg:
-      'You can view all annual follow-up answers by following the below link.<br/> Additionally, a summary of annual follow-up answers related to each theme has been added to most questions in this form.<br/>A new view has also been added to Oodikone. This view contains a selection of key statistics about the students of your programme and faculty, and about the progress of their studies. Shown below are links to both programme and faculty views.',
     summaryLinkProg: 'View all previous annual follow-up answers',
-    oodikoneProg: 'View programme statistics in Oodikone',
-    oodikoneFaculty: 'View faculty statistics in Oodikone',
-    oodikoneUniversity: 'View statistics in Oodikone',
     rapo: 'View doctoral programme statistics in Rapo',
     metaPdfName: 'Review evaluation group`s assessments and proposals',
     metaPdfUrl: 'https://www.helsinki.fi/assets/drupal/2024-05/Review_evaluation_group_proposals_15_May_2024.pdf',
@@ -265,10 +258,6 @@ export default {
       "Language Centre's self-evaluation report <a href='https://workgroups.helsinki.fi/display/KTKKT/Kielikeskuksen+taustamateriaali+koulutusohjelmien+katselmuksen+tueksi' target='_blank'>here</a> (currently only in Finnish)",
     facultyInfo:
       'For this review you will consider the state of degree programmes of the <strong>faculty</strong> over the period of the three previous years.',
-    materialsUniversity:
-      'The questions in this form are accompanied by a summary of the answers given to the same theme by the faculties.<br /><br />A supporting view has been added to Oodikone. This view contains some of the key statistics about the students of the faculties, and about the progress of their studies. Link shown below.',
-    materialsFaculty:
-      'The questions in this form are accompanied by a summary of the answers given to the same theme by the steering groups of the faculty´s degree programmes.<br><br>A supporting view has been added to Oodikone. This view contains some of the key statistics about the students of the faculty, and about the progress of their studies. Link shown below.',
     yearlyAnswers: 'Annual follow-up answers',
     evaluationFacultyAnswers: 'Review in degree programmes answers',
     yearlyFacultyAnswers: 'Annual follow-up answers in degree programmes',

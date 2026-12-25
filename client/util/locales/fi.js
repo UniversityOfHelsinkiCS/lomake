@@ -76,7 +76,6 @@ export default {
     'read-more': 'Näytä lisää',
     'read-less': 'Näytä vähemmän',
     otherTextBox: 'Muu, mikä?',
-    send: 'Lähetä',
     what: 'Mikä',
     chooseFaculty: 'Valitse tiedekunta',
     chooseForm: 'Valitse lomake',
@@ -243,12 +242,7 @@ export default {
     universityActionSummaryTitle:
       'Tiedekunnat kirjasivat kehittämiskohteensa ja niiden vaatimat toimenpiteet seuraavasti:',
     materials: 'Taustamateriaali',
-    materialsProg:
-      'Alla olevasta linkistä voitte tarkastella kootusti kaikkia vuosiseurannassa kirjattuja vastauksia.<br/> Lisäksi tässä lomakkeessa on usean kysymyksen yhteyteen lisätty tiivistelmä kolmelta viimeisimmältä vuodelta kyseiseen teemaan liittyvien vuosiseurantakysymysten vastauksista. <br/>Oodikoneseen on luotu näkymä katselmoinnin tueksi. Tähän näkymään on kerätty keskeisimpiä tilastoja koulutusohjelmanne ja tiedekuntanne opiskelijoista ja heidän opintojensa etenemisestä. Alla linkki sekä koulutusohjelma- että tiedekuntatason näkymään.',
     summaryLinkProg: 'Tarkastelkaa kaikkia aiempien vuosiseurontojen vastauksia',
-    oodikoneProg: 'Tarkastelkaa koulutusohjelman tietoja Oodikoneessa',
-    oodikoneFaculty: 'Tarkastelkaa tiedekunnan tietoja Oodikoneessa',
-    oodikoneUniversity: 'Tiedot Oodikoneesta',
     rapo: 'Tarkastelkaa tohtoriohjelman tietoja Rapossa',
     metaPdfName: 'Katselmuksen arviointiryhmän arviot ja ehdotukset',
     metaPdfUrl:
@@ -259,11 +253,6 @@ export default {
       'Kielikeskuksen itsearviointiraportti luettavissa <a href="https://workgroups.helsinki.fi/display/KTKKT/Kielikeskuksen+taustamateriaali+koulutusohjelmien+katselmuksen+tueksi" target="_blank">täällä</a>',
     facultyInfo:
       'Katselmuksessa tarkastellaan <strong>tiedekunnan</strong> koulutusohjelmien tilannetta kolmelta viime vuodelta.',
-    materialsUniversity:
-      'Lomakkeessa on useimpien kysymyksien yhteyteen lisätty tiivistelmä tiedekuntien katselmuskysymysten vastauksista. <br/><br/>Oodikoneeseen on luotu näkymä katselmuksen tueksi. Tähän näkymään on kerätty keskeisimpiä tilastoja tiedekuntien opiskelijoista ja heidän opintojensa etenemisestä. Alla linkki yliopistotason näkymään.',
-    materialsFaculty:
-      'Lomakkeessa on useimpien kysymyksien yhteyteen lisätty tiivistelmä tiedekunnan koulutusohjelmien katselmuskysymysten vastauksista. <br/><br/>Oodikoneeseen on luotu näkymä katselmuksen tueksi. Tähän näkymään on kerätty keskeisimpiä tilastoja tiedekunnan opiskelijoista ja heidän opintojensa etenemisestä. Alla linkki tiedekuntatason näkymään.',
-    yearlyAnswers: 'Vuosiseurantojen vastaukset',
     evaluationFacultyAnswers: 'Katselmuksen vastaukset koulutusohjelmissa',
     yearlyFacultyAnswers: 'Vuosiseurantojen vastaukset koulutusohjelmissa',
     fillAllRequiredFields: 'Vähintään kolme ensimmäistä kysymystä tulee olla vastattu, mikäli haluaa tallentaa',
