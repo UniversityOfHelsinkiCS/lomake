@@ -1,15 +1,17 @@
 import { useSelector } from 'react-redux'
-import { Accordion, Icon } from 'semantic-ui-react'
+import Accordion from '@mui/material/Accordion'
+import AccordionSummary from '@mui/material/AccordionSummary'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
 import ReactMarkdown from 'react-markdown'
 import { useGetOrganisationDataQuery } from '../../../redux/organisation'
 import { CircularProgress } from '@mui/material'
 
-const FacultyCellModal = ({ modalData, setAccordionsOpen, accordionsOpen, t }) => {
+const FacultyCellModal = ({ modalData, t }) => {
   const lang = useSelector(state => state.language)
   const { data, isFetching } = useGetOrganisationDataQuery()
-
   if (isFetching) return <CircularProgress />
-
+  // TODO: check whether accordion is even needed
   return (
     <>
       <div
@@ -25,7 +27,7 @@ const FacultyCellModal = ({ modalData, setAccordionsOpen, accordionsOpen, t }) =
         }}
       >
         {modalData?.content?.answer ? (
-          <Accordion className="modal-accordion-container" exclusive={false}>
+          <div>
             {modalData.content
               ? Object.entries(modalData.content)
                   .sort((a, b) => {
@@ -39,13 +41,12 @@ const FacultyCellModal = ({ modalData, setAccordionsOpen, accordionsOpen, t }) =
                   })
                   .map(([key, value]) => {
                     return (
-                      <div key={`${key}-${value}`}>
-                        <Accordion.Title
-                          active={accordionsOpen[key] === true}
+                      <Accordion className="modal-accordion-container" exclusive={false} key={`${key}$-{value}`}>
+                        <AccordionSummary
                           className={`accordion-title-${key}`}
-                          onClick={() => setAccordionsOpen({ ...accordionsOpen, [key]: !accordionsOpen[key] })}
+                          expandIcon={<ArrowDropDownIcon />}
+                          aria-controls={value}
                         >
-                          <Icon name="angle down" />
                           <span
                             style={{
                               fontSize: '22px',
@@ -54,27 +55,27 @@ const FacultyCellModal = ({ modalData, setAccordionsOpen, accordionsOpen, t }) =
                             {' '}
                             {t(`overview:${key}ModalAccordion`)}
                           </span>
-                        </Accordion.Title>
+                        </AccordionSummary>
+
                         {value.map(answerContent => {
                           const programmeName = data
                             .find(f => f.code === modalData.facultyKey)
                             .programmes.find(p => p.key === answerContent.programme).name[lang]
                           return (
-                            <Accordion.Content
-                              active={accordionsOpen[key] === true}
+                            <AccordionDetails
                               className={`accordion-content-${key}`}
                               key={answerContent.programme}
                             >
                               <h4>{programmeName}</h4>
                               <ReactMarkdown>{answerContent.answer}</ReactMarkdown>
-                            </Accordion.Content>
+                            </AccordionDetails>
                           )
                         })}
-                      </div>
+                      </Accordion>
                     )
                   })
               : null}
-          </Accordion>
+          </div>
         ) : (
           <ReactMarkdown>{modalData.content}</ReactMarkdown>
         )}
