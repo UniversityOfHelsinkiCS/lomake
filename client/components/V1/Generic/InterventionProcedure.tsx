@@ -121,12 +121,7 @@ const InterventionProcedure = () => {
           return (
             <AccordionDetails key={groupKey}>
               <Typography>{t('document:keyFigureDescription')}</Typography>
-              <KeyDataCard
-                level={programmeData.level}
-                metadata={metadata}
-                programme={programmeData}
-                {...props}
-              />
+              <KeyDataCard level={programmeData.level} metadata={metadata} programme={programmeData} {...props} />
               <TextFieldCard
                 id={groupKey as ReportDataKey}
                 studyprogrammeKey={programmeKey}

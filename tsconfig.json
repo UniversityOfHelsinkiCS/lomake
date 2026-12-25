@@ -27,16 +27,10 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": false,
+    "noImplicitAny": false
   },
 
-  "include": [
-    "server/**/*",
-    "client/**/*",
-    "scripts/*",
-    "shared/**/*",
-    "theme.ts"
-  ],
+  "include": ["server/**/*", "client/**/*", "scripts/*", "shared/**/*", "theme.ts"],
   "exclude": ["node_modules", "build"],
   "references": [{ "path": "./tsconfig.node.json" }],
   "ts-node": {

@@ -20,19 +20,19 @@ const SingleProgramQuestion = ({ answers, question }) => {
   return (
     <Accordion sx={{ marginBottom: 1 }}>
       <AccordionSummary
-          expandIcon={<ArrowDropDownIcon />}
-          aria-controls={question.labelIndex}
-          data-cy={`report-question-${question.id}`}
-          id={question.labelIndex}
-          key={question.id}
-        >
+        expandIcon={<ArrowDropDownIcon />}
+        aria-controls={question.labelIndex}
+        data-cy={`report-question-${question.id}`}
+        id={question.labelIndex}
+        key={question.id}
+      >
         <Grid
           container
           direction="row"
           sx={{
-            justifyContent: "space-between",
+            justifyContent: 'space-between',
           }}
-        > 
+        >
           <Box width={10} />
           <Box width={1100}>
             <span>

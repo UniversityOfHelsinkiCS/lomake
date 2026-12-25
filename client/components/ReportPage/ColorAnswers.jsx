@@ -28,41 +28,43 @@ const ColorAnswers = ({ year, allAnswers, questionsList, chosenProgrammes, setAc
   return (
     <div className="tab-pane" ref={componentRef}>
       <Grid container spacing={2} className="header">
-        <Grid direction="row" sx={{ justifyContent: "center", alignItems: "center" }} className="no-print">
-          <Grid  direction="column" size={12} floated="right">
+        <Grid direction="row" sx={{ justifyContent: 'center', alignItems: 'center' }} className="no-print">
+          <Grid direction="column" size={12} floated="right">
             <div>
               <PDFDownload componentRef={componentRef} />
             </div>
-            <p><strong>{t('report:pdfNotification')}</strong></p>
+            <p>
+              <strong>{t('report:pdfNotification')}</strong>
+            </p>
           </Grid>
         </Grid>
         <Grid direction="column" floated="center" size={12}>
-          <Typography variant='h5' >{year} - {t('trafficLights')}</Typography> 
+          <Typography variant="h5">
+            {year} - {t('trafficLights')}
+          </Typography>
         </Grid>
       </Grid>
       <Divider />
       <Grid container columns={2} spacing={2}>
-        <Grid direction="column" sx={{ justifyContent: "center", alignItems: "center" }}>
-            <ColorLegend />
+        <Grid direction="column" sx={{ justifyContent: 'center', alignItems: 'center' }}>
+          <ColorLegend />
         </Grid>
-        <Grid direction="column" sx={{ justifyContent: "center", alignItems: "center" }}>
+        <Grid direction="column" sx={{ justifyContent: 'center', alignItems: 'center' }}>
           <FormGroup>
             <FormControlLabel
-              control={
-                <Switch checked={showEmpty} onChange={() => setShowEmpty(!showEmpty)} name="showEmpty" />
+              control={<Switch checked={showEmpty} onChange={() => setShowEmpty(!showEmpty)} name="showEmpty" />}
+              label={
+                form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING
+                  ? t('comparison:emptyFacultyAnswers')
+                  : t('comparison:emptyAnswers')
               }
-            label={
-              form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING
-                ? t('comparison:emptyFacultyAnswers')
-                : t('comparison:emptyAnswers')
-            }
             />
           </FormGroup>
         </Grid>
       </Grid>
-      <Divider/>
+      <Divider />
       <div style={{ paddingTop: '2em' }}>
-        <Grid container sx={{ justifyContent: "center", alignItems: "center" }} columns={3}>
+        <Grid container sx={{ justifyContent: 'center', alignItems: 'center' }} columns={3}>
           {questionsList.map(
             question =>
               allAnswers.get(question.id) &&

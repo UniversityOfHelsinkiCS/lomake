@@ -277,9 +277,7 @@
         "cypress/no-async-tests": "error",
         "cypress/unsafe-to-chain-command": "error"
       },
-      "jsPlugins": [
-        "eslint-plugin-cypress"
-      ],
+      "jsPlugins": ["eslint-plugin-cypress"],
       "globals": {
         "cy": "readonly",
         "Cypress": "readonly",

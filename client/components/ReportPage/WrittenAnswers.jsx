@@ -12,14 +12,7 @@ import Question from './Question'
 import DisabledQuestion from './DisabledQuestion'
 import './ReportPage.scss'
 
-const WrittenAnswers = ({
-  year,
-  usersProgrammes,
-  chosenProgrammes,
-  allAnswers,
-  questionsList,
-  meta = false,
-}) => {
+const WrittenAnswers = ({ year, usersProgrammes, chosenProgrammes, allAnswers, questionsList, meta = false }) => {
   const { t } = useTranslation()
   const componentRef = useRef()
   const questions = useSelector(({ filters }) => filters.questions)
@@ -45,7 +38,9 @@ const WrittenAnswers = ({
             <div className="side-note-large">
               <PDFDownload componentRef={componentRef} />
             </div>
-            <p><strong>{t('report:pdfNotification')}</strong></p>
+            <p>
+              <strong>{t('report:pdfNotification')}</strong>
+            </p>
           </Grid>
         </Grid>
       </Grid>
@@ -53,50 +48,48 @@ const WrittenAnswers = ({
         container
         direction="row"
         sx={{
-          justifyContent: "space-around",
-          alignItems: "left",
+          justifyContent: 'space-around',
+          alignItems: 'left',
         }}
       >
-        <Typography variant='h4'>
-          {t('report:question')}
-        </Typography>
-        <Typography variant='h4'>
+        <Typography variant="h4">{t('report:question')}</Typography>
+        <Typography variant="h4">
           {year} - {t('writtenAnswers')}
         </Typography>
-        <Typography variant='h4'>
+        <Typography variant="h4">
           {t('report:answered')} / {t('allProgrammes')}
         </Typography>
       </Grid>
       <Divider />
 
-        {questionsList.map(
-          question =>
-            questions.selected.includes(getLabel(question)) &&
-            (checkIfContent(question) ? (
-              <div key={question.id}>
-                {chosenProgrammes.length === 1 ? (
-                  <SingleProgramQuestion
-                    answers={allAnswers.get(question.id).filter(p => p.answer || p.comment)}
-                    question={question}
-                  />
-                ) : (
-                  <Question
-                    answers={allAnswers.get(question.id).filter(p => p.answer || p.comment)}
-                    chosenProgrammes={chosenProgrammes}
-                    meta
-                    question={question}
-                    year={year}
-                  />
-                )}
-                <Divider />
-              </div>
-            ) : (
-              <div key={question.id}>
-                <DisabledQuestion chosenProgrammes={chosenProgrammes} question={question} />
-                <Divider />
-              </div>
-            ))
-        )}
+      {questionsList.map(
+        question =>
+          questions.selected.includes(getLabel(question)) &&
+          (checkIfContent(question) ? (
+            <div key={question.id}>
+              {chosenProgrammes.length === 1 ? (
+                <SingleProgramQuestion
+                  answers={allAnswers.get(question.id).filter(p => p.answer || p.comment)}
+                  question={question}
+                />
+              ) : (
+                <Question
+                  answers={allAnswers.get(question.id).filter(p => p.answer || p.comment)}
+                  chosenProgrammes={chosenProgrammes}
+                  meta
+                  question={question}
+                  year={year}
+                />
+              )}
+              <Divider />
+            </div>
+          ) : (
+            <div key={question.id}>
+              <DisabledQuestion chosenProgrammes={chosenProgrammes} question={question} />
+              <Divider />
+            </div>
+          ))
+      )}
     </div>
   )
 }

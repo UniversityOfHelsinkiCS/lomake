@@ -22,11 +22,13 @@ const DisabledQuestion = ({ question, chosenProgrammes }) => {
         aria-controls={question.labelIndex}
         key={question.id}
       >
-        <Grid           container
+        <Grid
+          container
           direction="row"
           sx={{
-            justifyContent: "space-between",
-          }}>
+            justifyContent: 'space-between',
+          }}
+        >
           <Box width={10} />
           <Box width={1100}>
             <span>
@@ -42,7 +44,12 @@ const DisabledQuestion = ({ question, chosenProgrammes }) => {
             <p className="question-description-disabled">{question.description}</p>
             <p className="question-extrainfo">{question.extrainfo}</p>
           </Box>
-          <Chip className="question-answered-label" data-cy={`answered-label-${question.id}`} label={`0 / ${chosenProgrammes.length}`} size="medium" />
+          <Chip
+            className="question-answered-label"
+            data-cy={`answered-label-${question.id}`}
+            label={`0 / ${chosenProgrammes.length}`}
+            size="medium"
+          />
         </Grid>
       </AccordionSummary>
     </Accordion>

@@ -10,7 +10,8 @@
   .text {
     position: absolute;
     top: 30px;
-    > p, .logo {
+    > p,
+    .logo {
       color: colors.$toska-orange;
       font-weight: 200;
       text-align: center;

@@ -33,10 +33,10 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
 
   const commentAppendix = `${t('comment')}:\n\n`
 
-  const handleChange = (event) => setChosenColor(event.target.value)
+  const handleChange = event => setChosenColor(event.target.value)
 
   return (
-    <Accordion sx={{ marginBottom: 1}}>
+    <Accordion sx={{ marginBottom: 1 }}>
       <AccordionSummary
         data-cy={`report-question-${question.id}`}
         id={question.labelIndex}
@@ -45,11 +45,13 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
         aria-controls={question.labelIndex}
         key={question.id}
       >
-        <Grid           container
+        <Grid
+          container
           direction="row"
           sx={{
-            justifyContent: "space-between",
-          }}>
+            justifyContent: 'space-between',
+          }}
+        >
           <Box width={10} />
           <Box width={1100}>
             <span>
@@ -65,7 +67,12 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
             <p className="question-description">{question.description}</p>
             <p className="question-extrainfo">{question.extrainfo}</p>
           </Box>
-          <Chip className="question-answered-label" data-cy={`answered-label-${question.id}`} label={`${answers.length} / ${chosenProgrammes.length}`} size="medium" />
+          <Chip
+            className="question-answered-label"
+            data-cy={`answered-label-${question.id}`}
+            label={`${answers.length} / ${chosenProgrammes.length}`}
+            size="medium"
+          />
         </Grid>
       </AccordionSummary>
       <Divider />
@@ -82,14 +89,15 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
                 label="colors"
                 onChange={handleChange}
               >
-                {buttonColors.map(
-                  option => { return (
-                    <MenuItem key={option.key} value={option.value}>{option.text}</MenuItem>
-                )}
-                )}
-                </Select>
+                {buttonColors.map(option => {
+                  return (
+                    <MenuItem key={option.key} value={option.value}>
+                      {option.text}
+                    </MenuItem>
+                  )
+                })}
+              </Select>
             </FormControl>
-    
           </div>
           {answers.length > 0 ? (
             answers

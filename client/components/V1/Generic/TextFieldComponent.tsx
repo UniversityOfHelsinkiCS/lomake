@@ -48,7 +48,7 @@ const TextFieldComponent = ({ id, type, children }: TextFieldComponentProps) => 
     content,
     dataFromRedux,
     studyprogrammeKey: studyprogrammeKey || '',
-    year: year || '2026' ,
+    year: year || '2026',
   })
 
   const textFieldRef = useRef<HTMLInputElement>(null)
