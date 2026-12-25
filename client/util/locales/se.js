@@ -186,7 +186,11 @@ export default {
     facultySummaryTitle: 'Ledningsgrupperna för fakultetens utbildningsprogram svarade på följande sätt:',
     facultyInfo:
       'Denna översyn tar ett bredare grepp på situationen för <strong>fakultetets utbildningsprogram</strong> under de senaste tre åren.',
-    canChange: 'Du kan redigera svaren efter att du har sparat',
+    materialsUniversity:
+      'I blanketten har man lagt till en sammanfattning av svaren på översyn från fakulteten.',
+    materialsFaculty:
+      'I blanketten har man lagt till en sammanfattning av svaren på översyn från fakultetens utbildningsprogram.',
+      canChange: 'Du kan redigera svaren efter att du har sparat',
     title: 'DOKUMENTATION AV UTBILDNINGSPROGRAMMETS LÄGESBESKRIVNING',
     metaSubtitle: 'Prioritering av åtgärder i utbildningsprogram',
     metaCommentLabel: 'Övriga kommentarer',
