@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { Form } from 'semantic-ui-react'
 import Divider from '@mui/material/Divider'
 import { useSelector } from 'react-redux'
 import { colors } from '../../util/common'
@@ -41,7 +40,7 @@ const ChooseRadio = ({ id, label, description, required, extrainfo, radioOptions
   const hidePopupTrue = hidePopup === true
   return (
     <div className="form-choose-radio-area" data-cy={`choose-radio-container-${id}`} key={`${id}-${formType}-${lang}`}>
-      <Divider />
+      <Divider sx={{ marginBottom: 1, marginTop: 1 }} />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h3>
@@ -58,7 +57,7 @@ const ChooseRadio = ({ id, label, description, required, extrainfo, radioOptions
       ) : (
         <div style={{ height: '1em' }} />
       )}
-      <Form disabled={viewOnly}>
+      <form disabled={viewOnly}>
         <BasicRadio
           checked={state.value}
           direction={direction}
@@ -69,7 +68,7 @@ const ChooseRadio = ({ id, label, description, required, extrainfo, radioOptions
           type="choose"
           viewOnly={viewOnly}
         />
-      </Form>
+      </form>
     </div>
   )
 }
