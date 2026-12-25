@@ -53,7 +53,7 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
           }}
         >
           <Box width={10} />
-          <Box width={1100}>
+          <Box maxWidth={1100}>
             <span>
               <small className="question-title">
                 {form === formKeys.META_EVALUATION || form === formKeys.FACULTY_MONITORING

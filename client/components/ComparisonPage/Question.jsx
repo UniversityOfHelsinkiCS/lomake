@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Accordion, Grid } from 'semantic-ui-react'
+import Grid from '@mui/material/Grid'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import { Tooltip } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { romanize } from '../../util/common'
 import QuestionTitle from '../ReportPage/QuestionTitle'
-import { ChevronRight, ExpandMore } from '@mui/icons-material'
-import { Tooltip } from '@mui/material'
 
 const generateRandomKey = value => `${value}-${Math.random()}`
 
@@ -27,7 +28,7 @@ const ButtonPopup = ({ color, index, yearsIndex, buttons, filterColor }) => {
   )
 }
 
-const Question = ({ answers, question, handleClick, showing, form }) => {
+const Question = ({ answers, question, form }) => {
   const { t } = useTranslation()
   const stateLength = new Date().getFullYear() - 2019 + 1
   const [colors, setColors] = useState(Array(stateLength).fill('all'))
@@ -52,39 +53,26 @@ const Question = ({ answers, question, handleClick, showing, form }) => {
   if (!answers) return null
 
   const columnNumber = form === 'evaluation' ? answers.length + 1 : answers.length
-
   return (
-    <>
-      <Accordion.Title
-        active={showing}
-        className={`question-header ${showing && 'sticky-header'}`}
-        data-cy={`comparison-question-${question.id}`}
-        index={question.id}
-        onClick={handleClick}
-      >
-        <Grid>
-          <Grid.Column className="question-caret" width={1}>
-            {showing ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
-          </Grid.Column>
-          <Grid.Column width={15}>
-            <span>
-              <small className="question-title">
-                {romanize(question.titleIndex)} - {question.title}
-              </small>
-            </span>
-            <p className="question-label">
-              {question.labelIndex}. {question.label.toUpperCase()}
-            </p>
-          </Grid.Column>
-        </Grid>
-      </Accordion.Title>
-      <Accordion.Content active={showing}>
-        <Grid>
-          <Grid.Row columns={columnNumber}>
+    <Container maxWidth={'xl'}>
+        <Box width={300}>
+          <span>
+            <small className="question-title">
+              {romanize(question.titleIndex)} - {question.title}
+            </small>
+          </span>
+          <p className="question-label">
+            {question.labelIndex}. {question.label.toUpperCase()}
+          </p>
+        </Box>
+        <Grid container direction="row" columns={columnNumber}  sx={{
+            justifyContent: 'space-between',
+            alignItems: "flex-start"
+          }}>
             {answers.map(
               (year, yearsIndex) =>
                 yearSelection.includes(year.year) && (
-                  <Grid.Column className="question-content" key={generateRandomKey(year)}>
+                  <Box className="question-content" maxWidth={300} key={generateRandomKey(year)}>
                     <div className="comparison color-buttons noprint">
                       <label>{year.year}</label>
                       {!form === 'evaluation' &&
@@ -124,13 +112,11 @@ const Question = ({ answers, question, handleClick, showing, form }) => {
                     ) : (
                       <h4>{form === 'evaluation' ? t('empty') : t('noData')}</h4>
                     )}
-                  </Grid.Column>
+                  </Box>
                 )
             )}
-          </Grid.Row>
-        </Grid>
-      </Accordion.Content>
-    </>
+          </Grid>
+    </Container>
   )
 }
 

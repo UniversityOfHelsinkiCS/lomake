@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useParams } from 'react-router'
@@ -32,7 +32,6 @@ const PastAnswersViewFaculty = () => {
   const lang = useSelector(state => state.language)
   const user = useSelector(state => state.currentUser.data)
   const filters = useSelector(state => state.filters)
-  const [showingQuestion, setShowingQuestion] = useState(-1)
 
   const { pending, forProgramme } = useSelector(state => state.summaries)
   const allProgrammes = useSelector(state => state.studyProgrammes.data)
@@ -109,9 +108,7 @@ const PastAnswersViewFaculty = () => {
                     answers={getTotalWritten({ question, allAnswers, chosenKeys: [programmeKey] })}
                     chosenProgrammes={[programmeKey]}
                     form="evaluation"
-                    handleClick={() => setShowingQuestion(showingQuestion === question.id ? -1 : question.id)}
                     question={question}
-                    showing={showingQuestion === question.id}
                   />
                 </div>
               )

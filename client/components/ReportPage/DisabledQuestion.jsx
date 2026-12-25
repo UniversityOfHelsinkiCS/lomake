@@ -30,7 +30,7 @@ const DisabledQuestion = ({ question, chosenProgrammes }) => {
           }}
         >
           <Box width={10} />
-          <Box width={1100}>
+          <Box maxWidth={1100}>
             <span>
               <small className="question-title-disabled">
                 {form === formKeys.FACULTY_MONITORING

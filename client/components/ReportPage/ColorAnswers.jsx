@@ -6,6 +6,7 @@ import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 import Grid from '@mui/material/Grid'
 import Divider from '@mui/material/Divider'
+import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import { getLabel } from '../../util/common'
 import { formKeys } from '../../../config/data'
@@ -27,40 +28,39 @@ const ColorAnswers = ({ year, allAnswers, questionsList, chosenProgrammes, setAc
   const showFacultyPie = form === formKeys.EVALUATION_FACULTIES
   return (
     <div className="tab-pane" ref={componentRef}>
-      <Grid container spacing={2} className="header">
-        <Grid direction="row" sx={{ justifyContent: 'center', alignItems: 'center' }} className="no-print">
-          <Grid direction="column" size={12} floated="right">
-            <div>
-              <PDFDownload componentRef={componentRef} />
-            </div>
-            <p>
-              <strong>{t('report:pdfNotification')}</strong>
-            </p>
-          </Grid>
-        </Grid>
-        <Grid direction="column" floated="center" size={12}>
-          <Typography variant="h5">
-            {year} - {t('trafficLights')}
-          </Typography>
-        </Grid>
+      <Grid
+        container
+        direction="column"
+        sx={{
+          justifyContent: 'space-between',
+          padding: 2,
+        }}
+      >
+        <Box className="no-print">
+          <div>
+            <PDFDownload componentRef={componentRef} />
+          </div>
+          <p>
+            <strong>{t('report:pdfNotification')}</strong>
+          </p>
+        </Box>
+        <Typography variant="h5">
+          {year} - {t('trafficLights')}
+        </Typography>
       </Grid>
       <Divider />
       <Grid container columns={2} spacing={2}>
-        <Grid direction="column" sx={{ justifyContent: 'center', alignItems: 'center' }}>
-          <ColorLegend />
-        </Grid>
-        <Grid direction="column" sx={{ justifyContent: 'center', alignItems: 'center' }}>
-          <FormGroup>
-            <FormControlLabel
-              control={<Switch checked={showEmpty} onChange={() => setShowEmpty(!showEmpty)} name="showEmpty" />}
-              label={
-                form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING
-                  ? t('comparison:emptyFacultyAnswers')
-                  : t('comparison:emptyAnswers')
-              }
-            />
-          </FormGroup>
-        </Grid>
+        <ColorLegend />
+        <FormGroup>
+          <FormControlLabel
+            control={<Switch checked={showEmpty} onChange={() => setShowEmpty(!showEmpty)} name="showEmpty" />}
+            label={
+              form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING
+                ? t('comparison:emptyFacultyAnswers')
+                : t('comparison:emptyAnswers')
+            }
+          />
+        </FormGroup>
       </Grid>
       <Divider />
       <div style={{ paddingTop: '2em' }}>
