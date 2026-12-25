@@ -173,6 +173,8 @@ export default {
     emptyFacultyAnswers: 'Räkna in fakulteter utan svar på frågan',
   },
   formView: {
+    materialsProg:
+      'Via länken nedan kan ni läsa alla svar som antecknats i samband med årsuppföljningen.<br/>På detta formulär har det dessutom till flera av frågorna bifogats en sammanfattning av de senaste tre årens svar på årsuppföljningens frågor om respektive tema.<br/>Till stöd för översynen har det skapats en vy i Oodikone. I vyn har det sammanställts central statistik om studenterna vid ert utbildningsprogram och er fakultet samt om studenternas studieframsteg. Nedan finns en länk till vyn på både program- och fakultetsnivå. ',
     formError: 'Fel vid anslutning av sidan',
     formErrorButton: 'Klicka här för att ladda om sidan!',
     requiredActions: 'Åtgärder',
