@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { Dropdown } from 'semantic-ui-react'
+import Select from '@mui/material/Select'
+import InputLabel from '@mui/material/InputLabel'
+import FormControl from '@mui/material/FormControl'
+import MenuItem from '@mui/material/MenuItem'
 import Grid from '@mui/material/Grid'
 import Accordion from '@mui/material/Accordion'
 import AccordionSummary from '@mui/material/AccordionSummary'
@@ -30,7 +33,7 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
 
   const commentAppendix = `${t('comment')}:\n\n`
 
-  const handleChange = (_, { value }) => setChosenColor(value)
+  const handleChange = (event) => setChosenColor(event.target.value)
 
   return (
     <Accordion sx={{ marginBottom: 1}}>
@@ -70,12 +73,23 @@ const Question = ({ answers, question, chosenProgrammes, meta }) => {
         <AccordionDetails className="question-content">
           {chosenProgrammes.length > 1 && <div className="ui divider" />}
           <div className="color-buttons noprint" style={{ paddingBottom: '1em' }}>
-            <Dropdown
-              onChange={handleChange}
-              options={buttonColors}
-              text={t(`colors_${chosenColor}`)}
-              value={chosenColor}
-            />
+            <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+              <InputLabel id="select colors">{t(`colors_${chosenColor}`)}</InputLabel>
+              <Select
+                labelId="select colors"
+                id="select-colors"
+                value={chosenColor}
+                label="colors"
+                onChange={handleChange}
+              >
+                {buttonColors.map(
+                  option => { return (
+                    <MenuItem key={option.key} value={option.value}>{option.text}</MenuItem>
+                )}
+                )}
+                </Select>
+            </FormControl>
+    
           </div>
           {answers.length > 0 ? (
             answers
