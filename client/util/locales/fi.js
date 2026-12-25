@@ -255,7 +255,8 @@ export default {
       'Kielikeskuksen itsearviointiraportti luettavissa <a href="https://workgroups.helsinki.fi/display/KTKKT/Kielikeskuksen+taustamateriaali+koulutusohjelmien+katselmuksen+tueksi" target="_blank">täällä</a>',
     facultyInfo:
       'Katselmuksessa tarkastellaan <strong>tiedekunnan</strong> koulutusohjelmien tilannetta kolmelta viime vuodelta.',
-    materialsUniversity:
+    yearlyAnswers: 'Vuosiseurantojen vastaukset',
+      materialsUniversity:
       'Lomakkeessa on useimpien kysymyksien yhteyteen lisätty tiivistelmä tiedekuntien katselmuskysymysten vastauksista.',
     materialsFaculty:
       'Lomakkeessa on useimpien kysymyksien yhteyteen lisätty tiivistelmä tiedekunnan koulutusohjelmien katselmuskysymysten vastauksista.',
