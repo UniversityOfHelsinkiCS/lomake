@@ -1,7 +1,12 @@
 import { useState, useRef } from 'react'
 import { useSelector } from 'react-redux'
-import { Radio, Grid } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
+import FormGroup from '@mui/material/FormGroup'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Switch from '@mui/material/Switch'
+import Grid from '@mui/material/Grid'
+import Divider from '@mui/material/Divider'
+import Typography from '@mui/material/Typography'
 import { getLabel } from '../../util/common'
 import { formKeys } from '../../../config/data'
 
@@ -20,46 +25,44 @@ const ColorAnswers = ({ year, allAnswers, questionsList, chosenProgrammes, setAc
   }
 
   const showFacultyPie = form === formKeys.EVALUATION_FACULTIES
-
   return (
     <div className="tab-pane" ref={componentRef}>
-      <Grid className="header">
-        <Grid.Row className="noprint">
-          <Grid.Column floated="right">
-            <div className="side-note-large">
+      <Grid container spacing={2} className="header">
+        <Grid direction="row" sx={{ justifyContent: "center", alignItems: "center" }} className="no-print">
+          <Grid  direction="column" size={12} floated="right">
+            <div>
               <PDFDownload componentRef={componentRef} />
             </div>
-            <p className="report side-note-small">{t('report:pdfNotification')}</p>
-          </Grid.Column>
-        </Grid.Row>
-        <Grid.Column className="left" width={6} />
-        <Grid.Column className="center" width={6}>
-          {year} - {t('trafficLights')}
-        </Grid.Column>
+            <p><strong>{t('report:pdfNotification')}</strong></p>
+          </Grid>
+        </Grid>
+        <Grid direction="column" floated="center" size={12}>
+          <Typography variant='h5' >{year} - {t('trafficLights')}</Typography> 
+        </Grid>
       </Grid>
-      <div className="ui divider" />
-      <Grid columns={2}>
-        <Grid.Row style={{ display: 'flex', alignItems: 'center' }} textAlign="left">
-          <Grid.Column>
+      <Divider />
+      <Grid container columns={2} spacing={2}>
+        <Grid direction="column" sx={{ justifyContent: "center", alignItems: "center" }}>
             <ColorLegend />
-          </Grid.Column>
-          <Grid.Column>
-            <Radio
-              checked={showEmpty}
-              label={
-                form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING
-                  ? t('comparison:emptyFacultyAnswers')
-                  : t('comparison:emptyAnswers')
+        </Grid>
+        <Grid direction="column" sx={{ justifyContent: "center", alignItems: "center" }}>
+          <FormGroup>
+            <FormControlLabel
+              control={
+                <Switch checked={showEmpty} onChange={() => setShowEmpty(!showEmpty)} name="showEmpty" />
               }
-              onChange={() => setShowEmpty(!showEmpty)}
-              toggle
+            label={
+              form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING
+                ? t('comparison:emptyFacultyAnswers')
+                : t('comparison:emptyAnswers')
+            }
             />
-          </Grid.Column>
-        </Grid.Row>
+          </FormGroup>
+        </Grid>
       </Grid>
-      <div className="ui divider" />
+      <Divider/>
       <div style={{ paddingTop: '2em' }}>
-        <Grid centered columns={3}>
+        <Grid container sx={{ justifyContent: "center", alignItems: "center" }} columns={3}>
           {questionsList.map(
             question =>
               allAnswers.get(question.id) &&
