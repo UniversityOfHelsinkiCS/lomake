@@ -256,7 +256,7 @@ export default {
     facultyInfo:
       'Katselmuksessa tarkastellaan <strong>tiedekunnan</strong> koulutusohjelmien tilannetta kolmelta viime vuodelta.',
     yearlyAnswers: 'Vuosiseurantojen vastaukset',
-      materialsUniversity:
+    materialsUniversity:
       'Lomakkeessa on useimpien kysymyksien yhteyteen lisätty tiivistelmä tiedekuntien katselmuskysymysten vastauksista.',
     materialsFaculty:
       'Lomakkeessa on useimpien kysymyksien yhteyteen lisätty tiivistelmä tiedekunnan koulutusohjelmien katselmuskysymysten vastauksista.',

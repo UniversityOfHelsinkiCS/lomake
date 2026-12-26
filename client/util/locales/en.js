@@ -261,7 +261,7 @@ export default {
     facultyInfo:
       'For this review you will consider the state of degree programmes of the <strong>faculty</strong> over the period of the three previous years.',
     yearlyAnswers: 'Annual follow-up answers',
- materialsUniversity:
+    materialsUniversity:
       'The questions in this form are accompanied by a summary of the answers given to the same theme by the faculties.',
     materialsFaculty:
       'The questions in this form are accompanied by a summary of the answers given to the same theme by the steering groups of the faculty´s degree programmes.',
