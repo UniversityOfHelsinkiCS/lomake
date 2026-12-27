@@ -4,7 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router'
-import { Button, Dropdown, Menu, MenuItem } from 'semantic-ui-react'
+import Button from '@mui/material/Button'
+import Container from '@mui/material/Container'
+import Typography from '@mui/material/Typography'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
 import CsvDownload from '../../Generic/CsvDownload'
 import { filterFromUrl } from '../../../util/common'
 import { useVisibleOverviewProgrammes } from '../../../util/overview'
@@ -21,7 +25,8 @@ const ProgrammeLevelOverview = () => {
   const { t } = useTranslation()
   const [filter, setFilter] = useState('')
   const [modalData, setModalData] = useState(null)
-  const [showCsv, setShowCsv] = useState(false)
+  const [anchorEl, setAnchorEl] = useState(null)
+  const open = Boolean(anchorEl)
   const [programControlsToShow, setProgramControlsToShow] = useState(null)
   const [statsToShow, setStatsToShow] = useState(null)
   const [showAllProgrammes, setShowAllProgrammes] = useState(false)
@@ -53,6 +58,13 @@ const ProgrammeLevelOverview = () => {
     setShowAllProgrammes(!showAllProgrammes)
   }
 
+  const handleClick = event => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null)
+  }
   const usersProgrammes = useVisibleOverviewProgrammes({ currentUser, programmes, showAllProgrammes, form })
 
   const filteredProgrammes = useMemo(() => {
@@ -96,40 +108,53 @@ const ProgrammeLevelOverview = () => {
 
       {usersProgrammes.length > 0 ? (
         <>
-          <Menu className="filter-row" secondary size="large">
-            <MenuItem header>
-              <h2>{t('evaluation').toUpperCase()}</h2>
-            </MenuItem>
-            <MenuItem>
-              <Button as={Link} data-cy="nav-report" secondary size="big" to="/report?form=4">
-                {t('overview:readAnswers')}
-              </Button>
-            </MenuItem>
-            <MenuItem>
-              <YearSelector size="extra-small" />
-            </MenuItem>
-
-            <MenuItem position="right">
-              <Dropdown
-                className="button basic gray csv-download"
-                data-cy="csv-download"
-                direction="left"
-                onClick={() => setShowCsv(true)}
-                text={t('overview:csvDownload')}
-              >
-                {showCsv ? (
-                  <Dropdown.Menu>
-                    <Dropdown.Item>
-                      <CsvDownload form={form} view="overview" wantedData="written" />
-                    </Dropdown.Item>
-                    <Dropdown.Item>
-                      <CsvDownload form={form} view="overview" wantedData="colors" />
-                    </Dropdown.Item>
-                  </Dropdown.Menu>
-                ) : null}
-              </Dropdown>
-            </MenuItem>
-          </Menu>
+          <Container maxWidth={'xl'} sx={{ flexDirection: 'row', display: 'flex' }}>
+            <Typography variant="h2" sx={{ paddingTop: 3, paddingRight: 5 }}>
+              {t('evaluation').toUpperCase()}
+            </Typography>
+            <Button
+              sx={{ marginTop: 2, marginRight: 5, padding: 1 }}
+              as={Link}
+              data-cy="nav-report"
+              to="/report?form=5"
+            >
+              {t('overview:readAnswers')}
+            </Button>
+            <YearSelector size="extra-small" />
+            <Button
+              className="button basic gray csv-download"
+              data-cy="csv-download"
+              direction="left"
+              id="csv-download-button"
+              aria-controls={open ? 'csv-download-menu' : undefined}
+              aria-haspopup="true"
+              aria-expanded={open}
+              onClick={handleClick}
+              variant="outlined"
+              color="disabled"
+              sx={{ margin: 2 }}
+            >
+              {t('overview:csvDownload')}
+            </Button>
+            <Menu
+              id="csv-download-menu"
+              anchorEl={anchorEl}
+              open={open}
+              onClose={handleClose}
+              slotProps={{
+                list: {
+                  'aria-labelledby': 'csv-download-button',
+                },
+              }}
+            >
+              <MenuItem onClick={handleClose}>
+                <CsvDownload form={form} view="overview" wantedData="written" />
+              </MenuItem>
+              <MenuItem onClick={handleClose}>
+                <CsvDownload form={form} view="overview" wantedData="colors" />
+              </MenuItem>
+            </Menu>
+          </Container>
           <div>
             <ColorTable
               filterValue={filter}

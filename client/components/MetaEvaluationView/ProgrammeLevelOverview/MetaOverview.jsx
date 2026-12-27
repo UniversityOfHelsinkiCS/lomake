@@ -1,7 +1,11 @@
 import { useState, useEffect, useMemo } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router'
-import { Button, Dropdown, Menu, MenuItem } from 'semantic-ui-react'
+import Button from '@mui/material/Button'
+import Container from '@mui/material/Container'
+import Typography from '@mui/material/Typography'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
 import CircularProgress from '@mui/material/CircularProgress'
 import { filterFromUrl, filterUserProgrammes } from '../../../util/common'
 import useDebounce from '../../../util/useDebounce'
@@ -28,12 +32,14 @@ const MetaOverview = ({
   handleShowAllProgrammes,
 }) => {
   const [filter, setFilter] = useState('')
+
   const [modalData, setModalData] = useState(null)
-  const [showCsv, setShowCsv] = useState(false)
   const [programControlsToShow, setProgramControlsToShow] = useState(null)
   const [statsToShow, setStatsToShow] = useState(null)
   const debouncedFilter = useDebounce(filter, 200)
   const titleText = `${t('metaevaluation').toUpperCase()}`
+  const [anchorEl, setAnchorEl] = useState(null)
+  const open = Boolean(anchorEl)
 
   useEffect(() => {
     const filterQuery = filterFromUrl()
@@ -53,6 +59,14 @@ const MetaOverview = ({
   const handleFilterChange = e => {
     window.history.pushState({}, '', `${basePath}meta-evaluation?filter=${e.target.value}`)
     setFilter(e.target.value)
+  }
+
+  const handleClick = event => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null)
   }
 
   const renderModal = () => {
@@ -91,57 +105,65 @@ const MetaOverview = ({
   return (
     <>
       {renderModal()}
-      <Menu className="filter-row" secondary size="large">
-        <MenuItem header style={{ paddingLeft: 0 }}>
-          <h2 style={{ maxWidth: '16em' }}>{titleText}</h2>
-        </MenuItem>
-        <MenuItem>
-          <Button
-            as={Link}
-            data-cy="nav-report"
-            secondary
-            size="big"
-            to={filter ? `/meta-evaluation/answers?filter=${filter}` : '/meta-evaluation/answers'}
-          >
-            {t('overview:readAnswers')}
-          </Button>
-        </MenuItem>
-        <MenuItem>
-          <Button as={Link} data-cy="nav-comparison" size="big" to="/report?form=7">
-            {t('overview:compareAnswers')}
-          </Button>
-        </MenuItem>
-        <MenuItem>
-          <YearSelector size="extra-small" />
-        </MenuItem>
-        <DegreeDropdown />
+      <Container maxWidth={'1500'} sx={{ flexDirection: 'row', display: 'flex', alignItems: 'left' }}>
+        <Typography width={450} variant="h2">
+          {titleText}
+        </Typography>
+        <Button
+          as={Link}
+          sx={{ margin: 1 }}
+          data-cy="nav-report"
+          to={filter ? `/meta-evaluation/answers?filter=${filter}` : '/meta-evaluation/answers'}
+        >
+          {t('overview:readAnswers')}
+        </Button>
+        <Button sx={{ margin: 1 }} as={Link} data-cy="nav-comparison" to="/report?form=7">
+          {t('overview:compareAnswers')}
+        </Button>
+        <YearSelector size="extra-small" />
+        <DegreeDropdown marginTop={3} />
         <FacultyDropdown
-          debouncedFilter={debouncedFilter}
           faculties={faculties}
           handleFilterChange={handleDropdownFilterChange}
+          filter={filter}
           lang={lang}
           programmes={programmes}
           t={t}
         />
-        <MenuItem position="right">
-          <Dropdown
-            className="button basic gray csv-download"
-            data-cy="csv-download"
-            direction="left"
-            onClick={() => setShowCsv(!showCsv)}
-            text={t('overview:csvDownload')}
-          >
-            <Dropdown.Menu>
-              <Dropdown.Item>
-                <CsvDownload form={form} view="overview" wantedData="written" />
-              </Dropdown.Item>
-              <Dropdown.Item>
-                <CsvDownload form={form} view="overview" wantedData="colors" />
-              </Dropdown.Item>
-            </Dropdown.Menu>
-          </Dropdown>
-        </MenuItem>
-      </Menu>
+        <Button
+          className="button basic gray csv-download"
+          data-cy="csv-download"
+          direction="left"
+          id="csv-download-button"
+          aria-controls={open ? 'csv-download-menu' : undefined}
+          aria-haspopup="true"
+          aria-expanded={open}
+          onClick={handleClick}
+          variant="outlined"
+          color="disabled"
+          sx={{ margin: 1, padding: 1 }}
+        >
+          {t('overview:csvDownload')}
+        </Button>
+        <Menu
+          id="csv-download-menu"
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleClose}
+          slotProps={{
+            list: {
+              'aria-labelledby': 'csv-download-button',
+            },
+          }}
+        >
+          <MenuItem onClick={handleClose}>
+            <CsvDownload form={form} view="overview" wantedData="written" />
+          </MenuItem>
+          <MenuItem onClick={handleClose}>
+            <CsvDownload form={form} view="overview" wantedData="colors" />
+          </MenuItem>
+        </Menu>
+      </Container>
       <div>
         <ColorTable
           filterValue={filter}

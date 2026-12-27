@@ -3,7 +3,16 @@ import { useEffect, useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
-import { Button, Dropdown, Input, Menu, MenuItem } from 'semantic-ui-react'
+import Button from '@mui/material/Button'
+import Container from '@mui/material/Container'
+import Typography from '@mui/material/Typography'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import SearchIcon from '@mui/icons-material/Search'
+import Input from '@mui/material/Input'
+import InputAdornment from '@mui/material/InputAdornment'
+import MenuItem from '@mui/material/MenuItem'
+import FormControl from '@mui/material/FormControl'
+import Select from '@mui/material/Select'
 import { getAllTempAnswersAction } from '../../../redux/tempAnswersReducer'
 import {
   modifiedQuestions,
@@ -109,42 +118,52 @@ const ProgrammeLevelAnswers = () => {
 
   return (
     <div style={{ width: '80%' }}>
-      <Menu secondary size="large">
-        <MenuItem>
-          <Button as={Link} icon="arrow left" to={filter ? `/meta-evaluation?filter=${filter}` : '/meta-evaluation'} />
-        </MenuItem>
-        <MenuItem header>{t('metaEvaluationAnswers').toUpperCase()}</MenuItem>
-        <DegreeDropdown />
-        <MenuItem>
-          <FacultyDropdown
-            debouncedFilter={debouncedFilter}
-            faculties={faculties}
-            handleFilterChange={handleDropdownFilterChange}
-            lang={lang}
-            programmes={usersProgrammes}
-            t={t}
-          />
-        </MenuItem>
-        <MenuItem>
-          <Dropdown
+      <Container maxWidth={'xl'} sx={{ flexDirection: 'row', display: 'flex' }}>
+        <Button as={Link} to={filter ? `/meta-evaluation?filter=${filter}` : '/meta-evaluation'} sx={{ marginTop: 2 }}>
+          <ArrowBackIcon />
+        </Button>
+        <Typography marginTop={3} variant="h3">
+          {t('metaEvaluationAnswers').toUpperCase()}
+        </Typography>
+        <DegreeDropdown marginTop={2.7} />
+        <FacultyDropdown
+          debouncedFilter={debouncedFilter}
+          faculties={faculties}
+          handleFilterChange={handleDropdownFilterChange}
+          lang={lang}
+          programmes={usersProgrammes}
+          t={t}
+        />
+        <FormControl sx={{ marginTop: 2.7, marginLeft: 2, marginRight: 2 }}>
+          <Select
             data-cy="content-type-dropdown"
-            onChange={(_, { value }) => setAnswerFilter(value)}
-            options={filterOptions}
-            selection
+            variant="standard"
             value={answerFilter}
-          />
-        </MenuItem>
-        <MenuItem position="right">
-          <Input
-            data-cy="overviewpage-filter"
-            icon="search"
-            onChange={handleFilterChange}
-            placeholder={t('programmeFilter')}
-            size="small"
-            value={filter}
-          />
-        </MenuItem>
-      </Menu>
+            onChange={event => setAnswerFilter(event.target.value)}
+          >
+            {filterOptions.map(option => {
+              return (
+                <MenuItem value={option.value} key={option.key}>
+                  {option.text}
+                </MenuItem>
+              )
+            })}
+          </Select>
+        </FormControl>
+        <Input
+          sx={{ marginBottom: 0.8, marginTop: 2.2 }}
+          data-cy="overviewpage-filter"
+          onChange={handleFilterChange}
+          placeholder={t('programmeFilter')}
+          size="small"
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          }
+          value={filter}
+        />
+      </Container>
       <WrittenAnswers
         allAnswers={filteredAnswersList}
         chosenProgrammes={filteredProgrammes}
