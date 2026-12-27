@@ -1,5 +1,9 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { Form, Radio } from 'semantic-ui-react'
+import Radio from '@mui/material/Radio'
+import RadioGroup from '@mui/material/RadioGroup'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import FormControl from '@mui/material/FormControl'
+import FormLabel from '@mui/material/FormLabel'
 import { useTranslation } from 'react-i18next'
 import { setLevel, clearLevelSpecificFilters } from '../../redux/filterReducer'
 import './Generic.scss'
@@ -24,73 +28,54 @@ const LevelFilter = ({ comparison }) => {
     levels[p.level] = true
   })
 
-  const handleChange = (e, { value }) => {
-    dispatch(setLevel(value))
+  const handleChange = event => {
+    dispatch(setLevel(event.target.value))
     dispatch(clearLevelSpecificFilters())
   }
 
   return (
-    <div className="level-filter" style={{ display: 'flex', alignItems: 'center' }}>
-      <Form>
-        <Form.Group inline>
-          <Form.Field>
-            <label>{comparison ? t('generic:compareLevel') : t('generic:levelFilter')}</label>
-          </Form.Field>
-
-          <Form.Field>
-            <Radio
-              checked={level === 'allProgrammes'}
-              label={t('allProgrammes')}
-              name="allProgrammes"
-              onChange={handleChange}
-              value="allProgrammes"
-            />
-          </Form.Field>
-          <Form.Field>
-            <Radio
-              checked={level === 'bachelor'}
-              disabled={!levels.bachelor}
-              label={t('bachelor')}
-              name="bachelor"
-              onChange={handleChange}
-              value="bachelor"
-            />
-          </Form.Field>
-          <Form.Field>
-            <Radio
-              checked={level === 'master'}
-              data-cy="master-filter"
-              disabled={!levels.master}
-              label={t('master')}
-              name="master"
-              onChange={handleChange}
-              value="master"
-            />
-          </Form.Field>
-          <Form.Field>
-            <Radio
-              checked={level === 'doctoral'}
-              data-cy="doctoral-filter"
-              disabled={!levels.doctoral}
-              label={t('doctoral')}
-              name="doctoral"
-              onChange={handleChange}
-              value="doctoral"
-            />
-          </Form.Field>
-          <Form.Field>
-            <Radio
-              checked={level === 'international'}
-              disabled={!levels.international}
-              label={t('international')}
-              name="international"
-              onChange={handleChange}
-              value="international"
-            />
-          </Form.Field>
-        </Form.Group>
-      </Form>
-    </div>
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id="comparison-label">
+        {comparison ? t('generic:compareLevel') : t('generic:levelFilter')}
+      </FormLabel>
+      <RadioGroup
+        aria-labelledby={`comparison-level-group`}
+        name="comparison-buttons-group"
+        value={level}
+        row
+        onChange={handleChange}
+      >
+        <FormControlLabel
+          data-cy="allProgrammes-filter"
+          value="allProgrammes"
+          control={<Radio />}
+          label={t('allProgrammes')}
+        />
+        <FormControlLabel
+          data-cy="bachelor-filter"
+          value="bachelor"
+          control={<Radio disabled={!levels.bachelor} />}
+          label={t('bachelor')}
+        />
+        <FormControlLabel
+          data-cy="master-filter"
+          value="master"
+          control={<Radio disabled={!levels.master} />}
+          label={t('master')}
+        />
+        <FormControlLabel
+          data-cy="doctoral-filter"
+          value="doctoral"
+          control={<Radio disabled={!levels.doctoral} />}
+          label={t('doctoral')}
+        />
+        <FormControlLabel
+          value="international"
+          control={<Radio disabled={!levels.international} />}
+          label={t('international')}
+        />
+      </RadioGroup>
+    </FormControl>
   )
 }
 

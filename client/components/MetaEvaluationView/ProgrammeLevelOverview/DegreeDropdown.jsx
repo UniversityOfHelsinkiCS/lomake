@@ -1,51 +1,43 @@
-import { MenuItem, Dropdown } from 'semantic-ui-react'
+import MenuItem from '@mui/material/MenuItem'
+import FormControl from '@mui/material/FormControl'
+import Select from '@mui/material/Select'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { setLevel } from '../../../redux/filterReducer'
 
-const DegreeDropdown = () => {
+const DegreeDropdown = ({ marginTop }) => {
   const { t } = useTranslation()
   const level = useSelector(({ filters }) => filters.level)
   const dispatch = useDispatch()
 
-  const levelText = level === 'international' || level === 'allProgrammes' ? 'bachelorMasterToggle' : level
-
+  const handleChange = event => {
+    dispatch(setLevel(event.target.value))
+  }
   return (
-    <MenuItem>
-      <Dropdown className="button basic gray" data-cy="degreeDropdown" direction="left" text={t(`${levelText}`)}>
-        <Dropdown.Menu>
-          <Dropdown.Item
-            onClick={() => {
-              dispatch(setLevel('allProgrammes'))
-            }}
-          >
-            <p data-cy="bachelorOptionText">{t('bachelorMasterToggle')}</p>
-          </Dropdown.Item>
-          <Dropdown.Item
-            onClick={() => {
-              dispatch(setLevel('doctoral'))
-            }}
-          >
-            <p data-cy="doctoralOptionText">{t('doctoral')}</p>
-          </Dropdown.Item>
-          <Dropdown.Item
-            onClick={() => {
-              dispatch(setLevel('master'))
-            }}
-          >
-            <p data-cy="masterOptionText">{t('master')}</p>
-          </Dropdown.Item>
-
-          <Dropdown.Item
-            onClick={() => {
-              dispatch(setLevel('bachelor'))
-            }}
-          >
-            <p data-cy="bachelorOptionText">{t('bachelor')}</p>
-          </Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown>
-    </MenuItem>
+    <div>
+      <FormControl variant="standard" sx={{ marginTop: marginTop ?? 4, marginLeft: 2 }}>
+        <Select
+          data-cy="degreeDropdown"
+          aria-label="degree-drop-down"
+          id="degree-drop-down"
+          value={level}
+          onChange={handleChange}
+        >
+          <MenuItem value="allProgrammes" data-cy="bachelorOptionText">
+            {t('bachelorMasterToggle')}
+          </MenuItem>
+          <MenuItem value="doctoral" data-cy="doctoralOptionText">
+            {t('doctoral')}
+          </MenuItem>
+          <MenuItem value="master" data-cy="masterOptionText">
+            {t('master')}
+          </MenuItem>
+          <MenuItem value="bachelor" data-cy="bachelorOptionText">
+            {t('bachelor')}
+          </MenuItem>
+        </Select>
+      </FormControl>
+    </div>
   )
 }
 

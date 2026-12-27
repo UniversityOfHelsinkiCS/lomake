@@ -1,27 +1,15 @@
 import React from 'react'
-import { Radio, Form, Input, Popup } from 'semantic-ui-react'
+import FormControl from '@mui/material/FormControl'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import FormGroup from '@mui/material/FormGroup'
+import Radio from '@mui/material/Radio'
+import Tooltip from '@mui/material/Tooltip'
+import Input from '@mui/material/Input'
 import { useTranslation } from 'react-i18next'
 import './Generic.scss'
 
-const BasicRadio = ({
-  id,
-  radioButtonLabels,
-  direction,
-  handleClick,
-  viewOnly,
-  type,
-  checked,
-  handleOtherField,
-  hidePopup,
-}) => {
+const BasicRadio = ({ id, radioButtonLabels, direction, viewOnly, type, checked, hidePopup }) => {
   const { t } = useTranslation()
-  const handleChange = label => {
-    if (type === 'choose') {
-      handleClick(label)
-    } else {
-      handleClick({ firstPart: checked.firstValue, secondPart: label })
-    }
-  }
 
   const isChecked = value => {
     return type === 'choose' ? checked === value : checked.secondValue === value
@@ -49,83 +37,67 @@ const BasicRadio = ({
             return (
               <React.Fragment key={o.id}>
                 {!hidePopup ? (
-                  <Popup
-                    content={<p>{toolTipText}</p>}
-                    popper={{ id: 'popper-container', style: { zIndex: 2000 } }}
-                    position="bottom center"
-                    trigger={
-                      <Form.Field
+                  <Tooltip title={<p>{toolTipText}</p>} position="bottom center">
+                    <FormControl>
+                      <FormControlLabel
                         disabled={viewOnly}
                         key={`basic-radio-${id}-${o.id}`}
-                        style={
+                        sx={
                           direction !== 'horizontal'
                             ? { display: 'flex', marginBottom: '0.2em' }
                             : { marginLeft: '2em', textAlign: 'center' }
                         }
-                      >
+                        control={
+                          <Radio
+                            checked={isChecked(o.id)}
+                            disabled={viewOnly}
+                            name="basic-radio"
+                            sx={{ display: 'flex', alignItems: 'center' }}
+                          />
+                        }
+                        value={o.label}
+                        label={o.label}
+                      />
+                    </FormControl>
+                  </Tooltip>
+                ) : (
+                  <FormControl>
+                    <FormControlLabel
+                      disabled={viewOnly}
+                      key={`basic-radio-${id}-${o.id}`}
+                      sx={
+                        direction !== 'horizontal'
+                          ? { display: 'flex', marginBottom: '0.2em' }
+                          : { marginLeft: '2em', textAlign: 'center' }
+                      }
+                      control={
                         <Radio
                           checked={isChecked(o.id)}
                           disabled={viewOnly}
-                          label={
-                            <label
-                              data-cy={`basic-radio-${o.id}`}
-                              style={direction !== 'horizontal' ? { display: 'flex', marginLeft: '1.5em' } : null}
-                            >
-                              {o.label}
-                            </label>
-                          }
                           name="basic-radio"
-                          onClick={() => handleChange(o.id)}
-                          style={{ display: 'flex', alignItems: 'center' }}
-                          value={o.label}
+                          sx={{ display: 'flex', alignItems: 'center' }}
                         />
-                      </Form.Field>
-                    }
-                  />
-                ) : (
-                  <Form.Field
-                    disabled={viewOnly}
-                    key={`basic-radio-${id}-${o.id}`}
-                    style={
-                      direction !== 'horizontal'
-                        ? { display: 'flex', marginBottom: '0.2em' }
-                        : { marginLeft: '2em', textAlign: 'center' }
-                    }
-                  >
-                    <Radio
-                      checked={isChecked(o.id)}
-                      disabled={viewOnly}
-                      label={
-                        <label
-                          data-cy={`basic-radio-${o.id}`}
-                          style={direction !== 'horizontal' ? { display: 'flex', marginLeft: '1.5em' } : null}
-                        >
-                          {o.label}
-                        </label>
                       }
-                      name="basic-radio"
-                      onClick={() => handleChange(o.id)}
-                      style={{ display: 'flex', alignItems: 'center' }}
                       value={o.label}
+                      label={o.label}
                     />
-                  </Form.Field>
+                  </FormControl>
                 )}
               </React.Fragment>
             )
           })}
           {checked.secondValue === 'other' ? (
-            <Form.Field>
+            <FormGroup>
               <Input
                 data-cy={`${type}-basic-input-other-field`}
                 disabled={viewOnly}
-                onChange={value => handleOtherField({ input: value, level: 2 })}
                 placeholder={t('what')}
                 size="small"
-                style={{ width: '60%' }}
+                sx={{ width: '60%' }}
                 value={checked.thirdValue}
                 version="degree-reform"
               />
-            </Form.Field>
+            </FormGroup>
           ) : null}
         </div>
       ) : (

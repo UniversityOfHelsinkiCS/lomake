@@ -1,7 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { Select } from 'semantic-ui-react'
+import Select from '@mui/material/Select'
+import InputLabel from '@mui/material/InputLabel'
+import FormControl from '@mui/material/FormControl'
+import MenuItem from '@mui/material/MenuItem'
 import { useTranslation } from 'react-i18next'
 import { setForm } from '../../redux/filterReducer'
 import './Generic.scss'
@@ -26,40 +29,55 @@ const FormFilter = ({ version = null, comparison = false }) => {
     }
   }, [])
 
-  const handleChange = (e, { value }) => {
-    dispatch(setForm(value))
+  const handleChange = event => {
+    dispatch(setForm(event.target.value))
   }
 
   if (comparison)
     return (
       <div className="year-filter-small">
-        <label style={{ paddingRight: '1em' }}>{t('chooseForm')}</label>
-        <Select
-          className="button basic gray"
-          data-cy="form-filter"
-          fluid
-          onChange={handleChange}
-          options={options}
-          selection
-          style={{ width: '280px' }}
-          value={filterForm}
-        />
+        <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+          <InputLabel id="select-form">{t('chooseForm')}</InputLabel>
+          <label style={{ paddingRight: '1em' }}>{t('chooseForm')}</label>
+          <Select
+            className="button basic gray"
+            data-cy="form-filter"
+            onChange={handleChange}
+            aria-label="choose-form"
+            value={filterForm}
+          >
+            {options.map(option => {
+              return (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.text}
+                </MenuItem>
+              )
+            })}
+          </Select>
+        </FormControl>
       </div>
     )
 
   return (
     <div className={filterForm !== 4 ? `form-filter-small` : `form-filter-small-${filterForm}`}>
-      <label style={{ paddingRight: '1em' }}>{t('chooseForm')}</label>
-      <Select
-        className="button basic gray"
-        data-cy="form-filter"
-        fluid
-        onChange={handleChange}
-        options={options}
-        selection
-        style={{ width: '280px' }}
-        value={filterForm}
-      />
+      <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+        <InputLabel id="select-form">{t('chooseForm')}</InputLabel>
+        <Select
+          labelId="form-filter"
+          data-cy="form-filter"
+          value={filterForm}
+          aria-label="choose-form"
+          onChange={handleChange}
+        >
+          {options.map(option => {
+            return (
+              <MenuItem key={option.value} value={option.value}>
+                {option.text}
+              </MenuItem>
+            )
+          })}
+        </Select>
+      </FormControl>
     </div>
   )
 }

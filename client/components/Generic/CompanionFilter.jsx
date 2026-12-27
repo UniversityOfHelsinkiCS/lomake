@@ -1,5 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { Form, Radio } from 'semantic-ui-react'
+import FormGroup from '@mui/material/FormGroup'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Switch from '@mui/material/Switch'
 
 import { useTranslation } from 'react-i18next'
 import { clearLevelSpecificFilters, setCompanion } from '../../redux/filterReducer'
@@ -16,22 +18,13 @@ const CompanionFilter = () => {
   }
 
   return (
-    <div className="companion-filter">
-      <Form>
-        <Form.Group inline>
-          <Form.Field>
-            <Radio
-              checked={companion}
-              data-cy="companion-filter"
-              label={t('generic:companionFilter')}
-              name="companion"
-              onChange={handleChange}
-              toggle
-            />
-          </Form.Field>
-        </Form.Group>
-      </Form>
-    </div>
+    <FormGroup>
+      <FormControlLabel
+        control={<Switch data-cy="companion-filter" checked={companion} onChange={handleChange} />}
+        label={t('generic:companionFilter')}
+        name="companion"
+      />
+    </FormGroup>
   )
 }
 

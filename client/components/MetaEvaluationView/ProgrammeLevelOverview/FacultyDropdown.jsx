@@ -1,59 +1,44 @@
-import { useState, useEffect } from 'react'
-import { Dropdown, MenuItem } from 'semantic-ui-react'
+import Select from '@mui/material/Select'
+import MenuItem from '@mui/material/MenuItem'
+import FormControl from '@mui/material/FormGroup'
+import FormLabel from '@mui/material/FormLabel'
 import { useTranslation } from 'react-i18next'
 
-const FacultyDropdown = ({ faculties, debouncedFilter, lang, handleFilterChange }) => {
+const FacultyDropdown = ({ faculties, lang, handleFilterChange, filter }) => {
   const { t } = useTranslation()
-  const [dropdownText, setDropdownText] = useState(t('chooseFaculty'))
 
-  useEffect(() => {
-    setDropdownText(
-      faculties?.data.find(f => f.code === debouncedFilter)?.name[lang]
-        ? faculties?.data.find(f => f.code === debouncedFilter)?.name[lang]
-        : t('chooseFaculty')
-    )
-  }, [debouncedFilter, lang, faculties, t])
-
-  const handleDropdownFilter = faculty => {
-    if (!faculty) {
-      setDropdownText(t('chooseFaculty'))
+  const handleDropdownFilter = facultyCode => {
+    if (!facultyCode) {
       handleFilterChange('')
       return
     }
-
-    setDropdownText(faculty.name[lang])
+    const faculty = faculties.data.filter(f => f.code === facultyCode)[0]
     handleFilterChange(faculty.code)
   }
 
   return (
-    <MenuItem>
-      <Dropdown
-        className="button basic gray csv-download"
-        data-cy="faculty-dropdown"
-        direction="left"
-        style={{ whiteSpace: 'nowrap', minWidth: 'max-content' }}
-        text={dropdownText}
+    <FormControl data-cy="faculty-dropdown" sx={{ whiteSpace: 'nowrap', width: 'max-content', marginLeft: 3 }}>
+      <FormLabel>{t('chooseFaculty')}</FormLabel>
+      <Select
+        variant="standard"
+        placeholder={t('chooseFaculty')}
+        value={filter}
+        onChange={event => handleDropdownFilter(event.target.value)}
       >
-        <Dropdown.Menu>
-          <Dropdown.Item data-cy="dropdown-item-all" onClick={() => handleDropdownFilter('')}>
-            {t('report:all')}
-          </Dropdown.Item>
-          {!faculties.pending
-            ? [...faculties.data]
-                .sort((a, b) => a.name[lang].localeCompare(b.name[lang]))
-                .map(faculty => (
-                  <Dropdown.Item
-                    data-cy={`dropdown-item-${faculty.code}`}
-                    key={faculty.code}
-                    onClick={() => handleDropdownFilter(faculty)}
-                  >
-                    {faculty.name[lang]}
-                  </Dropdown.Item>
-                ))
-            : null}
-        </Dropdown.Menu>
-      </Dropdown>
-    </MenuItem>
+        <MenuItem value="" data-cy="dropdown-item-all">
+          {t('report:all')}
+        </MenuItem>
+        {!faculties.pending
+          ? [...faculties.data]
+              .sort((a, b) => a.name[lang].localeCompare(b.name[lang]))
+              .map(faculty => (
+                <MenuItem data-cy={`dropdown-item-${faculty.code}`} key={faculty.code} value={faculty.code}>
+                  {faculty.name[lang]}
+                </MenuItem>
+              ))
+          : null}
+      </Select>
+    </FormControl>
   )
 }
 

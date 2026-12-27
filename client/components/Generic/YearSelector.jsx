@@ -1,27 +1,29 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { Select } from 'semantic-ui-react'
+import Select from '@mui/material/Select'
+import InputLabel from '@mui/material/InputLabel'
+import FormControl from '@mui/material/FormControl'
+import MenuItem from '@mui/material/MenuItem'
 import { useTranslation } from 'react-i18next'
 import { formKeys } from '../../../config/data'
 
-import { setYear, setMultipleYears } from '../../redux/filterReducer'
+import { setYear } from '../../redux/filterReducer'
 import { setViewingOldAnswers } from '../../redux/formReducer'
 import './Generic.scss'
 
-export const YearSelector = ({ multiple, size, label }) => {
+export const YearSelector = ({ label }) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const previousYearsWithAnswers = useSelector(state => state.oldAnswers.years)
   const currentUser = useSelector(state => state.currentUser.data)
   const year = useSelector(({ filters }) => filters.year)
   const form = useSelector(({ filters }) => filters.form)
-  const multipleYears = useSelector(({ filters }) => filters.multipleYears)
   const [yearOptions, setYearOptions] = useState([])
 
-  const handleYearChange = (_, { value }) => {
+  const handleYearChange = event => {
     dispatch(setViewingOldAnswers(true))
-    dispatch(setYear(value))
+    dispatch(setYear(event.target.value))
   }
   // TODO: Fix this to work so, that filters form actually gives correct form
   // AND based on that correct years are shown
@@ -30,7 +32,8 @@ export const YearSelector = ({ multiple, size, label }) => {
     let years = [2024, 2023, 2022, 2021, 2020, 2019]
     if (form === formKeys.EVALUATION_PROGRAMMES || form === formKeys.EVALUATION_FACULTIES) {
       years = [2023]
-      handleYearChange(null, { value: 2023 })
+      dispatch(setViewingOldAnswers(true))
+      dispatch(setYear(2023))
     }
 
     const options = years.map(y => {
@@ -43,32 +46,30 @@ export const YearSelector = ({ multiple, size, label }) => {
     setYearOptions(options)
   }, [previousYearsWithAnswers, currentUser, form])
 
-  const handleMultipleYearChange = (_, { value }) => {
-    if (value.length > 3) dispatch(setMultipleYears(value.slice(value.length - 3), value.length))
-    else dispatch(setMultipleYears(value))
-  }
-
   if (!currentUser) return null
   if (yearOptions.length === 0) return <div />
 
   return (
-    <div className={`year-filter-${size}`}>
-      {multiple ? (
-        <label className={`year-filter-label${multipleYears.length === 0 ? '-alert' : ''}`}>{label}</label>
-      ) : null}
-      <Select
-        className="button basic gray"
-        data-cy="yearSelector"
-        disabled={!year || !previousYearsWithAnswers || yearOptions.length <= 1}
-        fluid
-        multiple={multiple}
-        name="year"
-        onChange={multiple ? handleMultipleYearChange : handleYearChange}
-        options={yearOptions}
-        placeholder={t('generic:year')}
-        selection={multiple}
-        value={multiple ? multipleYears : year}
-      />
+    <div>
+      <FormControl variant="standard" sx={{ marginTop: 1, minWidth: 120, marginLeft: 2 }}>
+        <InputLabel>{label}</InputLabel>
+        <Select
+          disabled={!year || !previousYearsWithAnswers || yearOptions.length <= 1}
+          name="year"
+          onChange={handleYearChange}
+          placeholder={t('generic:year')}
+          value={year}
+          data-cy="yearSelector" 
+        >
+          {yearOptions.map(option => {
+            return (
+              <MenuItem key={option.value} value={option.value}>
+                {option.text}
+              </MenuItem>
+            )
+          })}
+        </Select>
+      </FormControl>
     </div>
   )
 }

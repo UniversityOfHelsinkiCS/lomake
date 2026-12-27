@@ -1,56 +1,23 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 import { useState, useEffect } from 'react'
-import { Radio, Form, Input } from 'semantic-ui-react'
+import FormControl from '@mui/material/FormControl'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Radio from '@mui/material/Radio'
+import Input from '@mui/material/Input'
 import Divider from '@mui/material/Divider'
-import { useDispatch, useSelector } from 'react-redux'
-import { updateFormField, updateFormFieldExp } from '../../redux/formReducer'
-import { getForm } from '../../util/common'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import useDebounce from '../../util/useDebounce'
-import { formKeys } from '../../../config/data'
-import DropdownFilter from './DropdownFilter'
 import BasicRadio from './BasicRadio'
 
 import './Generic.scss'
 
-const AdvancedRadio = ({
-  id,
-  label,
-  description,
-  required,
-  extrainfo,
-  radioOptions,
-  formType,
-  advancedOptions,
-  version,
-}) => {
-  const dispatch = useDispatch()
+const AdvancedRadio = ({ id, label, description, required, extrainfo, radioOptions, advancedOptions }) => {
   const [state, setState] = useState({ firstValue: '', secondValue: '', thirdValue: '' })
   const dataFromRedux = useSelector(({ form }) => form.data[id] || '')
   const lang = useSelector(state => state.language)
   const { t } = useTranslation()
-  const form = getForm(formType)
   const viewOnly = true
-
-  const choose = (name, id) => {
-    if (form === formKeys.DEGREE_REFORM_INDIVIDUALS) {
-      dispatch(updateFormFieldExp(name, id, form))
-    } else {
-      dispatch(updateFormField(name, id, form))
-    }
-  }
-  const debouncedFilter = useDebounce(state, 200)
-
-  const saveState = () => {
-    if (debouncedFilter.thirdValue) {
-      choose(id, `${debouncedFilter.firstValue}_-_${debouncedFilter.secondValue}_-_${debouncedFilter.thirdValue}`)
-    } else if (debouncedFilter.secondValue) {
-      choose(id, `${debouncedFilter.firstValue}_-_${debouncedFilter.secondValue}`)
-    } else if (debouncedFilter.firstValue) {
-      choose(id, `${debouncedFilter.firstValue}`)
-    }
-  }
 
   useEffect(() => {
     const splitRadio = dataFromRedux.split('_-_')
@@ -62,10 +29,6 @@ const AdvancedRadio = ({
     }
     setState({ firstValue: splitRadio[0], secondValue: splitRadio[1], thirdValue: splitRadio[2] })
   }, [dataFromRedux])
-
-  useEffect(() => {
-    saveState()
-  }, [debouncedFilter])
 
   const radioButtonLabels = radioOptions ? radioOptions[lang] : null
   return (
@@ -87,19 +50,15 @@ const AdvancedRadio = ({
         <div style={{ height: '1em' }} />
       )}
       {radioButtonLabels ? (
-        <Form data-cy={`advanced-radio-${id}`} disabled={viewOnly} key={`advanced-radio-${id}`}>
+        <FormControl data-cy={`advanced-radio-${id}`} disabled={viewOnly} key={`advanced-radio-${id}`}>
           {radioButtonLabels.map(o => {
             return (
               <div key={`${id}-${o.id}`}>
-                <Form.Field>
-                  <Radio
-                    checked={state.firstValue === o.id}
-                    disabled={viewOnly}
-                    label={o.label}
-                    name="radioGroup"
-                    value={o.label}
-                  />
-                </Form.Field>
+                <FormControlLabel
+                  control={<Radio checked={state.firstValue === o.id} disabled={viewOnly} name="radioGroup" />}
+                  value={o.label}
+                  label={o.label}
+                />
                 {o.id === 'teaching_or_other_research' && state.firstValue === 'teaching_or_other_research' ? (
                   <>
                     <BasicRadio
@@ -116,9 +75,6 @@ const AdvancedRadio = ({
               </div>
             )
           })}
-          {state.firstValue === 'faculty' || state.firstValue === 'specific-programme' ? (
-            <DropdownFilter disabled={viewOnly} selectedRadio={state} size="small" version={version} />
-          ) : null}
           {state.firstValue === 'other' ? (
             <Input
               disabled={viewOnly}
@@ -128,7 +84,7 @@ const AdvancedRadio = ({
               value={state.secondValue}
             />
           ) : null}
-        </Form>
+        </FormControl>
       ) : (
         <p>Missing options</p>
       )}
