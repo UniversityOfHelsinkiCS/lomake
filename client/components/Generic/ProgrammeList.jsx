@@ -1,8 +1,14 @@
-import { Fragment, useState } from 'react'
+import { Fragment } from 'react'
 import { useSelector } from 'react-redux'
-import { Button, Icon, Accordion } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-
+import Accordion from '@mui/material/Accordion'
+import AccordionSummary from '@mui/material/AccordionSummary'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import Button from '@mui/material/Button'
+import Divider from '@mui/material/Divider'
+import Typography from '@mui/material/Typography'
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
+import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined'
 import { sortedItems } from '../../util/common'
 import './Generic.scss'
 import { formKeys } from '../../../config/data'
@@ -16,9 +22,7 @@ const Programme = ({ p, lang, selectedFaculties, form }) => {
       form !== formKeys.FACULTY_MONITORING &&
       !selectedFaculties.includes(p.primaryFaculty.code) &&
       !selectedFaculties.includes('allFaculties') ? (
-        <span className="list-companion-icon">
-          <Icon name="handshake outline" />
-        </span>
+        <HandshakeOutlinedIcon fontSize="medium" />
       ) : null}
     </Fragment>
   )
@@ -39,7 +43,6 @@ const ProgrammeList = ({ programmes, setPicked, picked }) => {
   const lang = useSelector(state => state.language)
   const selectedFaculties = useSelector(({ filters }) => filters.faculty)
   const form = useSelector(state => state.filters.form)
-  const [isOpen, setIsOpen] = useState(false)
 
   const addToList = programme => {
     if (!picked.includes(programme)) {
@@ -49,72 +52,74 @@ const ProgrammeList = ({ programmes, setPicked, picked }) => {
 
   const labels =
     form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING ? facultyLabels : programmeLabels
-
   return (
-    <Accordion active data-cy="report-programmes-list" fluid style={{ maxHeight: '400px', overflowY: 'auto' }} styled>
-      <Accordion.Title data-cy="report-select-all-accordion" onClick={() => setIsOpen(!isOpen)}>
-        {t(labels.nowShowing)}
-        <span>
-          <Icon name={`caret ${isOpen ? 'down' : 'right'}`} />
-        </span>
-      </Accordion.Title>
-      <Accordion.Content active={isOpen}>
-        <p className="list-header">{t(labels.nowShowing)}</p>
-
-        {programmes.all.length > 0 ? (
-          <Fragment key={programmes}>
-            {sortedItems(programmes.all, 'name', lang).map(p => {
-              let pKey = p.key
-              if (form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING) {
-                pKey = p.code
-              }
-              return (
-                programmes.chosen.includes(p) && (
-                  <p
-                    className="list-included"
-                    data-cy={`report-list-programme-${pKey}`}
-                    key={pKey}
-                    onClick={() => addToList(p)}
-                    role="presentation"
-                  >
-                    <Programme lang={lang} p={p} selectedFaculties={selectedFaculties} />
-                  </p>
+    <>
+      <Typography>Choose programmes</Typography>
+      <Accordion active data-cy="report-programmes-list" sx={{ maxHeight: '400px', overflowY: 'auto' }}>
+        <AccordionSummary
+          data-cy="report-select-all-accordion"
+          expandIcon={<ArrowDropDownIcon />}
+          aria-controls={t(labels.nowShowing)}
+        ></AccordionSummary>
+        <AccordionDetails>
+          <p className="list-header">{t(labels.nowShowing)}</p>
+          {programmes.all.length > 0 ? (
+            <Fragment key={programmes}>
+              {sortedItems(programmes.all, 'name', lang).map(p => {
+                let pKey = p.key
+                if (form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING) {
+                  pKey = p.code
+                }
+                return (
+                  programmes.chosen.includes(p) && (
+                    <p
+                      className="list-included"
+                      data-cy={`report-list-programme-${pKey}`}
+                      key={pKey}
+                      onClick={() => addToList(p)}
+                      role="presentation"
+                    >
+                      <Programme form={form} lang={lang} p={p} selectedFaculties={selectedFaculties} />
+                    </p>
+                  )
                 )
-              )
-            })}
-            <div className="ui divider" />
-            <p className={`list-header${programmes.chosen.length === 0 ? '-alert' : ''}`}>
-              {t(`${labels.chooseMore}`)}
-            </p>
-            {sortedItems(programmes.all, 'name', lang).map(p => {
-              let pKey = p.key
-              if (form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING) {
-                pKey = p.code
-              }
-              return (
-                !programmes.chosen.includes(p) && (
-                  <p
-                    className="list-excluded"
-                    data-cy={`report-list-programme-${pKey}`}
-                    key={pKey}
-                    onClick={() => addToList(p)}
-                    role="presentation"
-                  >
-                    <Programme form={form} lang={lang} p={p} selectedFaculties={selectedFaculties} />
-                  </p>
+              })}
+              <Divider />
+              <p className={`list-header${programmes.chosen.length === 0 ? '-alert' : ''}`}>
+                {t(`${labels.chooseMore}`)}
+              </p>
+              {sortedItems(programmes.all, 'name', lang).map(p => {
+                let pKey = p.key
+                if (form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING) {
+                  pKey = p.code
+                }
+                return (
+                  !programmes.chosen.includes(p) && (
+                    <p
+                      className="list-excluded"
+                      data-cy={`report-list-programme-${pKey}`}
+                      key={pKey}
+                      onClick={() => addToList(p)}
+                      role="presentation"
+                    >
+                      <Programme form={form} lang={lang} p={p} selectedFaculties={selectedFaculties} />
+                    </p>
+                  )
                 )
-              )
-            })}
-          </Fragment>
-        ) : (
-          <h4>{t('noData')}</h4>
-        )}
-        <Button color="blue" data-cy="report-select-all" onClick={() => setPicked(programmes.all)}>
-          {t('selectAll')}
-        </Button>
-        <Button onClick={() => setPicked([])}>{t('clearSelection')}</Button>
-      </Accordion.Content>
-    </Accordion>
+              })}
+            </Fragment>
+          ) : (
+            <h4>{t('noData')}</h4>
+          )}
+        </AccordionDetails>
+      </Accordion>
+      <Button variant="outlined" data-cy="report-select-all" onClick={() => setPicked(programmes.all)}>
+        {t('selectAll')}
+      </Button>
+      <Button variant="outlined" color="disabled" onClick={() => setPicked([])}>
+        {t('clearSelection')}
+      </Button>
+    </>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Segment } from 'semantic-ui-react'
+import Paper from '@mui/material/Paper'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import './Generic.scss'
@@ -38,13 +38,17 @@ const ColorLegend = () => {
   const selectedLegends = legends[form] ?? legends.default
 
   return (
-    <Segment compact={form !== formKeys.FACULTY_MONITORING && form !== formKeys.META_EVALUATION} textAlign="left">
+    <Paper
+      sx={{ padding: 2 }}
+      compact={form !== formKeys.FACULTY_MONITORING && form !== formKeys.META_EVALUATION}
+      textAlign="left"
+    >
       {selectedLegends.map(({ colorClass, text }, index) => (
         // oxlint-disable-next-line react/no-array-index-key
         <LegendItem key={index} colorClass={colorClass} text={text} />
       ))}
       {form === undefined && <p className="report-side-note">{t('noColors')}</p>}
-    </Segment>
+    </Paper>
   )
 }
 

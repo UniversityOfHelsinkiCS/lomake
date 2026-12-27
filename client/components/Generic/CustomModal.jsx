@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import CloseIcon from '@mui/icons-material/Close'
-
 import useOnClickOutside from '../../util/useOnClickOutside'
 import './Generic.scss'
 

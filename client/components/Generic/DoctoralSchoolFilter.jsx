@@ -1,5 +1,8 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { Select } from 'semantic-ui-react'
+import Select from '@mui/material/Select'
+import InputLabel from '@mui/material/InputLabel'
+import FormControl from '@mui/material/FormControl'
+import MenuItem from '@mui/material/MenuItem'
 import { useTranslation } from 'react-i18next'
 
 import { clearLevelSpecificFilters, setDoctoralSchool } from '../../redux/filterReducer'
@@ -10,9 +13,9 @@ const DoctoralSchoolFilter = () => {
   const dispatch = useDispatch()
   const doctoralSchool = useSelector(({ filters }) => filters.doctoralSchool)
 
-  const handleChange = (e, { value }) => {
+  const handleChange = event => {
     dispatch(clearLevelSpecificFilters())
-    dispatch(setDoctoralSchool(value))
+    dispatch(setDoctoralSchool(event.target.value))
   }
 
   const options = [
@@ -44,17 +47,24 @@ const DoctoralSchoolFilter = () => {
   ]
 
   return (
-    <div className="doctoral-school-filter">
-      <label>{t('generic:doctoralSchoolFilter')}</label>
+    <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+      <InputLabel id="select-doctoral-schools">{t('generic:doctoralSchoolFilter')}</InputLabel>
       <Select
+        labelId="select colors"
         data-cy="doctoral-school-filter"
-        fluid
-        onChange={handleChange}
-        options={options}
-        selection
         value={doctoralSchool}
-      />
-    </div>
+        label="colors"
+        onChange={handleChange}
+      >
+        {options.map(option => {
+          return (
+            <MenuItem key={option.key} value={option.value}>
+              {option.text}
+            </MenuItem>
+          )
+        })}
+      </Select>
+    </FormControl>
   )
 }
 

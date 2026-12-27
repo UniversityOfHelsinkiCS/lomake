@@ -1,15 +1,19 @@
 import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { Button, Grid, Card } from 'semantic-ui-react'
+import { useSelector } from 'react-redux'
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
+import Grid from '@mui/material/Grid'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
 import { useTranslation } from 'react-i18next'
-import { Divider } from '@mui/material'
-import { updateFormField } from '../../redux/formReducer'
+import Divider from '@mui/material/Divider'
 import { colors } from '../../util/common'
 import { formKeys } from '../../../config/data'
 import ActionElement from './ActionElement'
 import './Generic.scss'
 import ProgrammeAnswerSummaryList from './ProgrammeAnswerSummaryList'
-import { Add } from '@mui/icons-material'
 
 const Actions = ({
   id,
@@ -24,12 +28,9 @@ const Actions = ({
   isArviointi = false,
 }) => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const formData = useSelector(state => state.form.data)
-  const viewOnly = true
 
   const actionsList = Object.keys(formData).filter(questionId => questionId.includes(id)) || []
-  const actionsCount = actionsList.length
   const lang = useSelector(state => state.language)
   const [showText, setShowText] = useState({})
   const [showSpecific, setShowSpecific] = useState([])
@@ -50,18 +51,6 @@ const Actions = ({
     } else {
       setShowSpecific({ ...showSpecific, [programme]: !showSpecific[programme] })
     }
-  }
-
-  const handleAdd = () => {
-    dispatch(updateFormField(`${id}-${actionsCount + 1}-text`, { title: '', actions: '' }, form))
-  }
-
-  const previousHasContent = () => {
-    if (!formData[`${id}-${actionsCount}-text`]) {
-      return false
-    }
-    const latest = formData[`${id}-${actionsCount}-text`]
-    return latest.title.length > 0 || latest.actions.length > 0
   }
 
   const getStyleForm = level => {
@@ -156,157 +145,149 @@ const Actions = ({
         <div className="summary-container">
           <h4>{t(summaryTitle)}</h4>
           <div className="summary-grid" data-cy={`${id}-summary`}>
-            <Grid columns={4}>
-              <Grid.Row className="row">
-                {form === formKeys.EVALUATION_FACULTIES && (
-                  <>
-                    <Grid.Column style={getStyleForm('bachelor')} width={5}>
-                      {t('bachelor')}
-                    </Grid.Column>
-                    <Grid.Column style={getStyleForm('master')} width={5}>
-                      {!onlyBc ? t('master') : ''}
-                    </Grid.Column>
-                    <Grid.Column style={getStyleForm('doctoral')} width={5}>
-                      {!onlyBc ? t('doctoral') : ''}
-                    </Grid.Column>
-                  </>
-                )}
-                <Grid.Column width={1} />
-              </Grid.Row>
-              <>
-                <Grid.Row className="row">
-                  {form === formKeys.EVALUATION_FACULTIES && (
-                    <>
-                      <Grid.Column width={5}>
-                        <ProgrammeAnswerSummaryList
-                          data={summaryData.bachelor}
-                          handleShowSpecific={handleShowSpecific}
-                          lang={lang}
-                          onlyBc={false}
-                          showSpecific={showSpecific}
-                          showText={showText.bachelor}
-                        />
-                        <Button onClick={() => handleShowText('bachelor', !showText.bachelor)}>
-                          {showText?.level === 'bachelor' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                        </Button>
-                      </Grid.Column>
-                      <Grid.Column width={5}>
-                        <ProgrammeAnswerSummaryList
-                          data={summaryData.master}
-                          handleShowSpecific={handleShowSpecific}
-                          lang={lang}
-                          onlyBc={onlyBc}
-                          showSpecific={showSpecific}
-                          showText={showText.master}
-                        />
-                        <Button onClick={() => handleShowText('master', !showText.master)}>
-                          {showText?.level === 'master' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                        </Button>
-                      </Grid.Column>
-                      <Grid.Column width={5}>
-                        <ProgrammeAnswerSummaryList
-                          data={summaryData.doctoral}
-                          handleShowSpecific={handleShowSpecific}
-                          lang={lang}
-                          onlyBc={onlyBc}
-                          showSpecific={showSpecific}
-                          showText={showText.doctoral}
-                        />
-                        <Button onClick={() => handleShowText('doctoral', !showText.doctoral)}>
-                          {showText?.level === 'doctoral' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                        </Button>
-                      </Grid.Column>
-                    </>
-                  )}
-                  {form === formKeys.EVALUATION_COMMTTEES && (
-                    <Grid.Column width={5}>
-                      <ProgrammeAnswerSummaryList
-                        data={summaryData.faculty}
-                        handleShowSpecific={handleShowSpecific}
-                        lang={lang}
-                        onlyBc={onlyBc}
-                        showSpecific={showSpecific}
-                        showText={showText.faculty}
-                      />
-                      <Button onClick={() => handleShowText('faculty', !showText.faculty)}>
-                        {showText?.level === 'faculty' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                      </Button>
-                    </Grid.Column>
-                  )}
-                </Grid.Row>
-                <Grid.Row className="row">
-                  {showText.level
-                    ? Object.keys(summaryData[showText.level]).map(programmeKey => {
-                        return (
-                          <div
-                            key={programmeKey}
-                            style={{ marginRight: '1em', marginTop: '1em', flex: 1, maxWidth: '15em' }}
+            {form === formKeys.EVALUATION_FACULTIES && (
+              <Grid
+                container
+                direction="row"
+                sx={{
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                }}
+                columns={4}
+              >
+                <Box sx={getStyleForm('bachelor')} width={400}>
+                  {t('bachelor')}
+                </Box>
+                <Box sx={getStyleForm('master')} width={400}>
+                  {t('master')}
+                </Box>
+                <Box sx={getStyleForm('doctoral')} width={400}>
+                  {t('doctoral')}
+                </Box>
+
+                <Box width={20} />
+              </Grid>
+            )}
+
+            {form === formKeys.EVALUATION_FACULTIES && (
+              <Grid
+                container
+                direction="row"
+                sx={{
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                }}
+                columns={4}
+              >
+                <Box width={300}>
+                  <ProgrammeAnswerSummaryList
+                    data={summaryData.bachelor}
+                    handleShowSpecific={handleShowSpecific}
+                    lang={lang}
+                    onlyBc={false}
+                    showSpecific={showSpecific}
+                    showText={showText.bachelor}
+                  />
+                  <Button onClick={() => handleShowText('bachelor', !showText.bachelor)}>
+                    {showText?.level === 'bachelor' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                  </Button>
+                </Box>
+                <Box width={300}>
+                  <ProgrammeAnswerSummaryList
+                    data={summaryData.master}
+                    handleShowSpecific={handleShowSpecific}
+                    lang={lang}
+                    onlyBc={onlyBc}
+                    showSpecific={showSpecific}
+                    showText={showText.master}
+                  />
+                  <Button onClick={() => handleShowText('master', !showText.master)}>
+                    {showText?.level === 'master' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                  </Button>
+                </Box>
+                <Box width={300}>
+                  <ProgrammeAnswerSummaryList
+                    data={summaryData.doctoral}
+                    handleShowSpecific={handleShowSpecific}
+                    lang={lang}
+                    onlyBc={onlyBc}
+                    showSpecific={showSpecific}
+                    showText={showText.doctoral}
+                  />
+                  <Button onClick={() => handleShowText('doctoral', !showText.doctoral)}>
+                    {showText?.level === 'doctoral' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                  </Button>
+                </Box>
+              </Grid>
+            )}
+            {form === formKeys.EVALUATION_COMMTTEES && (
+              <Box width={300}>
+                <ProgrammeAnswerSummaryList
+                  data={summaryData.faculty}
+                  handleShowSpecific={handleShowSpecific}
+                  lang={lang}
+                  onlyBc={onlyBc}
+                  showSpecific={showSpecific}
+                  showText={showText.faculty}
+                />
+                <Button onClick={() => handleShowText('faculty', !showText.faculty)}>
+                  {showText?.level === 'faculty' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                </Button>
+              </Box>
+            )}
+
+            <Container sx={{ display: 'flex', flexWrap: 'wrap', flexDirection: 'row' }}>
+              {showText.level
+                ? Object.keys(summaryData[showText.level]).map(programmeKey => {
+                    return (
+                      <div key={programmeKey} style={{ marginRight: 1, marginTop: 1, flex: 1, width: 300 }}>
+                        <p
+                          key={`${summaryData[showText.level][programmeKey].programme[lang]}`}
+                          style={{ height: '3em' }}
+                        >
+                          <span className="answer-circle-blue" />{' '}
+                          <span
+                            className="programme-list-button"
+                            onClick={() => handleShowSpecific(programmeKey)}
+                            style={{ marginLeft: 1, fontSize: 16 }}
                           >
-                            <p
-                              key={`${summaryData[showText.level][programmeKey].programme[lang]}`}
-                              style={{ height: '5em' }}
-                            >
-                              <span className="answer-circle-blue" />{' '}
-                              <span
-                                className="programme-list-button"
-                                onClick={() => handleShowSpecific(programmeKey)}
-                                style={{ marginLeft: '0.5em', fontSize: 16 }}
-                              >
-                                {summaryData[showText.level][programmeKey].programme[lang]}
-                              </span>
-                            </p>
-                            {(showText || showSpecific[programmeKey]) && summaryData[showText.level][programmeKey] ? (
-                              <>
-                                {summaryData[showText.level][programmeKey].text.map((answer, i) => {
-                                  if (!(answer.title.length > 2) && !(answer.content?.length > 2)) {
-                                    // eslint-disable-next-line react/no-array-index-key
-                                    return <div key={`${id}-${programmeKey}-${i}`}> </div>
-                                  }
-                                  return (
-                                    // eslint-disable-next-line react/no-array-index-key
-                                    <Card key={`${id}-${programmeKey}-${i}`}>
-                                      <Card.Content>
-                                        <Card.Header style={{ fontSize: 15 }}>{answer.title}</Card.Header>
-                                        <Card.Description style={{ overflowWrap: 'anywhere' }}>
-                                          {answer.content}
-                                        </Card.Description>
-                                      </Card.Content>
-                                    </Card>
-                                  )
-                                })}
-                              </>
-                            ) : null}
-                          </div>
-                        )
-                      })
-                    : null}
-                </Grid.Row>
-              </>
-            </Grid>
+                            {summaryData[showText.level][programmeKey].programme[lang]}
+                          </span>
+                        </p>
+                        {(showText || showSpecific[programmeKey]) && summaryData[showText.level][programmeKey] ? (
+                          <>
+                            {summaryData[showText.level][programmeKey].text.map((answer, i) => {
+                              if (!(answer.title.length > 2) && !(answer.content?.length > 2)) {
+                                // eslint-disable-next-line react/no-array-index-key
+                                return <div key={`${id}-${programmeKey}-${i}`}> </div>
+                              }
+                              return (
+                                // eslint-disable-next-line react/no-array-index-key
+                                <Box width={250} key={`${id}-${programmeKey}-${i}`}>
+                                  <Card variant="outlined" sx={{ marginBottom: 2 }}>
+                                    <CardContent>
+                                      <Typography sx={{ fontSize: 15 }}>{answer.title}</Typography>
+                                      <Typography>{answer.content}</Typography>
+                                    </CardContent>
+                                  </Card>
+                                </Box>
+                              )
+                            })}
+                          </>
+                        ) : null}
+                      </div>
+                    )
+                  })
+                : null}
+            </Container>
           </div>
         </div>
       ) : null}
       {subTitle ? <h3>{subTitle}</h3> : null}
 
       {actionRenderList.map((action, index) => {
-        return <ActionElement form={form} id={id} index={index + 1} key={`action-${index + 1}`} viewOnly={viewOnly} />
+        return <ActionElement form={form} id={id} index={index + 1} key={`action-${index + 1}`} />
       })}
-      <div style={{ display: 'flex' }}>
-        {actionsCount < 5 && !viewOnly && (
-          <Button
-            basic
-            color="blue"
-            data-cy={`${id}-add-action-button`}
-            disabled={!previousHasContent()}
-            icon
-            labelPosition="left"
-            onClick={handleAdd}
-          >
-            <Add />
-            {t('formView:addDevelopmentArea')}
-          </Button>
-        )}
-      </div>
     </div>
   )
 }

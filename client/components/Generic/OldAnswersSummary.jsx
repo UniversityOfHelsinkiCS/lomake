@@ -20,10 +20,16 @@ const SummaryRow = ({ answer, lang, k, years, t }) => {
   return (
     <>
       <Container maxWidth={'xl'}>
-        <Grid container direction="row" columns={5}  sx={{
-              justifyContent: 'space-between',
-              marginBottom: 2
-            }} key={k}>
+        <Grid
+          container
+          direction="row"
+          columns={5}
+          sx={{
+            justifyContent: 'space-between',
+            marginBottom: 2,
+          }}
+          key={k}
+        >
           <Typography width={200}>{answer.details.shortLabel[lang]}</Typography>
           {years.map(year => {
             return (
@@ -37,29 +43,35 @@ const SummaryRow = ({ answer, lang, k, years, t }) => {
       </Container>
       {showText ? (
         <Container maxWidth={'xl'}>
-        <Grid container direction="row" columns={5} sx={{
-            justifyContent: 'space-between',
-          }} key={`${k}-text`}>
-          <Box component="span" width={200}>
-            <p style={{ paddingBottom: '1em' }}>
-              <i>{answer.details.description[lang]}</i>
-            </p>
-            <p>
-              <i>{answer.details.extrainfo[lang]}</i>
-            </p>
-          </Box>
-          {years.map(year => {
-            return (
-              <Box component="span" key={year} width={220}>
-                {answer[year].text ?? t('empty')}
-              </Box>
-            )
-          })}
-          <Box width={50} />
-        </Grid>
+          <Grid
+            container
+            direction="row"
+            columns={5}
+            sx={{
+              justifyContent: 'space-between',
+            }}
+            key={`${k}-text`}
+          >
+            <Box component="span" width={200}>
+              <p style={{ paddingBottom: '1em' }}>
+                <i>{answer.details.description[lang]}</i>
+              </p>
+              <p>
+                <i>{answer.details.extrainfo[lang]}</i>
+              </p>
+            </Box>
+            {years.map(year => {
+              return (
+                <Box component="span" key={year} width={220}>
+                  {answer[year].text ?? t('empty')}
+                </Box>
+              )
+            })}
+            <Box width={50} />
+          </Grid>
         </Container>
       ) : null}
-      </>
+    </>
   )
 }
 
@@ -77,10 +89,15 @@ const OldAnswersSummary = ({ partId, relatedYearlyAnswers }) => {
     <div className="summary-container">
       <h4>{t('formView:progSummaryTitle')}</h4>
       <div className="summary-grid" data-cy={`${partId}-summary`}>
-        <Grid container direction="row" columns={5} sx={{
+        <Grid
+          container
+          direction="row"
+          columns={5}
+          sx={{
             justifyContent: 'space-between',
-            marginBottom: 2
-          }} >
+            marginBottom: 2,
+          }}
+        >
           <Box component="span" width={220} />
           {years.map(year => {
             return (
@@ -94,7 +111,6 @@ const OldAnswersSummary = ({ partId, relatedYearlyAnswers }) => {
         {keys.map(k => {
           return <SummaryRow answer={relatedYearlyAnswers[k]} k={k} key={k} lang={lang} t={t} years={years} />
         })}
- 
       </div>
     </div>
   )

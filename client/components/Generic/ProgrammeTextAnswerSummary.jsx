@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { Grid, Button, Card } from 'semantic-ui-react'
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
+import Grid from '@mui/material/Grid'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import { formKeys } from '../../../config/data'
@@ -49,128 +55,133 @@ const ProgrammeTextAnswerSummary = ({ questionId, summaryData, form }) => {
     <div className="summary-container">
       <h4>{t(summaryTitle)}</h4>
       <div className="summary-grid" data-cy={`${questionId}-summary`}>
-        <Grid columns={4}>
-          <Grid.Row className="row">
-            {form === formKeys.EVALUATION_FACULTIES ||
-              (form === formKeys.FACULTY_MONITORING && (
-                <>
-                  <Grid.Column style={getStyleForm('bachelor')} width={5}>
-                    {t('bachelor')}
-                  </Grid.Column>
-                  <Grid.Column style={getStyleForm('master')} width={5}>
-                    {t('master')}
-                  </Grid.Column>
-                  <Grid.Column style={getStyleForm('doctoral')} width={5}>
-                    {t('doctoral')}
-                  </Grid.Column>
-                </>
-              ))}
-            <Grid.Column width={1} />
-          </Grid.Row>
+        {form === formKeys.EVALUATION_FACULTIES ||
+          (form === formKeys.FACULTY_MONITORING && (
+            <Grid
+              container
+              direction="row"
+              sx={{
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+              }}
+              columns={4}
+            >
+              <Box sx={getStyleForm('bachelor')} width={400}>
+                {t('bachelor')}
+              </Box>
+              <Box sx={getStyleForm('master')} width={400}>
+                {t('master')}
+              </Box>
+              <Box sx={getStyleForm('doctoral')} width={400}>
+                {t('doctoral')}
+              </Box>
 
-          <>
-            <Grid.Row className="row">
-              {form === formKeys.EVALUATION_FACULTIES ||
-                (form === formKeys.FACULTY_MONITORING && (
-                  <>
-                    <Grid.Column width={5}>
-                      <ProgrammeAnswerSummaryList
-                        data={summaryData.bachelor}
-                        handleShowSpecific={handleShowSpecific}
-                        lang={lang}
-                        showSpecific={showSpecific}
-                        showText={showText.bachelor}
-                      />
-                      <Button onClick={() => handleShowText('bachelor', !showText.bachelor)}>
-                        {showText?.level === 'bachelor' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                      </Button>
-                    </Grid.Column>
-                    <Grid.Column width={5}>
-                      <ProgrammeAnswerSummaryList
-                        data={summaryData.master}
-                        handleShowSpecific={handleShowSpecific}
-                        lang={lang}
-                        showSpecific={showSpecific}
-                        showText={showText.master}
-                      />
-                      <Button onClick={() => handleShowText('master', !showText.master)}>
-                        {showText?.level === 'master' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                      </Button>
-                    </Grid.Column>
-                    <Grid.Column width={5}>
-                      <ProgrammeAnswerSummaryList
-                        data={summaryData.doctoral}
-                        handleShowSpecific={handleShowSpecific}
-                        lang={lang}
-                        showSpecific={showSpecific}
-                        showText={showText.doctoral}
-                      />
-                      <Button onClick={() => handleShowText('doctoral', !showText.doctoral)}>
-                        {showText?.level === 'doctoral' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                      </Button>
-                    </Grid.Column>
-                  </>
-                ))}
-              {form === formKeys.EVALUATION_COMMTTEES && (
-                <Grid.Column width={5}>
-                  <ProgrammeAnswerSummaryList
-                    data={summaryData.faculty}
-                    handleShowSpecific={handleShowSpecific}
-                    lang={lang}
-                    showSpecific={showSpecific}
-                    showText={showText.faculty}
-                  />
-                  <Button onClick={() => handleShowText('faculty', !showText.faculty)}>
-                    {showText?.level === 'faculty' ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                  </Button>
-                </Grid.Column>
-              )}
-            </Grid.Row>
-            <Grid.Row className="row">
-              {showText.level && Object.keys(summaryData[showText.level]).length === 0 ? (
-                <div style={{ marginLeft: '0.5em' }}>{t('generic:noAnswerData')}</div>
-              ) : null}
-              {showText.level
-                ? Object.keys(summaryData[showText.level]).map(programmeKey => {
-                    return (
-                      <div
-                        key={programmeKey}
-                        style={{ marginRight: '1em', marginTop: '1em', flex: 1, maxWidth: '15em' }}
+              <Box width={20} />
+            </Grid>
+          ))}
+        {form === formKeys.EVALUATION_FACULTIES ||
+          (form === formKeys.FACULTY_MONITORING && (
+            <Grid
+              container
+              direction="row"
+              sx={{
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+              }}
+              columns={4}
+            >
+              <Box width={300}>
+                <ProgrammeAnswerSummaryList
+                  data={summaryData.bachelor}
+                  handleShowSpecific={handleShowSpecific}
+                  lang={lang}
+                  showSpecific={showSpecific}
+                  showText={showText.bachelor}
+                />
+                <Button onClick={() => handleShowText('bachelor', !showText.bachelor)}>
+                  {showText?.level === 'bachelor' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                </Button>
+              </Box>
+              <Box>
+                <ProgrammeAnswerSummaryList
+                  data={summaryData.master}
+                  handleShowSpecific={handleShowSpecific}
+                  lang={lang}
+                  showSpecific={showSpecific}
+                  showText={showText.master}
+                />
+                <Button onClick={() => handleShowText('master', !showText.master)}>
+                  {showText?.level === 'master' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                </Button>
+              </Box>
+              <Box width={300}>
+                <ProgrammeAnswerSummaryList
+                  data={summaryData.doctoral}
+                  handleShowSpecific={handleShowSpecific}
+                  lang={lang}
+                  showSpecific={showSpecific}
+                  showText={showText.doctoral}
+                />
+                <Button onClick={() => handleShowText('doctoral', !showText.doctoral)}>
+                  {showText?.level === 'doctoral' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                </Button>
+              </Box>
+            </Grid>
+          ))}
+        {form === formKeys.EVALUATION_COMMTTEES && (
+          <Box width={300}>
+            <ProgrammeAnswerSummaryList
+              data={summaryData.faculty}
+              handleShowSpecific={handleShowSpecific}
+              lang={lang}
+              showSpecific={showSpecific}
+              showText={showText.faculty}
+            />
+            <Button onClick={() => handleShowText('faculty', !showText.faculty)}>
+              {showText?.level === 'faculty' ? t('formView:hideAnswers') : t('formView:showAnswers')}
+            </Button>
+          </Box>
+        )}
+
+        <Container maxWidth={'xl'} sx={{ flexWrap: 'wrap', display: 'flex', flexDirection: 'row' }}>
+          {showText.level && Object.keys(summaryData[showText.level]).length === 0 ? (
+            <div style={{ marginLeft: 2 }}>{t('generic:noAnswerData')}</div>
+          ) : null}
+          {showText.level
+            ? Object.keys(summaryData[showText.level]).map(programmeKey => {
+                return (
+                  <div key={programmeKey} style={{ marginRight: 1, marginTop: 1, flex: 1, width: 300 }}>
+                    <p key={`${summaryData[showText.level][programmeKey].programme[lang]}`} style={{ height: '5em' }}>
+                      <span className="answer-circle-blue" />{' '}
+                      <span
+                        className="programme-list-button"
+                        onClick={() => handleShowSpecific(programmeKey)}
+                        style={{ marginLeft: 1 }}
                       >
-                        <p
-                          key={`${summaryData[showText.level][programmeKey].programme[lang]}`}
-                          style={{ height: '5em' }}
-                        >
-                          <span className="answer-circle-blue" />{' '}
-                          <span
-                            className="programme-list-button"
-                            onClick={() => handleShowSpecific(programmeKey)}
-                            style={{ marginLeft: '0.5em' }}
-                          >
-                            {summaryData[showText.level][programmeKey].programme[lang]}
-                          </span>
-                        </p>
-                        {(showText || showSpecific[programmeKey]) && summaryData[showText.level][programmeKey] ? (
-                          <>
-                            {summaryData[showText.level][programmeKey].text.map(answer => {
-                              return (
-                                <Card key={`${questionId}-${programmeKey}`}>
-                                  <Card.Content>
-                                    <Card.Header>{answer.title}</Card.Header>
-                                    <Card.Description>{answer.content}</Card.Description>
-                                  </Card.Content>
-                                </Card>
-                              )
-                            })}
-                          </>
-                        ) : null}
-                      </div>
-                    )
-                  })
-                : null}
-            </Grid.Row>
-          </>
-        </Grid>
+                        {summaryData[showText.level][programmeKey].programme[lang]}
+                      </span>
+                    </p>
+                    {(showText || showSpecific[programmeKey]) && summaryData[showText.level][programmeKey] ? (
+                      <>
+                        {summaryData[showText.level][programmeKey].text.map(answer => {
+                          return (
+                            <Box width={300} key={`${questionId}-${programmeKey}`}>
+                              <Card variant="outlined" sx={{ marginBottom: 1 }}>
+                                <CardContent>
+                                  <Typography variant="h3">{answer.title}</Typography>
+                                  <Typography>{answer.content}</Typography>
+                                </CardContent>
+                              </Card>
+                            </Box>
+                          )
+                        })}
+                      </>
+                    ) : null}
+                  </div>
+                )
+              })
+            : null}
+        </Container>
       </div>
     </div>
   )

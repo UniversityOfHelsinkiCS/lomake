@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import Divider from '@mui/material/Divider'
-import { Grid, Icon, Button } from 'semantic-ui-react'
+import Grid from '@mui/material/Grid'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import { PieChart } from 'react-minimal-pie-chart'
@@ -164,90 +167,111 @@ const EntityLevels = ({ id, label, description, required, number, extrainfo, sum
       <div className="summary-container">
         <h4>{t(summaryTitle)}</h4>
         <div className="summary-grid" data-cy={`${id}-summary`}>
-          <Grid columns={4}>
-            <Grid.Row className="row">
-              {levels.map(level => {
-                if (level === 'doctoral' && hideLevels) return null
-                if (onlyBc && level === 'master') return null
-                return (
-                  <Grid.Column key={`${id}-summary-labels-${level}`} style={getStyleForm(level)} width={5}>
-                    {t(level)}
-                  </Grid.Column>
-                )
-              })}
-              <Grid.Column width={1} />
-            </Grid.Row>
-            <Grid.Row className="row">
-              {levels.map(level => {
-                return (
-                  <Grid.Column key={level} width={5}>
-                    <Pie data={summaryData} level={level} onlyBc={onlyBc} />
-                    {Object.keys(showText).length > 0 && (
-                      <Button onClick={() => handleShowText(level, !showText[level])} style={{ marginTop: '1em' }}>
-                        {showText?.level === level ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                      </Button>
-                    )}
-                  </Grid.Column>
-                )
-              })}
-              <Grid.Column width={1}>
-                <Icon
-                  name={`angle ${showProgrammes ? 'up' : 'down'}`}
-                  onClick={() => setShowProgrammes(!showProgrammes)}
-                />
-              </Grid.Column>
-            </Grid.Row>
-            {Object.keys(showText).length > 0 && (
-              <Grid.Row className="row">
-                {showText.level && summaryData[showText.level]
-                  ? colorsList.map(color => {
-                      return summaryData[showText.level][color].map(p => {
-                        return (
-                          <div key={p.key} style={{ marginRight: '1em', marginTop: '1em' }}>
-                            <p key={`${p.name[lang]}`}>
-                              <span className={`answer-circle-${color}`} />{' '}
-                              <span
-                                className="programme-list-button"
-                                onClick={() => handleShowSpecific(p.key)}
-                                style={{ marginLeft: '0.5em' }}
-                              >
-                                {p.name[lang]}
-                              </span>
-                            </p>
-                            {(Object.keys(showText).length > 0 || showSpecific[p.key]) &&
-                            summaryData[showText.level].text[p.key] ? (
-                              <ReactMarkdown>{summaryData[showText.level].text[p.key]}</ReactMarkdown>
-                            ) : null}
-                          </div>
-                        )
-                      })
-                    })
-                  : null}
-              </Grid.Row>
-            )}
-            {showProgrammes && Object.keys(showText).length === 0 ? (
-              <Grid.Row className="row">
-                {['bachelor', 'master', 'doctoral'].map(level => {
-                  if (level === 'doctoral' && hideLevels) return null
-                  return (
-                    <Grid.Column key={`${id}-summary-programme-list-${level}`} width={5}>
-                      <ProgrammeList
-                        data={summaryData[level]}
-                        handleShowSpecific={handleShowSpecific}
-                        lang={lang}
-                        onlyBc={false}
-                        showSpecific={showSpecific}
-                        showText={showText[level]}
-                      />
-                      <Button onClick={() => handleShowText(level, !showText[level])}>
-                        {showText === level ? t('formView:hideAnswers') : t('formView:showAnswers')}
-                      </Button>
-                    </Grid.Column>
-                  )
-                })}
-              </Grid.Row>
-            ) : null}
+          <Grid
+            container
+            direction="row"
+            columns={4}
+            sx={{
+              justifyContent: 'space-between',
+              marginBottom: 2,
+            }}
+          >
+            {levels.map(level => {
+              if (level === 'doctoral' && hideLevels) return null
+              if (onlyBc && level === 'master') return null
+              return (
+                <Box key={`${id}-summary-labels-${level}`} style={getStyleForm(level)} width={320}>
+                  {t(level)}
+                </Box>
+              )
+            })}
+            <Box width={30} />
           </Grid>
+          <Grid
+            container
+            direction="row"
+            columns={4}
+            sx={{
+              justifyContent: 'space-between',
+              marginBottom: 2,
+            }}
+          >
+            {levels.map(level => {
+              return (
+                <Box key={level} width={320}>
+                  <Pie data={summaryData} level={level} onlyBc={onlyBc} />
+                  {Object.keys(showText).length > 0 && (
+                    <Button
+                      variant="outlined"
+                      onClick={() => handleShowText(level, !showText[level])}
+                      sx={{ marginTop: '1em' }}
+                    >
+                      {showText?.level === level ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                    </Button>
+                  )}
+                </Box>
+              )
+            })}
+            <ArrowDropDownIcon width={30} onClick={() => setShowProgrammes(!showProgrammes)} />
+          </Grid>
+          {Object.keys(showText).length > 0 && (
+            <Grid className="row">
+              {showText.level && summaryData[showText.level]
+                ? colorsList.map(color => {
+                    return summaryData[showText.level][color].map(p => {
+                      return (
+                        <div key={p.key} style={{ marginRight: '1em', marginTop: '1em' }}>
+                          <p key={`${p.name[lang]}`}>
+                            <span className={`answer-circle-${color}`} />{' '}
+                            <span
+                              className="programme-list-button"
+                              onClick={() => handleShowSpecific(p.key)}
+                              style={{ marginLeft: '0.5em' }}
+                            >
+                              {p.name[lang]}
+                            </span>
+                          </p>
+                          {(Object.keys(showText).length > 0 || showSpecific[p.key]) &&
+                          summaryData[showText.level].text[p.key] ? (
+                            <ReactMarkdown>{summaryData[showText.level].text[p.key]}</ReactMarkdown>
+                          ) : null}
+                        </div>
+                      )
+                    })
+                  })
+                : null}
+            </Grid>
+          )}
+          {showProgrammes && Object.keys(showText).length === 0 ? (
+            <Grid
+              container
+              direction="row"
+              columns={4}
+              sx={{
+                justifyContent: 'space-between',
+              }}
+            >
+              {['bachelor', 'master', 'doctoral'].map(level => {
+                if (level === 'doctoral' && hideLevels) return null
+                return (
+                  <Box key={`${id}-summary-programme-list-${level}`} width={320}>
+                    <ProgrammeList
+                      data={summaryData[level]}
+                      handleShowSpecific={handleShowSpecific}
+                      lang={lang}
+                      onlyBc={false}
+                      showSpecific={showSpecific}
+                      showText={showText[level]}
+                    />
+                    <Button variant="outlined" onClick={() => handleShowText(level, !showText[level])}>
+                      {showText === level ? t('formView:hideAnswers') : t('formView:showAnswers')}
+                    </Button>
+                  </Box>
+                )
+              })}
+              <Box width={30} />
+            </Grid>
+          ) : null}
         </div>
       </div>
       <Textarea EntityLastYearsAccordion={null} form={form} id={id} label={textAreaLabel} />
