@@ -1,20 +1,20 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useMemo, useEffect, useState } from 'react'
-import {
-  Menu,
-  MenuItem,
-  TableRow,
-  TableHeaderCell,
-  TableHeader,
-  TableCell,
-  TableBody,
-  Table,
-  Header,
-  Icon,
-  Radio,
-  Button,
-} from 'semantic-ui-react'
+import Switch from '@mui/material/Switch'
+import FormGroup from '@mui/material/FormGroup'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Container from '@mui/material/Container'
+import Box from '@mui/material/Box'
+import Table from '@mui/material/Table'
+import TableBody from '@mui/material/TableBody'
+import TableHead from '@mui/material/TableHead'
+import TableRow from '@mui/material/TableRow'
+import TableCell from '@mui/material/TableCell'
+import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
 import CircularProgress from '@mui/material/CircularProgress'
+import ExpandLessIcon from '@mui/icons-material/ExpandLess'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { PieChart } from 'react-minimal-pie-chart'
 import { Link } from 'react-router'
 import './FacultyMonitoringOverview.scss'
@@ -87,8 +87,8 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
 
         let chevron = null
 
-        if (hasChangedToPositive) chevron = <Icon color="black" name="chevron up" size="large" />
-        if (hasChangedToNegative) chevron = <Icon color="black" name="chevron down" size="large" />
+        if (hasChangedToPositive) chevron = <ExpandLessIcon color="black" size="large" />
+        if (hasChangedToNegative) chevron = <ExpandMoreIcon color="black" size="large" />
 
         const { color } = lastMeasurement
         return (
@@ -214,24 +214,24 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
 
   return (
     <div className="monitoring-overview">
-      <Menu className="filter-row" secondary size="large">
-        <MenuItem className="menu-item-header" header>
+      <Container maxWidth={'xl'} sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
+        <Box className="menu-item-header" header>
           <h2>{t('facultymonitoring').toUpperCase()}</h2>
-        </MenuItem>
-        <MenuItem>
+        </Box>
+        <Box>
           <Button as={Link} data-cy="nav-report" secondary size="big" to="/report?form=8">
             {t('overview:readAnswers')}
           </Button>
-        </MenuItem>
-        <MenuItem>
+        </Box>
+        <Box>
           <FacultyDegreeDropdown />
-        </MenuItem>
+        </Box>
         {selectedLevel !== 'doctoral' && (
-          <MenuItem>
+          <Box>
             <DegreeLevelDropdown radioFilter={radioFilter} setRadioFilter={setRadioFilter} t={t} />
-          </MenuItem>
+          </Box>
         )}
-      </Menu>
+      </Container>
 
       {questionModal ? (
         <CustomModal
@@ -247,37 +247,37 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
         </CustomModal>
       ) : null}
 
-      <Table className="table monitoring-table">
-        <TableHeader>
+      <Table>
+        <TableHead>
           <TableRow>
-            <TableHeaderCell className="table-header-cell">
-              <Radio
-                data-cy="overviewpage-filter-button"
-                label={t('showAll')}
-                onChange={() => setShowAll(!showAll)}
-                style={{ marginRight: 'auto' }}
-                toggle
-              />
-            </TableHeaderCell>
+            <TableCell>
+              <FormGroup>
+                <FormControlLabel
+                  label={t('showAll')}
+                  data-cy="overviewpage-filter-button"
+                  control={<Switch checked={showAll} onChange={() => setShowAll(!showAll)} />}
+                />
+              </FormGroup>
+            </TableCell>
             {filteredFaculties
               .sort((a, b) => a.text.localeCompare(b.text))
               .map(faculty => (
-                <TableHeaderCell className="table-header-cell" key={faculty.key}>
-                  <Link className="faculty-header" to={`/faculty-monitoring/${faculty.key}`}>
+                <TableCell className="table-header-cell" key={faculty.key}>
+                  <Typography className="faculty-header">
                     {faculty.text} {faculty.key}
-                  </Link>
-                </TableHeaderCell>
+                  </Typography>
+                </TableCell>
               ))}
           </TableRow>
-        </TableHeader>
+        </TableHead>
         <TableBody>
           {questionData.map((section, index) => (
             <React.Fragment key={section.id}>
               <TableRow>
                 <TableCell className="table-header-cell">
-                  <Header as="h5" className="accordion-header" onClick={() => handleAccordion(index)}>
-                    {section.title[lang]}
-                  </Header>
+                  <Button onClick={() => handleAccordion(index)}>
+                    <Typography variant={'h5'}>{section.title[lang]}</Typography>
+                  </Button>
                 </TableCell>
                 {filteredFaculties.map(faculty => (
                   <TableCell className="pie-chart-cell" key={faculty.key}>

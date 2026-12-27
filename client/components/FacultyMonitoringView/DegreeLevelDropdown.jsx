@@ -1,38 +1,27 @@
-import { Dropdown, Radio } from 'semantic-ui-react'
+import InputLabel from '@mui/material/InputLabel'
+import MenuItem from '@mui/material/MenuItem'
+import FormControl from '@mui/material/FormControl'
+import Select from '@mui/material/Select'
 
 const DegreeLevelDropdown = ({ t, radioFilter, setRadioFilter }) => {
+  const handleChange = event => {
+    setRadioFilter(event.target.value)
+  }
   return (
-    <Dropdown className="button basic gray" simple text={t('facultyTracking:selectDegree')}>
-      <Dropdown.Menu>
-        <Dropdown.Item active={radioFilter === 'bachelor'} onClick={() => setRadioFilter('bachelor')}>
-          <Radio
-            checked={radioFilter === 'bachelor'}
-            label={t('facultyTracking:bachelor')}
-            onChange={() => setRadioFilter('bachelor')}
-          />
-        </Dropdown.Item>
-
-        <Dropdown.Item active={radioFilter === 'master'} onClick={() => setRadioFilter('master')}>
-          <Radio
-            checked={radioFilter === 'master'}
-            label={t('facultyTracking:master')}
-            onChange={() => setRadioFilter('master')}
-          />
-        </Dropdown.Item>
-
-        <Dropdown.Item active={radioFilter === 'both'} onClick={() => setRadioFilter('both')}>
-          <Radio
-            checked={radioFilter === 'both'}
-            label={t('facultyTracking:both')}
-            onChange={() => setRadioFilter('both')}
-          />
-        </Dropdown.Item>
-
-        <Dropdown.Item active={radioFilter === 'all'} onClick={() => setRadioFilter('all')}>
-          <Radio checked={radioFilter === 'all'} label={t('showAll')} onChange={() => setRadioFilter('all')} />
-        </Dropdown.Item>
-      </Dropdown.Menu>
-    </Dropdown>
+    <FormControl variant="standard" sx={{ m: 1, minWidth: 200 }}>
+      <InputLabel id="degree-level-drop-down">{t('facultyTracking:selectDegree')}</InputLabel>
+      <Select
+        aria-label="degree-level-drop-down"
+        id="degree-level-drop-down"
+        value={radioFilter}
+        onChange={handleChange}
+      >
+        <MenuItem value={'bachelor'}>{t('facultyTracking:bachelor')}</MenuItem>
+        <MenuItem value={'master'}>{t('facultyTracking:master')}</MenuItem>
+        <MenuItem value={'both'}>{t('facultyTracking:both')}</MenuItem>
+        <MenuItem value={'all'}>{t('showAll')}</MenuItem>
+      </Select>
+    </FormControl>
   )
 }
 
