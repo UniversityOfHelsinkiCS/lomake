@@ -1,12 +1,16 @@
-/* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable react-hooks/exhaustive-deps */
+// oxlint-disable react-hooks/exhaustive-deps
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router'
-import { Accordion, Icon, Grid, Tab, Menu } from 'semantic-ui-react'
+import Tabs from '@mui/material/Tabs'
+import Tab from '@mui/material/Tab'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import IconButton from '@mui/material/IconButton'
+import Typography from '@mui/material/Typography'
+import Grid from '@mui/material/Grid'
 import { useTranslation } from 'react-i18next'
 import { ArrowBack } from '@mui/icons-material'
-import { IconButton } from '@mui/material'
 
 import { getAllTempAnswersAction } from '../../redux/tempAnswersReducer'
 import NoPermissions from '../Generic/NoPermissions'
@@ -29,7 +33,6 @@ const ReportPage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const [openQuestions, setOpenQuestions] = useState(false)
   const [filter, setFilter] = useState('')
   const [picked, setPicked] = useState([])
   const [showing, setShowing] = useState(-1)
@@ -100,65 +103,7 @@ const ReportPage = () => {
     })
   }
 
-  const handleTabChange = (e, { activeIndex }) => setActiveTab(activeIndex)
-
-  const panes = [
-    {
-      menuItem: t('writtenAnswers'),
-      render: () => (
-        <Tab.Pane className="tab-pane">
-          <WrittenAnswers
-            allAnswers={
-              programmes.chosen
-                ? answersByQuestions({
-                    chosenProgrammes: programmes.chosen,
-                    selectedAnswers,
-                    questionsList,
-                    usersProgrammes,
-                    lang,
-                    t,
-                    form: filters.form,
-                  })
-                : []
-            }
-            chosenProgrammes={programmes.chosen}
-            questionsList={questionsList}
-            setShowing={setShowing}
-            showing={showing}
-            usersProgrammes={usersProgrammes}
-            year={year}
-          />
-        </Tab.Pane>
-      ),
-    },
-    {
-      menuItem: t('trafficLights'),
-      render: () => (
-        <Tab.Pane className="tab-pane">
-          <ColorAnswers
-            allAnswers={
-              programmes.chosen
-                ? answersByQuestions({
-                    chosenProgrammes: programmes.chosen,
-                    selectedAnswers,
-                    questionsList,
-                    usersProgrammes,
-                    lang,
-                    t,
-                    form: filters.form,
-                  })
-                : []
-            }
-            chosenProgrammes={programmes.chosen}
-            questionsList={questionsList}
-            setActiveTab={setActiveTab}
-            setShowing={setShowing}
-            year={year}
-          />
-        </Tab.Pane>
-      ),
-    },
-  ]
+  const handleTabChange = (e, activeIndex) => setActiveTab(activeIndex)
 
   if (!usersProgrammes || !selectedAnswers) return <div />
   if (usersProgrammes.length < 1) return <NoPermissions requestedForm={t('report:reportPage')} t={t} />
@@ -166,48 +111,82 @@ const ReportPage = () => {
   return (
     <div style={{ width: '80%', maxWidth: '80%' }}>
       <div className="no-print">
-        <Menu secondary>
-          <Menu.Item>
-            <IconButton onClick={() => navigate(-1)} size="small" sx={{ marginRight: 2 }}>
-              <ArrowBack data-cy="back-button" />
-            </IconButton>
-          </Menu.Item>
-          <Menu.Item>
-            <h1>{t('report:reportPage')}</h1>
-          </Menu.Item>
-          <Menu.Item>
-            <YearSelector size="small" />
-          </Menu.Item>
-          <Menu.Item>
-            <FormFilter />
-          </Menu.Item>
-        </Menu>
+        <Container maxWidth={'xl'} sx={{ display: 'flex', flexDirection: 'row' }}>
+          <IconButton onClick={() => void navigate(-1)} size="small" sx={{ marginRight: 2 }}>
+            <ArrowBack data-cy="back-button" />
+          </IconButton>
+          <h1>{t('report:reportPage')}</h1>
+          <YearSelector size="small" />
+          <FormFilter />
+        </Container>
         <FilterTray filter={filter} setFilter={setFilter} />
-        <Grid columns={2} doubling padded="vertically">
-          <Grid.Column>
-            <Accordion fluid style={{ maxHeight: '400px', overflowY: 'auto' }} styled>
-              <Accordion.Title active onClick={() => setOpenQuestions(!openQuestions)}>
-                {t('report:selectQuestions')}{' '}
-                <span>
-                  <Icon name={`caret ${openQuestions ? 'down' : 'right'}`} />
-                </span>
-              </Accordion.Title>
-              <Accordion.Content active={openQuestions}>
-                <QuestionList label="" questionsList={questionsList} />
-              </Accordion.Content>
-            </Accordion>
-          </Grid.Column>
-          <Grid.Column>
+        <Grid container direction="row" columns={2}>
+          <Box width={550}>
+            <Typography>{t('report:selectQuestions')}</Typography>
+            <QuestionList label="" questionsList={questionsList} />
+          </Box>
+          <Box width={550}>
             <ProgrammeList picked={picked} programmes={programmes} setPicked={setPicked} />
-          </Grid.Column>
+          </Box>
         </Grid>
       </div>
-      <Tab
-        activeIndex={activeTab}
-        menu={{ secondary: true, pointing: true }}
-        onTabChange={handleTabChange}
-        panes={panes}
-      />
+      <Box sx={{ width: '100%' }}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <Tabs value={activeTab} onChange={handleTabChange} aria-label="basic tabs example">
+            <Tab label={t('writtenAnswers')} id="report-tab-0" aria-controls="report-tabpanel-0" />
+            <Tab label={t('trafficLights')} id="report-tab-1" aria-controls="report-tabpanel-1" />
+          </Tabs>
+        </Box>
+        <div role="tabpanel" hidden={activeTab !== 0} tabIndex={0} id={`report-tab-0`} aria-labelledby={`report-tab-0`}>
+          {activeTab === 0 && (
+            <WrittenAnswers
+              allAnswers={
+                programmes.chosen
+                  ? answersByQuestions({
+                      chosenProgrammes: programmes.chosen,
+                      selectedAnswers,
+                      questionsList,
+                      usersProgrammes,
+                      lang,
+                      t,
+                      form: filters.form,
+                    })
+                  : []
+              }
+              chosenProgrammes={programmes.chosen}
+              questionsList={questionsList}
+              setShowing={setShowing}
+              showing={showing}
+              usersProgrammes={usersProgrammes}
+              year={year}
+            />
+          )}
+        </div>
+        <div role="tabpanel" hidden={activeTab !== 1} tabIndex={1} id={`report-tab-1`} aria-labelledby={`report-tab-1`}>
+          {activeTab === 1 && (
+            <ColorAnswers
+              allAnswers={
+                programmes.chosen
+                  ? answersByQuestions({
+                      chosenProgrammes: programmes.chosen,
+                      selectedAnswers,
+                      questionsList,
+                      usersProgrammes,
+                      lang,
+                      t,
+                      form: filters.form,
+                    })
+                  : []
+              }
+              chosenProgrammes={programmes.chosen}
+              questionsList={questionsList}
+              setActiveTab={setActiveTab}
+              setShowing={setShowing}
+              year={year}
+            />
+          )}
+        </div>
+      </Box>
     </div>
   )
 }

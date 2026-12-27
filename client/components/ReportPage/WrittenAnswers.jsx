@@ -33,8 +33,8 @@ const WrittenAnswers = ({ year, usersProgrammes, chosenProgrammes, allAnswers, q
   return (
     <div ref={componentRef}>
       <Grid container className="header">
-        <Grid direction="row" className="no-print">
-          <Grid direction="column" floated="right">
+        <Grid className="no-print">
+          <Grid floated="right">
             <div className="side-note-large">
               <PDFDownload componentRef={componentRef} />
             </div>
