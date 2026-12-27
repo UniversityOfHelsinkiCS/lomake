@@ -1,7 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Radio } from 'semantic-ui-react'
+import Radio from '@mui/material/Radio'
+import RadioGroup from '@mui/material/RadioGroup'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import FormControl from '@mui/material/FormControl'
+import FormLabel from '@mui/material/FormLabel'
 import Divider from '@mui/material/Divider'
 import CircularProgress from '@mui/material/CircularProgress'
 import { getReformAnswers } from '../../redux/reformAnswerReducer'
@@ -81,14 +85,15 @@ const Reform = () => {
     for (const filter of filters) {
       const key = Object.keys(filter)[0]
       const value = filter[key]
-
       if (stripPossibleUserInput(a.data[key]) !== value) return false
     }
-
     return true
   }
 
   const answerData = answers.data.filter(filterList)
+  const handleChange = event => {
+    setForm(event.target.value)
+  }
 
   return (
     <div>
@@ -99,22 +104,18 @@ const Reform = () => {
       <AnswerFilter filters={filters} setFilters={setFilters} />
 
       <div style={{ marginTop: 30 }}>
-        <div>
-          <Radio
-            checked={form === 'number'}
-            label="Numerical answers"
-            name="answerSelection"
-            onChange={() => setForm('number')}
-          />
-        </div>
-        <div>
-          <Radio
-            checked={form === 'textual'}
-            label="Text answers"
-            name="answerSelection"
-            onChange={() => setForm('textual')}
-          />
-        </div>
+        <FormControl component="fieldset">
+          <FormLabel component="legend" id="reform"></FormLabel>
+          <RadioGroup
+            aria-labelledby={`reform-level-group`}
+            name="reform-buttons-group"
+            value={form}
+            onChange={handleChange}
+          >
+            <FormControlLabel value="number" control={<Radio />} label="Numerical answers" />
+            <FormControlLabel value="textual" control={<Radio />} label="Text answers" />
+          </RadioGroup>
+        </FormControl>
       </div>
 
       {form === 'textual' ? (

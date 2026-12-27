@@ -1,5 +1,9 @@
 import { useSelector } from 'react-redux'
-import { Table, TableHead, TableCell, TableRow, TableBody } from '@mui/material'
+import Table from '@mui/material/Table'
+import TableBody from '@mui/material/TableBody'
+import TableHead from '@mui/material/TableHead'
+import TableRow from '@mui/material/TableRow'
+import TableCell from '@mui/material/TableCell'
 import { useTranslation } from 'react-i18next'
 import { degreeReformBackgroundColor, reversedPointsInDegreeReform } from '../../util/common'
 
@@ -106,7 +110,7 @@ const Question = ({ question, answers }) => {
   return (
     <div style={{ marginTop: 20, marginLeft: 20 }}>
       <h4>{label[lang]}</h4>
-      <Table celled>
+      <Table>
         <TableHead>
           <TableRow>
             {headerLables.map(label => (

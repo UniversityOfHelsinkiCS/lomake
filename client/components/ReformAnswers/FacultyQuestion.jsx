@@ -27,7 +27,7 @@ const Question = ({ question, answers }) => {
   return (
     <div style={{ marginTop: 20, marginLeft: 20 }}>
       <h4>Answers peer faculty</h4>
-      <Table celled>
+      <Table>
         <TableBody>
           {data.map(object => (
             <TableRow key={object.code}>
