@@ -2,7 +2,11 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { CircularProgress, TextField, Switch } from '@mui/material'
+import CircularProgress from '@mui/material/CircularProgress'
+import TextField from '@mui/material/TextField'
+import FormGroup from '@mui/material/FormGroup'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Switch from '@mui/material/Switch'
 import { useTranslation } from 'react-i18next'
 import ManageSearchIcon from '@mui/icons-material/ManageSearch'
 import { isAdmin } from '../../../config/common'
@@ -261,13 +265,19 @@ const ColorTable = React.memo(
             className="table-container-degree-reform-button"
             style={{ paddingTop: 20, flexDirection: 'row', display: 'flex', alignItems: 'center', gap: '0.5em' }}
           >
-            <Switch
-              aria-label={selectorLabel}
-              checked={showAllProgrammes}
-              data-cy="overviewpage-filter-button"
-              onChange={handleShowProgrammes}
-            />
-            {selectorLabel}
+            <FormGroup>
+              <FormControlLabel
+                control={
+                  <Switch
+                    aria-label={selectorLabel}
+                    checked={showAllProgrammes}
+                    data-cy="overviewpage-filter-button"
+                    onChange={handleShowProgrammes}
+                  />
+                }
+                label={selectorLabel}
+              />
+            </FormGroup>
           </div>
         ) : null}
         <div className={`overview-color-grid${tableClassName}`}>

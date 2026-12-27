@@ -1,10 +1,18 @@
 import { useSelector } from 'react-redux'
-import { Icon, Header, Grid, Segment } from 'semantic-ui-react'
+import CheckIcon from '@mui/icons-material/Check'
+import CloseIcon from '@mui/icons-material/Close'
+import Table from '@mui/material/Table'
+import TableBody from '@mui/material/TableBody'
+import TableCell from '@mui/material/TableCell'
+import TableContainer from '@mui/material/TableContainer'
+import TableHead from '@mui/material/TableHead'
+import TableRow from '@mui/material/TableRow'
+import Paper from '@mui/material/Paper'
 import { useTranslation } from 'react-i18next'
 
 const SwitchableBadge = ({ cyTag, currentAccess }) => {
-  if (currentAccess) return <Icon className="users-green" data-cy={cyTag} name="check" size="large" />
-  return <Icon className="users-red" data-cy={cyTag} name="close" size="large" />
+  if (currentAccess) return <CheckIcon data-cy={cyTag} fontSize="medium" sx={{ color: 'green' }} />
+  return <CloseIcon fontSize="medium" data-cy={cyTag} sx={{ color: 'red' }} />
 }
 
 const OwnerAccordionUserRow = ({ user, programme }) => {
@@ -13,58 +21,50 @@ const OwnerAccordionUserRow = ({ user, programme }) => {
   const admin = user.access[programme] ? user.access[programme].admin : false
 
   return (
-    <Grid.Row key={user.id}>
-      <Grid.Column style={{ textAlign: 'center' }} width={3}>
+    <TableRow key={user.id}>
+      <TableCell style={{ textAlign: 'center' }} width={3}>
         {`${user.lastname}, ${user.firstname}`}
-      </Grid.Column>
-      <Grid.Column style={{ textAlign: 'center' }} width={4}>
+      </TableCell>
+      <TableCell style={{ textAlign: 'center' }} width={4}>
         {user.email}
-      </Grid.Column>
-      <Grid.Column textAlign="center" width={2}>
+      </TableCell>
+      <TableCell textAlign="center" width={2}>
         <SwitchableBadge currentAccess={read} cyTag={`read-${user.uid}${read ? '' : '-false'}`} />
-      </Grid.Column>
-      <Grid.Column textAlign="center" width={2}>
+      </TableCell>
+      <TableCell textAlign="center" width={2}>
         <SwitchableBadge currentAccess={write} cyTag={`write-${user.uid}${write ? '' : '-false'}`} />
-      </Grid.Column>
-      <Grid.Column textAlign="center" width={2}>
+      </TableCell>
+      <TableCell textAlign="center" width={2}>
         <SwitchableBadge currentAccess={admin} cyTag={`admin-${user.uid}${admin ? '' : '-false'}`} />
-      </Grid.Column>
-    </Grid.Row>
+      </TableCell>
+    </TableRow>
   )
 }
 
 const OwnerAccordionTable = ({ users, programme, t }) => {
   return (
-    <Segment style={{ margin: '1em 0' }}>
-      <Grid celled="internally">
-        <Grid.Row>
-          <Grid.Column style={{ textAlign: 'center' }} width={3}>
-            <Header as="h4">{t('overview:name')}</Header>
-          </Grid.Column>
-          <Grid.Column style={{ textAlign: 'center' }} width={4}>
-            <Header as="h4">Email</Header>
-          </Grid.Column>
-          <Grid.Column style={{ textAlign: 'center' }} width={2}>
-            <Header as="h4">{t('overview:view')}</Header>
-          </Grid.Column>
-          <Grid.Column style={{ textAlign: 'center' }} width={2}>
-            <Header as="h4">{t('overview:edit')}</Header>
-          </Grid.Column>
-          <Grid.Column style={{ textAlign: 'center' }} width={2}>
-            <Header as="h4">{t('overview:owner')}</Header>
-          </Grid.Column>
-        </Grid.Row>
-        {users.length === 0 ? (
-          <Grid.Row>
-            <Grid.Column style={{ textAlign: 'center' }} width={13}>
-              {t('overview:noUsers')}
-            </Grid.Column>
-          </Grid.Row>
-        ) : (
-          users.map(user => <OwnerAccordionUserRow key={user.id} programme={programme} user={user} />)
-        )}
-      </Grid>
-    </Segment>
+    <TableContainer component={Paper} aria-label="owner-accordion-table">
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>{t('overview:name')}</TableCell>
+            <TableCell>Email</TableCell>
+            <TableCell>{t('overview:view')}</TableCell>
+            <TableCell>{t('overview:edit')}</TableCell>
+            <TableCell>{t('overview:owner')}</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {users.length === 0 ? (
+            <TableRow>
+              <TableCell></TableCell>
+            </TableRow>
+          ) : (
+            users.map(user => <OwnerAccordionUserRow key={user.id} programme={programme} user={user} />)
+          )}
+        </TableBody>
+      </Table>
+    </TableContainer>
   )
 }
 
