@@ -45,7 +45,7 @@ const Section = ({ id, title, number, children, programmeKey, formType }) => {
             {title}
           </h2>
           {id !== 10 && id !== 0 ? (
-            <List style={{ display: 'flex', flexDirection: 'column' }}>
+            <List sx={{ display: 'flex', flexDirection: 'column' }}>
               {scaleNames.map(scaleName => (
                 <ListItem
                   key={scaleName.id}
