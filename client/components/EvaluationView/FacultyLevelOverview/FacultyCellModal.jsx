@@ -62,10 +62,7 @@ const FacultyCellModal = ({ modalData, t }) => {
                             .find(f => f.code === modalData.facultyKey)
                             .programmes.find(p => p.key === answerContent.programme).name[lang]
                           return (
-                            <AccordionDetails
-                              className={`accordion-content-${key}`}
-                              key={answerContent.programme}
-                            >
+                            <AccordionDetails className={`accordion-content-${key}`} key={answerContent.programme}>
                               <h4>{programmeName}</h4>
                               <ReactMarkdown>{answerContent.answer}</ReactMarkdown>
                             </AccordionDetails>

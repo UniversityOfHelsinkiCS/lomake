@@ -2,7 +2,9 @@
 /* eslint-disable import-x/no-named-as-default-member */
 import React, { useEffect, useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { CircularProgress, Input, InputAdornment } from '@mui/material'
+import CircularProgress from '@mui/material/CircularProgress'
+import Input from '@mui/material/Input'
+import InputAdornment from '@mui/material/InputAdornment'
 import SearchIcon from '@mui/icons-material/Search'
 import { useTranslation } from 'react-i18next'
 import { sortedItems, answersByYear } from '../../../util/common'
