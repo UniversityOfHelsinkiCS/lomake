@@ -1,5 +1,8 @@
 /* eslint-disable camelcase */
-import { Message, Icon } from 'semantic-ui-react'
+import Alert from '@mui/material/Alert'
+import CheckIcon from '@mui/icons-material/Check'
+import PriorityHighIcon from '@mui/icons-material/PriorityHigh'
+import Tooltip from '@mui/material/Tooltip'
 import { useSelector } from 'react-redux'
 import { useLocation, Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -34,8 +37,6 @@ const questionTypesToShow = [
   'ENTITY_UNIVERSITY',
   'FACULTY_ENTITY',
 ]
-
-const getIcon = filled => (filled ? 'check' : 'exclamation')
 
 const getColor = (filled, required) => {
   if (filled) return colors.green
@@ -113,7 +114,7 @@ const NavigationSidebar = ({ programmeKey, formType, formNumber, questionData })
 
   return (
     <div className="navigation-sidebar">
-      <Message style={{ padding: 0 }}>
+      <Alert variant="outlined" sx={{ background: 'WhiteSmoke' }} icon={false} style={{ padding: 0 }}>
         <div
           data-cy="navigation-sidebar-list"
           key={`navigation-sidebar-list-${formType}-${lang}}`}
@@ -229,14 +230,20 @@ const NavigationSidebar = ({ programmeKey, formType, formNumber, questionData })
                           {questionTypesToShow.includes(type) && (
                             <>
                               {partNumber}.
-                              <Icon
-                                data-cy={`${id}-${filled ? 'OK' : 'EMPTY'}`}
-                                name={getIcon(filled)}
-                                style={{ color: getColor(filled, required) }}
+                              <Tooltip
                                 title={`${t(filled ? 'OK' : 'EMPTY')}${
                                   required ? ` (${t('formView:mandatory')})` : ''
                                 }`}
-                              />
+                              >
+                                {filled ? (
+                                  <CheckIcon data-cy={`${id}-${'OK'}`} sx={{ color: getColor(filled, required) }} />
+                                ) : (
+                                  <PriorityHighIcon
+                                    data-cy={`${id}-${'EMPTY'}`}
+                                    sx={{ color: getColor(filled, required) }}
+                                  />
+                                )}
+                              </Tooltip>
                             </>
                           )}
                         </div>
@@ -247,7 +254,7 @@ const NavigationSidebar = ({ programmeKey, formType, formNumber, questionData })
             )
           })}
         </div>
-      </Message>
+      </Alert>
     </div>
   )
 }

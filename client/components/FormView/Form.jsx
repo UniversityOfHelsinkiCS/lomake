@@ -33,7 +33,6 @@ const Form = ({ questions, programmeKey, form }) => {
   const partMap = part => {
     const summary =
       part.id.includes('meta') || part.id.includes('information_needed') || part.id.includes('information_used')
-
     const divStyle = summary
       ? {
           marginTop: '1em !important',
