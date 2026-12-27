@@ -28,7 +28,6 @@ import FacultyMonitoringOverview from './FacultyMonitoringView/FacultyMonitoring
 import ReformAnswers from './ReformAnswers/index'
 import ErrorBoundary from './ErrorBoundary'
 import Homepage from './Homepage'
-import FacultyTrackingView from './FacultyMonitoringView/FacultyTrackingView/index'
 import OverviewPageV1 from './V1/Overview'
 import ProgrammeHomeView from './V1/ProgrammeHomeView'
 import ProgrammeYearlyView from './V1/ProgrammeYearlyView'
@@ -51,7 +50,6 @@ const Router = () => (
         <Route element={<ProgrammeLevelMetaForm />} exact path="/meta-evaluation/form/:form/:room" />
 
         <Route element={<FacultyMonitoringOverview />} exact path="/faculty-monitoring" />
-        <Route element={<FacultyTrackingView />} exact path="/faculty-monitoring/:faculty" />
 
         <Route element={<ProgrammeLevelOverview />} exact path="/evaluation" />
         <Route element={<FacultyLevelOverview />} exact path="/evaluation-faculty" />
