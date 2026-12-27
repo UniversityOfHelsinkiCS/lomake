@@ -55,67 +55,72 @@ const Question = ({ answers, question, form }) => {
   const columnNumber = form === 'evaluation' ? answers.length + 1 : answers.length
   return (
     <Container maxWidth={'xl'}>
-        <Box width={300}>
-          <span>
-            <small className="question-title">
-              {romanize(question.titleIndex)} - {question.title}
-            </small>
-          </span>
-          <p className="question-label">
-            {question.labelIndex}. {question.label.toUpperCase()}
-          </p>
-        </Box>
-        <Grid container direction="row" columns={columnNumber}  sx={{
-            justifyContent: 'space-between',
-            alignItems: "flex-start"
-          }}>
-            {answers.map(
-              (year, yearsIndex) =>
-                yearSelection.includes(year.year) && (
-                  <Box className="question-content" maxWidth={300} key={generateRandomKey(year)}>
-                    <div className="comparison color-buttons noprint">
-                      <label>{year.year}</label>
-                      {!form === 'evaluation' &&
-                        buttonColors.map((color, index) => (
-                          <ButtonPopup
-                            buttons={buttons}
-                            color={color}
-                            filterColor={filterColor}
-                            index={index}
-                            key={color}
-                            yearsIndex={yearsIndex}
+      <Box width={300}>
+        <span>
+          <small className="question-title">
+            {romanize(question.titleIndex)} - {question.title}
+          </small>
+        </span>
+        <p className="question-label">
+          {question.labelIndex}. {question.label.toUpperCase()}
+        </p>
+      </Box>
+      <Grid
+        container
+        direction="row"
+        columns={columnNumber}
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+        }}
+      >
+        {answers.map(
+          (year, yearsIndex) =>
+            yearSelection.includes(year.year) && (
+              <Box className="question-content" maxWidth={300} key={generateRandomKey(year)}>
+                <div className="comparison color-buttons noprint">
+                  <label>{year.year}</label>
+                  {!form === 'evaluation' &&
+                    buttonColors.map((color, index) => (
+                      <ButtonPopup
+                        buttons={buttons}
+                        color={color}
+                        filterColor={filterColor}
+                        index={index}
+                        key={color}
+                        yearsIndex={yearsIndex}
+                      />
+                    ))}
+                </div>
+                {year.answers.length > 0 ? (
+                  year.answers.map(programme => {
+                    if (colors[yearsIndex] === 'all' || programme.color === colors[yearsIndex]) {
+                      return (
+                        <div key={generateRandomKey(`${programme}-${year}`)}>
+                          <QuestionTitle
+                            answerColors={programme.color}
+                            id={question.id}
+                            programmeName={programme.name}
                           />
-                        ))}
-                    </div>
-                    {year.answers.length > 0 ? (
-                      year.answers.map(programme => {
-                        if (colors[yearsIndex] === 'all' || programme.color === colors[yearsIndex]) {
-                          return (
-                            <div key={generateRandomKey(`${programme}-${year}`)}>
-                              <QuestionTitle
-                                answerColors={programme.color}
-                                id={question.id}
-                                programmeName={programme.name}
-                              />
-                              <ul className="answer-list" data-cy={`compare-question-content-${question.id}`}>
-                                {programme.answer?.split('\n').map(row => (
-                                  <li className="answer-row" key={generateRandomKey(programme)}>
-                                    {row}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )
-                        }
-                        return null
-                      })
-                    ) : (
-                      <h4>{form === 'evaluation' ? t('empty') : t('noData')}</h4>
-                    )}
-                  </Box>
-                )
-            )}
-          </Grid>
+                          <ul className="answer-list" data-cy={`compare-question-content-${question.id}`}>
+                            {programme.answer?.split('\n').map(row => (
+                              <li className="answer-row" key={generateRandomKey(programme)}>
+                                {row}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )
+                    }
+                    return null
+                  })
+                ) : (
+                  <h4>{form === 'evaluation' ? t('empty') : t('noData')}</h4>
+                )}
+              </Box>
+            )
+        )}
+      </Grid>
     </Container>
   )
 }
