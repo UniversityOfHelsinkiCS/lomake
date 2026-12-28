@@ -104,7 +104,6 @@ const App = () => {
   const showBanner = false
   return (
     <Box className="v1" sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', fontSize: 16 }}>
-      {/* Uncomment/comment the banner to change its visibility */}
       {showBanner && <Banner />}
       <NavBar />
       {showRouterForOldProgrammes || isDegreeStudentNotEmployee(currentUser.data) ? <Router /> : <CircularProgress />}

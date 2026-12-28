@@ -242,7 +242,7 @@ const ProgrammeYearlyView = () => {
         <IconButton
           component={Link}
           href={`${basePath}v1/programmes/${form}/${programmeData.koulutusohjelmakoodi}`}
-          sx={{ marginRight: 2 }}
+          sx={{ marginRight: 2, textDecoration: 'none' }}
         >
           <ArrowBackIcon />
         </IconButton>
@@ -389,6 +389,7 @@ const ProgrammeYearlyView = () => {
           })}
 
           <Link
+            underline="hover"
             onClick={() => setActiveTab(activeTab === 0 ? 1 : 0)}
             sx={{ textDecoration: 'none', cursor: 'pointer' }}
           >

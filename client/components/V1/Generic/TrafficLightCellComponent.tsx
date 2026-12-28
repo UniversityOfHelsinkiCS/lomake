@@ -21,6 +21,7 @@ const TrafficLightCell = ({
   handleModalOpen,
   reports,
   activeYear,
+  yearlyHeight
 }: {
   metadata: KeyDataMetadata[]
   programmeData: KeyDataProgramme
@@ -28,6 +29,7 @@ const TrafficLightCell = ({
   handleModalOpen: (programme: KeyDataProgramme, type: GroupKey) => void
   reports: Record<string, ReportData | undefined>
   activeYear: number
+  yearlyHeight?: number
 }) => {
   const { renderTrafficLightBadge } = useNotificationBadge()
   const { t } = useTranslation()
@@ -42,7 +44,7 @@ const TrafficLightCell = ({
     <TableCell
       data-cy={`trafficlight-table-cell-${programmeData.koulutusohjelmakoodi}-${groupKey}-${activeYear}`}
       onClick={() => handleModalOpen(programmeData, groupKey)}
-      style={{ backgroundColor: backRoundColor }}
+      style={{ backgroundColor: backRoundColor, height: yearlyHeight ?? 65 }}
     >
       <TrafficLight color={color} variant="medium" />
       {shouldRenderBadge ? (

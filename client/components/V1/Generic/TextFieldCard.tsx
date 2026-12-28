@@ -50,7 +50,7 @@ export const TextFieldCard = ({
           <CardHeader
             avatar={
               <Avatar sx={{ bgcolor: 'white', color: 'gray' }}>
-                <ChatBubbleOutlineIcon sx={{ fontSize: 30 }} />
+                <ChatBubbleOutlineIcon sx={{ fontSize: 32 }} />
               </Avatar>
             }
             sx={{

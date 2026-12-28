@@ -158,13 +158,13 @@ const InterventionComponent = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   <div style={{ display: 'flex', gap: '1rem' }}>
                     <Typography variant="h5">{t('document:date')}:</Typography>
-                    <Typography color={doc.data.date ? 'default' : 'secondary'}>
+                    <Typography variant="light" color={doc.data.date ? 'default' : 'secondary'}>
                       {(doc.data.date && new Date(doc.data.date).toLocaleDateString('fi-FI')) ?? t('common:empty')}
                     </Typography>
                   </div>
                   <div style={{ display: 'flex', gap: '1rem' }}>
                     <Typography variant="h5">{t('document:participants')}:</Typography>
-                    <Typography color={doc.data.participants ? 'default' : 'secondary'}>
+                    <Typography variant="light" color={doc.data.participants ? 'default' : 'secondary'}>
                       {doc.data.participants ?? t('common:empty')}
                     </Typography>
                   </div>
@@ -172,7 +172,7 @@ const InterventionComponent = () => {
                     <Typography sx={{ whiteSpace: 'nowrap' }} variant="h5">
                       {t('document:matters')}:
                     </Typography>
-                    <Typography color={doc.data.matters ? 'default' : 'secondary'}>
+                    <Typography variant="light" color={doc.data.matters ? 'default' : 'secondary'}>
                       {doc.data.matters ?? t('common:empty')}
                     </Typography>
                   </div>
@@ -180,13 +180,13 @@ const InterventionComponent = () => {
                     <Typography sx={{ whiteSpace: 'nowrap' }} variant="h5">
                       {t('document:schedule')}:
                     </Typography>
-                    <Typography color={doc.data.schedule ? 'default' : 'secondary'}>
+                    <Typography variant="light" color={doc.data.schedule ? 'default' : 'secondary'}>
                       {doc.data.schedule ?? t('common:empty')}
                     </Typography>
                   </div>
                   <div style={{ display: 'flex', gap: '1rem' }}>
                     <Typography variant="h5">{t('document:followupDate')}:</Typography>
-                    <Typography color={doc.data.followupDate ? 'default' : 'secondary'}>
+                    <Typography variant="light" color={doc.data.followupDate ? 'default' : 'secondary'}>
                       {(doc.data.followupDate && new Date(doc.data.followupDate).toLocaleDateString('fi-FI')) ??
                         t('common:empty')}
                     </Typography>
@@ -296,7 +296,7 @@ const InterventionComponent = () => {
           {documents.at(-1)?.reason?.reason === '3' && documents.at(-1)?.reason?.additionalInfo ? (
             <>
               <br />
-              <Typography>
+              <Typography variant="light">
                 {t('document:otherReason')} {documents.at(-1)?.reason?.additionalInfo}
               </Typography>
             </>
@@ -313,7 +313,7 @@ const InterventionComponent = () => {
           interventionProcedures.at(-1)?.reason?.additionalInfo ? (
             <>
               <br />
-              <Typography>
+              <Typography variant="light">
                 {t('document:otherReason')} {interventionProcedures.at(-1)?.reason?.additionalInfo}
               </Typography>
             </>

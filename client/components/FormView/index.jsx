@@ -63,12 +63,12 @@ const FormView = () => {
       <div className="the-form" ref={componentRef}>
         <div className="form-instructions">
           <div className="hide-in-print-mode">
-            <div style={{ marginBottom: '2em' }}>
+            <div style={{ marginBottom: 1 }}>
               <Button
                 aria-label="back"
                 onClick={() => navigate('/yearly')}
                 size="large"
-                startIcon={<ArrowBackIcon />}
+                startIcon={<ArrowBackIcon  w/>}
               />
             </div>
             <img alt="form-header-rypsi" className="img-responsive" src={rypsiImage} />

@@ -14,8 +14,8 @@ const RiskManagementComponent = ({
   return (
     <Modal contentSx={{ width: '100%' }} data-cy="risk-management-modal" open={modalOpen} setOpen={setModalOpen}>
       <Typography variant="h4">{t('riskManagement:header')}</Typography>
-      <Typography sx={{ mt: 2 }}>{t('riskManagement:description1')}</Typography>
-      <Typography sx={{ mt: 2 }}>{t('riskManagement:description2')}</Typography>
+      <Typography variant="light" sx={{ mt: 2 }}>{t('riskManagement:description1')}</Typography>
+      <Typography variant="light" sx={{ mt: 2 }}>{t('riskManagement:description2')}</Typography>
       <Button
         href="https://suunta.it.helsinki.fi"
         rel="noopener noreferrer"
@@ -26,7 +26,7 @@ const RiskManagementComponent = ({
         {t('riskManagement:link')}
       </Button>
       <Box sx={{ borderBottom: '1px solid', borderColor: 'divider', my: 3 }} />
-      <Typography alignItems="center" sx={{ textAlign: 'center' }}>
+      <Typography variant="light" alignItems="center" sx={{ textAlign: 'center' }}>
         {t('riskManagement:info')}
       </Typography>
       <a

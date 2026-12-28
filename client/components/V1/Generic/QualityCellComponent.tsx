@@ -57,7 +57,7 @@ const QualityCell = ({ programmeData }: { programmeData: KeyDataProgramme }) => 
   return (
     <TableCell>
       <Button onClick={handleOpen}>
-        {doc ? <ChatBubbleOutlineIcon color="secondary" sx={{ fontSize: '28px' }} /> : null}
+        {doc ? <ChatBubbleOutlineIcon color="secondary" sx={{ fontSize: 32 }} /> : null}
       </Button>
       <Modal contentSx={{ width: '1200px' }} open={open} setOpen={setOpen}>
         <Typography variant="h3">

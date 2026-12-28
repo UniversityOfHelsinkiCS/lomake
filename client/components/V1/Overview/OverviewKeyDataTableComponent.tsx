@@ -53,7 +53,7 @@ const ProgrammeInfoCell = ({ programmeData }: { programmeData: KeyDataProgramme 
   const lang = useAppSelector(state => state.language) as 'fi' | 'en' | 'se'
   const { t } = useTranslation()
   const { additionalInfo, koulutusohjelma, koulutusohjelmakoodi } = programmeData
-  const color = additionalInfo.fi === 'Lakkautettu ohjelma' ? 'secondary' : ''
+  const color = additionalInfo.fi === 'Lakkautettu ohjelma' ? 'secondary' : 'primary'
   const hasAdditionalInfo = Boolean(additionalInfo[lang])
   const backRoundColor =
     programmeData?.additionalInfo?.fi?.includes('Lakkautettu') || koulutusohjelmakoodi.startsWith('DP')
@@ -67,8 +67,8 @@ const ProgrammeInfoCell = ({ programmeData }: { programmeData: KeyDataProgramme 
       itemAlign="left"
       style={{ backgroundColor: backRoundColor }}
     >
-      <Link style={{ width: '100%' }} to={`/v1/programmes/10/${koulutusohjelmakoodi}`}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: '1rem' }}>
+      <Link style={{ textDecoration: 'none', width: 'auto' }} to={`/v1/programmes/10/${koulutusohjelmakoodi}`}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', width: 'auto', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Typography color={color} variant="regular">
               {koulutusohjelma[lang]}{' '}
@@ -271,7 +271,7 @@ const KeyDataTableComponent = ({
   return (
     <div style={{ width: '100%' }}>
       <div style={{ width: '100%', overflowX: 'auto', padding: '1rem' }}>
-        <div style={{ minWidth: 1750 }}>
+        <div style={{ width: 1750 }}>
           <Table variant="overview">
             <TableHead>
               <TableRow>
@@ -279,14 +279,14 @@ const KeyDataTableComponent = ({
                   <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: '1rem' }}>
                     <Typography
                       onClick={sortByProgrammeName}
-                      style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                      sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                       variant="h6"
                     >
                       {t('common:programmeHeader')} <SwapVertIcon />
                     </Typography>
                     <Typography
                       onClick={sortByProgrammeCode}
-                      style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                      sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                       variant="h6"
                     >
                       {t('common:code')} <SwapVertIcon />

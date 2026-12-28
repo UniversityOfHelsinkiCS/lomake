@@ -8,6 +8,7 @@ declare module '@mui/material/styles' {
     italic: CSSProperties
     regularSmall: CSSProperties
     lightSmall: CSSProperties
+    regularToska: CSSProperties
   }
 
   interface TypographyVariantsOptions {
@@ -17,6 +18,7 @@ declare module '@mui/material/styles' {
     italic?: CSSProperties
     regularSmall?: CSSProperties
     lightSmall?: CSSProperties
+    regularToska?: CSSProperties
   }
 }
 
@@ -28,73 +30,80 @@ declare module '@mui/material/Typography' {
     italic: true
     regularSmall: true
     lightSmall: true
+    regularToska: true
   }
 }
 
 const themeOptions: ThemeOptions = {
   palette: {
-    primary: { main: '#007bff' },
+    primary: { main: '#427dbd' },
     secondary: { main: '#6c757d' },
   },
+
   typography: {
     fontFamily: 'Lato, sans-serif',
     fontSize: 16,
     // rem values calculated based on 14px default font size (comes from semantic)
     h1: {
       fontWeight: 700, // Bold 28px
-      fontSize: '2rem',
+      fontSize: 28,
     },
     h2: {
       fontWeight: 700, // Bold 25px
-      fontSize: '1.786rem',
+      fontSize: 25,
     },
     h3: {
       fontWeight: 700, // Bold 22px
-      fontSize: '1.571rem',
+      fontSize: 22,
     },
     h4: {
       fontWeight: 700, // Bold 18.5px
-      fontSize: '1.321rem',
+      fontSize: 18.5,
     },
     h4regular: {
       fontWeight: 400, // Regular 18.5px – lighter variant of h4
-      fontSize: '1.321rem',
+      fontSize: 18.5,
     },
     h5: {
       fontWeight: 700, // Bold 17px
-      fontSize: '1.214rem',
+      fontSize: 17,
     },
     h6: {
       fontWeight: 700, // Bold 16px
-      fontSize: '1.143rem',
+      fontSize: 16,
     },
     regular: {
       lineHeight: 1.5,
       fontWeight: 400, // Regular 17px
-      fontSize: '1.214rem',
+      fontSize: 17,
+    },
+    regularToska: {
+      fontWeight: 300, // Regular 17px
+      fontSize: 18.5,
+      color:' #e99939'
     },
     light: {
       lineHeight: 1.5,
       fontWeight: 300, // Light 17px
-      fontSize: '1.214rem',
+      fontSize: 17,
       color: '#000',
     },
     italic: {
       lineHeight: 1.5,
       fontWeight: 300,
       fontStyle: 'italic', // Italic 17px
-      fontSize: '1.214rem',
+      fontSize: 17,
       color: '#000',
     },
     regularSmall: {
       lineHeight: 1.5,
       fontWeight: 400, // Regular 16px
-      fontSize: '1.143rem',
+      fontSize: 16,
     },
     lightSmall: {
       lineHeight: 1.5,
       fontWeight: 300, // Light 16px
-      fontSize: '1.143rem',
+      fontSize: 16,
       color: '#000',
     },
   },
@@ -103,7 +112,7 @@ const themeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           fontWeight: 700, // Bold 17px / H5
-          fontSize: '1.214rem',
+          fontSize: 17,
           textTransform: 'none',
         },
       },
@@ -111,7 +120,7 @@ const themeOptions: ThemeOptions = {
     MuiAlert: {
       styleOverrides: {
         root: {
-          padding: '1.25rem',
+          padding: 17,
         },
       },
     },
@@ -119,7 +128,7 @@ const themeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           fontWeight: 500, // Bold 16px / H6
-          fontSize: '1.143rem',
+          fontSize: 16,
         },
       },
     },
@@ -134,7 +143,7 @@ const themeOptions: ThemeOptions = {
       styleOverrides: {
         tooltip: {
           fontFamily: 'Lato',
-          fontSize: '15px',
+          fontSize: 15,
           fontWeight: 600,
         },
       },

@@ -87,8 +87,8 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
 
         let chevron = null
 
-        if (hasChangedToPositive) chevron = <ExpandLessIcon color="black" size="large" />
-        if (hasChangedToNegative) chevron = <ExpandMoreIcon color="black" size="large" />
+        if (hasChangedToPositive) chevron = <ExpandLessIcon color="black" fontSize="small" />
+        if (hasChangedToNegative) chevron = <ExpandMoreIcon color="black" fontSize="small" />
 
         const { color } = lastMeasurement
         return (

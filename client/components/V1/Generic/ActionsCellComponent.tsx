@@ -17,10 +17,12 @@ const ActionsCell = ({
   programmeData,
   metadata,
   reports,
+  yearlyHeight
 }: {
   programmeData: KeyDataProgramme
   metadata: KeyDataMetadata[]
   reports: Record<string, ReportData | undefined>
+  yearlyHeight?: number
 }) => {
   const { renderActionsBadge } = useNotificationBadge()
   const { t } = useTranslation()
@@ -42,7 +44,7 @@ const ActionsCell = ({
   }
 
   return (
-    <TableCell style={{ backgroundColor: backRoundColor }}>
+    <TableCell style={{ backgroundColor: backRoundColor, height: yearlyHeight ?? 65 }}>
       {actionsBadgeData.showBadge && (
         <NotificationBadge
           data-cy={`actionsCellBadge-${programmeData.koulutusohjelmakoodi}`}
@@ -51,8 +53,8 @@ const ActionsCell = ({
         />
       )}
       {actionsBadgeData.showIcon && (
-        <Button onClick={handleOpen}>
-          <ChatBubbleOutlineIcon color="secondary" sx={{ fontSize: '28px' }} />
+        <Button onClick={handleOpen}> 
+          <ChatBubbleOutlineIcon color="secondary" sx={{ fontSize: 32 }} />
         </Button>
       )}
       <Modal open={open} setOpen={setOpen}>

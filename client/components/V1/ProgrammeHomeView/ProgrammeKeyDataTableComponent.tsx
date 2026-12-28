@@ -95,27 +95,27 @@ const ProgrammeKeyDataTableComponent = ({
                 <TableRow key={selectedProgrammeData.koulutusohjelmakoodi + index}>
                   <TableCell
                     data-cy={`keydatatable-programme-${selectedProgrammeData.koulutusohjelmakoodi}-${selectedProgrammeData.year}`}
-                    style={{ borderRadius: '0.5rem 0 0 0.5rem' }}
+                    style={{ borderRadius: '0.5rem 0 0 0.5rem', height: 20 }}
                   >
                     {Object.keys(filteredKeyData).length <= 3 ? (
                       <span
                         style={{
-                          width: '100%',
+                          width: 'auto',
                           textAlign: 'left',
                           display: 'inline-block',
                           opacity: 0.5,
                           cursor: 'default',
                         }}
                       >
-                        <Typography variant="h5">{annualFollowUpYear(selectedProgrammeData.year)}</Typography>
+                        <Typography color="primary" variant="h5">{annualFollowUpYear(selectedProgrammeData.year)}</Typography>
                       </span>
                     ) : (
                       <Link
                         onClick={() => dispatch(setKeyDataYear(annualFollowUpYear(selectedProgrammeData.year)))}
-                        style={{ width: '100%', textAlign: 'left' }}
+                        style={{ width: '100%', textAlign: 'left', textDecoration: 'none' }}
                         to={`/v1/programmes/10/${selectedProgrammeData.koulutusohjelmakoodi}/${annualFollowUpYear(selectedProgrammeData.year)}`}
                       >
-                        <Typography variant="h5">{annualFollowUpYear(selectedProgrammeData.year)}</Typography>
+                        <Typography color="primary" variant="h5">{annualFollowUpYear(selectedProgrammeData.year)}</Typography>
                       </Link>
                     )}
                   </TableCell>
@@ -127,6 +127,7 @@ const ProgrammeKeyDataTableComponent = ({
                     metadata={selectedMetadata}
                     programmeData={selectedProgrammeData}
                     reports={reports}
+                    yearlyHeight={20}
                   />
 
                   <TrafficLightCell
@@ -136,6 +137,7 @@ const ProgrammeKeyDataTableComponent = ({
                     metadata={selectedMetadata}
                     programmeData={selectedProgrammeData}
                     reports={reports}
+                    yearlyHeight={20}
                   />
 
                   <TrafficLightCell
@@ -145,6 +147,7 @@ const ProgrammeKeyDataTableComponent = ({
                     metadata={selectedMetadata}
                     programmeData={selectedProgrammeData}
                     reports={reports}
+                                      yearlyHeight={20}
                   />
                   <TrafficLightCell
                     activeYear={annualFollowUpYear(selectedProgrammeData.year)}
@@ -153,9 +156,10 @@ const ProgrammeKeyDataTableComponent = ({
                     metadata={selectedMetadata}
                     programmeData={selectedProgrammeData}
                     reports={reports}
+                                        yearlyHeight={20}
                   />
 
-                  <ActionsCell metadata={selectedMetadata} programmeData={selectedProgrammeData} reports={reports} />
+                  <ActionsCell yearlyHeight={20} metadata={selectedMetadata} programmeData={selectedProgrammeData} reports={reports} />
                 </TableRow>
               )
             })}

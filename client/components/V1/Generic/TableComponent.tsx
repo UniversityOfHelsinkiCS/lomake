@@ -57,7 +57,7 @@ export const Table = ({ children, variant }: { children: React.ReactNode; varian
         display: 'flex',
         flexDirection: 'column',
         gap: '1rem',
-        width: '100%',
+        width: 'auto',
       }}
     >
       {childrenWithConfig}
@@ -109,7 +109,7 @@ export const TableRow = ({
       style={{
         display: 'flex',
         flexDirection: 'row',
-        alignItems: 'stretch',
+        alignItems: 'normal',
       }}
     >
       {React.Children.map(children, (child, index) => {
@@ -200,8 +200,8 @@ export const TableCell = ({
         ...style,
         opacity: disabled ? '0.5' : '1',
         display: 'flex',
-        width: '100%',
-        height: '100%',
+        width: 'auto',
+        height: style?.height || 65,
         justifyContent: itemAlign,
         alignItems: 'center',
         textAlign: itemAlign,

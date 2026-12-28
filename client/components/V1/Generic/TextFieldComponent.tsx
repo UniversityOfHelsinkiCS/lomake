@@ -146,7 +146,7 @@ const TextFieldComponent = ({ id, type, children }: TextFieldComponentProps) => 
                 ...(type === 'Comment' && {
                   startAdornment: (
                     <Avatar sx={{ bgcolor: 'white', color: 'gray', marginRight: 2, marginLeft: 0.4 }}>
-                      <ChatBubbleOutlineIcon sx={{ fontSize: 30 }} />
+                      <ChatBubbleOutlineIcon sx={{ fontSize: 32 }} />
                     </Avatar>
                   ),
                 }),
@@ -199,7 +199,7 @@ const TextFieldComponent = ({ id, type, children }: TextFieldComponentProps) => 
               <CardHeader
                 avatar={
                   <Avatar sx={{ bgcolor: 'white', color: 'gray' }}>
-                    <ChatBubbleOutlineIcon sx={{ fontSize: 30 }} />
+                    <ChatBubbleOutlineIcon sx={{ fontSize: 32 }} />
                   </Avatar>
                 }
                 sx={{

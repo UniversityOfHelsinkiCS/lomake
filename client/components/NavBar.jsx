@@ -2,7 +2,10 @@ import { useState, Fragment } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { AppBar, Toolbar, Box, Container, Chip, Menu, MenuItem, Tooltip, Typography } from '@mui/material'
-import { LanguageSharp, Logout, ArrowDropDown, ArrowDropUp } from '@mui/icons-material'
+import LanguageSharpIcon from '@mui/icons-material/LanguageSharp'
+import LogoutIcon from '@mui/icons-material/Logout'
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp'
 import { useTranslation } from 'react-i18next'
 import { images } from '../util/common'
 import { logoutAction } from '../redux/currentUserReducer'
@@ -129,10 +132,10 @@ const LanguageDropdown = ({ t, lang, handleLanguageChange }) => {
         onClick={handleClick}
         sx={{ gap: 1 }}
       >
-        <LanguageSharp />
+        <LanguageSharpIcon fontSize="small" />
         <Typography alignContent="center" sx={{ display: 'flex', flexDirection: 'row', gap: '5px' }} variant="light">
           {`${t('chosenLanguage')} (${lang.toUpperCase()}) `}
-          {open ? <ArrowDropUp /> : <ArrowDropDown />}
+          {open ? <ArrowDropUpIcon fontSize="small" /> : <ArrowDropDownIcon fontSize="small"  />}
         </Typography>
       </MenuItem>
       <Menu
@@ -224,8 +227,8 @@ const NavBar = () => {
       <LanguageDropdown handleLanguageChange={handleLanguageChange} lang={lang} t={t} />
       {window.localStorage.getItem('adminLoggedInAs') && <UnHijackButton handleUnhijack={handleUnhijack} />}
       <MenuItem data-cy="nav-logout" onClick={handleLogout} sx={{ gap: 1 }}>
-        <Logout />
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+        <LogoutIcon fontSize="small" />
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
           <Typography variant="light">{`${t('logOut')} (${user.uid})`}</Typography>
           {isSuperAdmin(user) && (
             <Chip color="error" label={`Server running since ${new Date(user.lastRestart).toLocaleTimeString()}`} />
@@ -301,9 +304,9 @@ const NavBar = () => {
                   },
                 }}
               >
-                <Typography sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Typography variant="regularSmall" sx={{ display: 'flex', flexDirection: 'row' }}>
                   {t(label)}
-                  {isOpen ? <ArrowDropUp /> : <ArrowDropDown />}
+                  {isOpen ? <ArrowDropUpIcon fontSize="small" /> : <ArrowDropDownIcon fontSize="small" />}
                 </Typography>
               </MenuItem>
               <Menu
