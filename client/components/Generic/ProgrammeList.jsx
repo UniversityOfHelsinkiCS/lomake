@@ -55,7 +55,7 @@ const ProgrammeList = ({ programmes, setPicked, picked }) => {
   return (
     <>
       <Typography variant="regular">Choose programmes</Typography>
-      <Accordion active data-cy="report-programmes-list" sx={{ maxHeight: '400px', overflowY: 'auto' }}>
+      <Accordion data-cy="report-programmes-list" sx={{ maxHeight: '400px', overflowY: 'auto' }}>
         <AccordionSummary
           data-cy="report-select-all-accordion"
           expandIcon={<ArrowDropDownIcon />}

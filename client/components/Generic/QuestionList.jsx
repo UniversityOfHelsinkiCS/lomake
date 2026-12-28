@@ -68,7 +68,6 @@ const QuestionList = ({ label, questionsList, onlyColoredQuestions }) => {
           width={500}
           data-cy="questions-list"
           multiple
-          fluid
           value={questions.selected}
           sx={{ fontSize: 16 }}
           onChange={addToList}

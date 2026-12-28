@@ -19,7 +19,7 @@ const ProgrammeFilter = ({ onEmpty, handleChange, filter, label, t, size = 'norm
       }
       value={filter}
     />
-    <IconButton basic className="empty-answer" onClick={onEmpty}>
+    <IconButton className="empty-answer" onClick={onEmpty}>
       <CloseIcon color="error" fontSize="medium" />
     </IconButton>
   </div>

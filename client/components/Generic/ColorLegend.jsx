@@ -39,9 +39,7 @@ const ColorLegend = () => {
 
   return (
     <Paper
-      sx={{ padding: 2 }}
-      compact={form !== formKeys.FACULTY_MONITORING && form !== formKeys.META_EVALUATION}
-      textAlign="left"
+      sx={{ padding: 2, textAlign: 'left' }}
     >
       {selectedLegends.map(({ colorClass, text }, index) => (
         // oxlint-disable-next-line react/no-array-index-key

@@ -80,7 +80,7 @@ const PastAnswersView = () => {
     <>
       <h2>{programme.name[lang]}</h2>
       <h3>{t('formView:yearlyAnswers')}</h3>
-      <Accordion className="comparison-container" fluid>
+      <Accordion className="comparison-container">
         {questionsList.map(question => (
           <Question
             answers={getTotalWritten({ question, allAnswers, chosenKeys: [programmeKey] })}

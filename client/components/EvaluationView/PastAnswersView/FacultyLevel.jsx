@@ -94,7 +94,7 @@ const PastAnswersViewFaculty = () => {
     <>
       <h2>{facultyName}</h2>
       <h3>{t('formView:yearlyFacultyAnswers')}</h3>
-      <Accordion className="comparison-container" fluid>
+      <Accordion className="comparison-container">
         {titleList.map(title => (
           <div key={`${title}`}>
             <Divider variant="middle" />

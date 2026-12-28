@@ -76,7 +76,7 @@ const ViewEvaluationAnswersForFaculty = () => {
     <>
       <h2>{facultyName}</h2>
       <h3>{t('formView:evaluationFacultyAnswers')}</h3>
-      <Accordion className="comparison-container" fluid>
+      <Accordion className="comparison-container">
         {questionsList.map(question => (
           <Question
             answers={getTotalWritten({ question, allAnswers, chosenKeys: [programmeKey] })}
