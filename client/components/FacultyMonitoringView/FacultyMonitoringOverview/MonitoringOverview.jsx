@@ -215,7 +215,7 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
   return (
     <div className="monitoring-overview">
       <Container maxWidth={'xl'} sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
-        <Box className="menu-item-header" header>
+        <Box className="menu-item-header">
           <h2>{t('facultymonitoring').toUpperCase()}</h2>
         </Box>
         <Box>
@@ -272,7 +272,7 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
         </TableHead>
         <TableBody>
           {questionData.map((section, index) => (
-            <React.Fragment key={section.id}>
+            <React.Fragment key={section.title[lang]}>
               <TableRow>
                 <TableCell className="table-header-cell">
                   <Button onClick={() => handleAccordion(index)}>
