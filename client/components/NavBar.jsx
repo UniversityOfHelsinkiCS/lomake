@@ -135,7 +135,7 @@ const LanguageDropdown = ({ t, lang, handleLanguageChange }) => {
         <LanguageSharpIcon fontSize="small" />
         <Typography alignContent="center" sx={{ display: 'flex', flexDirection: 'row', gap: '5px' }} variant="light">
           {`${t('chosenLanguage')} (${lang.toUpperCase()}) `}
-          {open ? <ArrowDropUpIcon fontSize="small" /> : <ArrowDropDownIcon fontSize="small"  />}
+          {open ? <ArrowDropUpIcon fontSize="small" /> : <ArrowDropDownIcon fontSize="small" />}
         </Typography>
       </MenuItem>
       <Menu

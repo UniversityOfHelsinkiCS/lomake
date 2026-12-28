@@ -169,7 +169,7 @@ const ProgrammeTextAnswerSummary = ({ questionId, summaryData, form }) => {
                               <Card variant="outlined" sx={{ marginBottom: 1 }}>
                                 <CardContent>
                                   <Typography variant="h3">{answer.title}</Typography>
-                                  <Typography>{answer.content}</Typography>
+                                  <Typography variant="regular">{answer.content}</Typography>
                                 </CardContent>
                               </Card>
                             </Box>

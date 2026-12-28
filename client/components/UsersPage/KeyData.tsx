@@ -253,14 +253,14 @@ export const KeyData = () => {
             </tbody>
           </table>
           <br />
-          <Typography>
+          <Typography variant="lightSmall">
             When a dataset is locked, the active intervention procedures for that year are saved to the database, and
             the dataset can no longer be deleted through the UI. Only one dataset may be locked per year. This ensures
             that historical data for previous years remains unchanged.
           </Typography>
         </Box>
       ) : (
-        <Typography>No data available</Typography>
+        <Typography variant="lightSmall">No data available</Typography>
       )}
     </Box>
   )

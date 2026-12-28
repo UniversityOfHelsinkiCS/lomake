@@ -184,11 +184,12 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
             <Typography variant="h6">{t(`qualitydocument:otherFeedbackSourceDescription`)}</Typography>
             {addedFeedbackSources.map((source: { name: string; description: string }) => (
               <Box key={`${source.name}`}>
-                <Typography>{source.name}:</Typography>
+                <Typography variant="regularSmall">{source.name}:</Typography>
                 <Typography
                   color={source.description ? 'default' : 'secondary'}
                   data-cy={`${source.name}-description`}
                   sx={{ ml: 2 }}
+                  variant="regularSmall"
                 >
                   {source.description || t('common:empty')}
                 </Typography>
@@ -197,8 +198,13 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
           </Box>
         ) : null}
         <Typography variant="h6">{t('qualitydocument:feedbackUtilizationHeader')}</Typography>
-        <Typography>{t('qualitydocument:feedbackExamples')}</Typography>
-        <Typography color={feedbackExamples ? 'default' : 'secondary'} data-cy="feedback-examples" sx={{ ml: 2 }}>
+        <Typography variant="regularSmall">{t('qualitydocument:feedbackExamples')}</Typography>
+        <Typography
+          variant="regularSmall"
+          color={feedbackExamples ? 'default' : 'secondary'}
+          data-cy="feedback-examples"
+          sx={{ ml: 2 }}
+        >
           {feedbackExamples || t('common:empty')}
         </Typography>
       </div>
@@ -221,14 +227,20 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
             {isLearning ? (
               <>
                 <Typography>{t('qualitydocument:learning')}</Typography>
-                <Typography color={doc.data.learning ? 'default' : 'secondary'} data-cy="learning" sx={{ ml: 2 }}>
+                <Typography
+                  variant="regularSmall"
+                  color={doc.data.learning ? 'default' : 'secondary'}
+                  data-cy="learning"
+                  sx={{ ml: 2 }}
+                >
                   {doc.data.learning || t('common:empty')}
                 </Typography>
-                <Typography>{t('qualitydocument:learningRegularity')}</Typography>
+                <Typography variant="regularSmall">{t('qualitydocument:learningRegularity')}</Typography>
                 <Typography
                   color={doc.data.learningRegularity ? 'default' : 'secondary'}
                   data-cy="learning-regularity"
                   sx={{ ml: 2 }}
+                  variant="regularSmall"
                 >
                   {t(`qualitydocument:${doc.data.learningRegularity}`) || t('common:empty')}
                 </Typography>
@@ -242,11 +254,14 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
                   <Typography sx={{ ml: 1 }} variant="h6">
                     {t(`qualitydocument:example${exampleIndex + 1}`)}
                   </Typography>
-                  <Typography sx={{ ml: 2 }}>{t('qualitydocument:developmentGoal')}</Typography>
+                  <Typography variant="regularSmall" sx={{ ml: 2 }}>
+                    {t('qualitydocument:developmentGoal')}
+                  </Typography>
                   <Typography
                     color={example.name ? 'default' : 'secondary'}
                     data-cy={`${field}-${exampleIndex + 1}-name`}
                     sx={{ ml: 3 }}
+                    variant="regularSmall"
                   >
                     {example.name || t('common:empty')}
                   </Typography>
@@ -255,6 +270,7 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
                     color={example.changes ? 'default' : 'secondary'}
                     data-cy={`${field}-${exampleIndex + 1}-changes`}
                     sx={{ ml: 3 }}
+                    variant="regularSmall"
                   >
                     {example.changes || t('common:empty')}
                   </Typography>
@@ -263,6 +279,7 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
                     color={example.feedbackSource ? 'default' : 'secondary'}
                     data-cy={`${field}-${exampleIndex + 1}-feedback`}
                     sx={{ ml: 3 }}
+                    variant="regularSmall"
                   >
                     {example.feedbackSource || t('common:empty')}
                   </Typography>
@@ -271,13 +288,14 @@ const QualityDocumentInfo = ({ doc }: { doc: any }) => {
                     color={example.communication ? 'default' : 'secondary'}
                     data-cy={`${field}-${exampleIndex + 1}-name`}
                     sx={{ ml: 3 }}
+                    variant="regularSmall"
                   >
                     {example.communication || t('common:empty')}
                   </Typography>
                 </Box>
               ))
             ) : (
-              <Typography color="secondary" data-cy={`${field}-empty-examples`} sx={{ ml: 2 }}>
+              <Typography variant="regularSmall" color="secondary" data-cy={`${field}-empty-examples`} sx={{ ml: 2 }}>
                 {t('common:empty')}
               </Typography>
             )}

@@ -21,7 +21,7 @@ const TrafficLightCell = ({
   handleModalOpen,
   reports,
   activeYear,
-  yearlyHeight
+  yearlyHeight,
 }: {
   metadata: KeyDataMetadata[]
   programmeData: KeyDataProgramme

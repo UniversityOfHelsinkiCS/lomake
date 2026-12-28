@@ -20,19 +20,25 @@ const FacultyDropdown = ({ faculties, lang, handleFilterChange, filter }) => {
     <FormControl data-cy="faculty-dropdown" sx={{ whiteSpace: 'nowrap', width: 'max-content', marginLeft: 3 }}>
       <FormLabel>{t('chooseFaculty')}</FormLabel>
       <Select
+        sx={{ fontSize: 16 }}
         variant="standard"
         placeholder={t('chooseFaculty')}
         value={filter}
         onChange={event => handleDropdownFilter(event.target.value)}
       >
-        <MenuItem value="" data-cy="dropdown-item-all">
+        <MenuItem sx={{ fontSize: 16 }} value="" data-cy="dropdown-item-all">
           {t('report:all')}
         </MenuItem>
         {!faculties.pending
           ? [...faculties.data]
               .sort((a, b) => a.name[lang].localeCompare(b.name[lang]))
               .map(faculty => (
-                <MenuItem data-cy={`dropdown-item-${faculty.code}`} key={faculty.code} value={faculty.code}>
+                <MenuItem
+                  sx={{ fontSize: 16 }}
+                  data-cy={`dropdown-item-${faculty.code}`}
+                  key={faculty.code}
+                  value={faculty.code}
+                >
                   {faculty.name[lang]}
                 </MenuItem>
               ))

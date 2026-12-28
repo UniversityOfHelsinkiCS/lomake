@@ -122,7 +122,7 @@ const ReportPage = () => {
         <FilterTray filter={filter} setFilter={setFilter} />
         <Grid container direction="row" columns={2}>
           <Box width={550}>
-            <Typography>{t('report:selectQuestions')}</Typography>
+            <Typography variant="regularSmall">{t('report:selectQuestions')}</Typography>
             <QuestionList label="" questionsList={questionsList} />
           </Box>
           <Box width={550}>

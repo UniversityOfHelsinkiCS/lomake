@@ -40,7 +40,9 @@ const QualityCell = ({ programmeData }: { programmeData: KeyDataProgramme }) => 
         </Button>
         <Modal contentSx={{ width: '800px' }} data-cy="no-quality-doc-modal" open={open} setOpen={setOpen}>
           <Typography variant="h4">{t('keyData:missingQualityDocument')}</Typography>
-          <Typography sx={{ mt: 2 }}>{t('qualitydocument:info')}</Typography>
+          <Typography variant="regular" sx={{ mt: 2 }}>
+            {t('qualitydocument:info')}
+          </Typography>
           <Link href={`${basePath}v1/programmes/10/${programmeData.koulutusohjelmakoodi}`}>
             <Button startIcon={<ArrowForward />} sx={{ marginTop: 5, float: 'right' }} variant="outlined">
               {t('keyData:moveToQualityDocument')}

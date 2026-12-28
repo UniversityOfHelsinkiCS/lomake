@@ -107,7 +107,9 @@ const ProgrammeKeyDataTableComponent = ({
                           cursor: 'default',
                         }}
                       >
-                        <Typography color="primary" variant="h5">{annualFollowUpYear(selectedProgrammeData.year)}</Typography>
+                        <Typography color="primary" variant="h5">
+                          {annualFollowUpYear(selectedProgrammeData.year)}
+                        </Typography>
                       </span>
                     ) : (
                       <Link
@@ -115,7 +117,9 @@ const ProgrammeKeyDataTableComponent = ({
                         style={{ width: '100%', textAlign: 'left', textDecoration: 'none' }}
                         to={`/v1/programmes/10/${selectedProgrammeData.koulutusohjelmakoodi}/${annualFollowUpYear(selectedProgrammeData.year)}`}
                       >
-                        <Typography color="primary" variant="h5">{annualFollowUpYear(selectedProgrammeData.year)}</Typography>
+                        <Typography color="primary" variant="h5">
+                          {annualFollowUpYear(selectedProgrammeData.year)}
+                        </Typography>
                       </Link>
                     )}
                   </TableCell>
@@ -147,7 +151,7 @@ const ProgrammeKeyDataTableComponent = ({
                     metadata={selectedMetadata}
                     programmeData={selectedProgrammeData}
                     reports={reports}
-                                      yearlyHeight={20}
+                    yearlyHeight={20}
                   />
                   <TrafficLightCell
                     activeYear={annualFollowUpYear(selectedProgrammeData.year)}
@@ -156,10 +160,15 @@ const ProgrammeKeyDataTableComponent = ({
                     metadata={selectedMetadata}
                     programmeData={selectedProgrammeData}
                     reports={reports}
-                                        yearlyHeight={20}
+                    yearlyHeight={20}
                   />
 
-                  <ActionsCell yearlyHeight={20} metadata={selectedMetadata} programmeData={selectedProgrammeData} reports={reports} />
+                  <ActionsCell
+                    yearlyHeight={20}
+                    metadata={selectedMetadata}
+                    programmeData={selectedProgrammeData}
+                    reports={reports}
+                  />
                 </TableRow>
               )
             })}

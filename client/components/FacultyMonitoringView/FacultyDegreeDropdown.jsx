@@ -18,12 +18,12 @@ const FacultyDegreeDropdown = () => {
 
   return (
     <FormControl variant="standard" sx={{ m: 1, minWidth: 200 }}>
-      <FormLabel>{t(`${levelText}`)}</FormLabel>
-      <Select data-cy="degreeDropdown" value={level} onChange={handleChange}>
-        <MenuItem value="bachelorMasterToggle" data-cy="bachelorOptionText">
+      <FormLabel sx={{ fontSize: 16 }}>{t(`${levelText}`)}</FormLabel>
+      <Select sx={{ fontSize: 16 }} data-cy="degreeDropdown" value={level} onChange={handleChange}>
+        <MenuItem sx={{ fontSize: 16 }} value="bachelorMasterToggle" data-cy="bachelorOptionText">
           {t('bachelorMasterToggle')}
         </MenuItem>
-        <MenuItem value="doctoral" data-cy="doctoralOptionText">
+        <MenuItem sx={{ fontSize: 16 }} value="doctoral" data-cy="doctoralOptionText">
           {t('doctoral')}
         </MenuItem>
       </Select>

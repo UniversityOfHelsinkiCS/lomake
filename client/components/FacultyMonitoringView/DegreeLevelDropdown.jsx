@@ -15,11 +15,20 @@ const DegreeLevelDropdown = ({ t, radioFilter, setRadioFilter }) => {
         id="degree-level-drop-down"
         value={radioFilter}
         onChange={handleChange}
+        sx={{ fontSize: 16 }}
       >
-        <MenuItem value={'bachelor'}>{t('facultyTracking:bachelor')}</MenuItem>
-        <MenuItem value={'master'}>{t('facultyTracking:master')}</MenuItem>
-        <MenuItem value={'both'}>{t('facultyTracking:both')}</MenuItem>
-        <MenuItem value={'all'}>{t('showAll')}</MenuItem>
+        <MenuItem sx={{ fontSize: 16 }} value={'bachelor'}>
+          {t('facultyTracking:bachelor')}
+        </MenuItem>
+        <MenuItem sx={{ fontSize: 16 }} value={'master'}>
+          {t('facultyTracking:master')}
+        </MenuItem>
+        <MenuItem sx={{ fontSize: 16 }} value={'both'}>
+          {t('facultyTracking:both')}
+        </MenuItem>
+        <MenuItem sx={{ fontSize: 16 }} value={'all'}>
+          {t('showAll')}
+        </MenuItem>
       </Select>
     </FormControl>
   )

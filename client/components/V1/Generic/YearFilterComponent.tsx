@@ -30,11 +30,14 @@ const YearFilterComponent = () => {
           data-cy="year-filter"
           displayEmpty
           onChange={handleChange}
-          renderValue={value => (allowedYears.includes(value) ? value : <span style={{ opacity: 0.4 }}>{value}</span>)}
+          renderValue={value =>
+            allowedYears.includes(value) ? value : <span style={{ opacity: 0.4, fontSize: 16 }}>{value}</span>
+          }
           value={selectedYear}
+          sx={{ fontSize: 16 }}
         >
           {allowedYears.map(option => (
-            <MenuItem data-cy="year-filter-option" key={option} value={option}>
+            <MenuItem data-cy="year-filter-option" key={option} value={option} sx={{ fontSize: 16 }}>
               {option}
             </MenuItem>
           ))}

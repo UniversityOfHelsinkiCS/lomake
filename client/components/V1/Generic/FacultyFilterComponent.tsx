@@ -85,9 +85,10 @@ const FacultyFilterComponent = () => {
           onChange={handleChange}
           renderValue={selected => getFacultyName(selected).join(', ')}
           value={selectedFaculties}
+          sx={{ fontSize: 16 }}
         >
           {options?.map(option => (
-            <MenuItem data-cy="faculty-filter-option" key={option.key} value={option.value}>
+            <MenuItem sx={{ fontSize: 16 }} data-cy="faculty-filter-option" key={option.key} value={option.value}>
               <Checkbox checked={selectedFaculties.includes(option.value)} />
               <ListItemText primary={option.text} />
             </MenuItem>

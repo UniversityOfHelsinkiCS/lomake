@@ -59,11 +59,12 @@ export const YearSelector = ({ label }) => {
           onChange={handleYearChange}
           placeholder={t('generic:year')}
           value={year}
-          data-cy="yearSelector" 
+          sx={{ fontSize: 16 }}
+          data-cy="yearSelector"
         >
           {yearOptions.map(option => {
             return (
-              <MenuItem key={option.value} value={option.value}>
+              <MenuItem sx={{ fontSize: 16 }} key={option.value} value={option.value}>
                 {option.text}
               </MenuItem>
             )

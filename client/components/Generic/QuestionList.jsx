@@ -70,6 +70,7 @@ const QuestionList = ({ label, questionsList, onlyColoredQuestions }) => {
           multiple
           fluid
           value={questions.selected}
+          sx={{ fontSize: 16 }}
           onChange={addToList}
           input={<OutlinedInput id="select-multiple" label="selected-chips" />}
           renderValue={selected => (
@@ -89,7 +90,9 @@ const QuestionList = ({ label, questionsList, onlyColoredQuestions }) => {
         >
           {options.map(option => (
             <MenuItem width={500} flex key={option.key} value={option.value}>
-              <Typography width={400}>{option.value}</Typography>
+              <Typography variant="regularSmall" width={400}>
+                {option.value}
+              </Typography>
             </MenuItem>
           ))}
         </Select>

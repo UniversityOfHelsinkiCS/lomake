@@ -11,11 +11,11 @@ export const Footer = () => {
     <>
       <div style={{ height: '10em', marginTop: 'auto' }} />
       <footer className="footer">
-        <div>
-          <Link underline="hover" sx={{ position: 'absolute', 'top': 20, alignItems: "stretch" }} href="https://toska.dev/">
-              <Typography variant="regularToska" >{t('aboutPage:broughtBy')}</Typography>
-              <br />
-              <img alt="toska-logo" src={images.toska_color} style={{ width: '75px', height: 'auto' }} />
+        <div style={{ alignItems: 'center', textAlign: 'center' }}>
+          <Link underline="hover" sx={{ position: 'absolute', top: 20 }} href="https://toska.dev/">
+            <Typography variant="regularToska">{t('aboutPage:broughtBy')}</Typography>
+            <br />
+            <img alt="toska-logo" src={images.toska_color} style={{ width: '75px', height: 'auto' }} />
           </Link>
         </div>
       </footer>

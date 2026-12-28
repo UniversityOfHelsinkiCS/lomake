@@ -80,7 +80,7 @@ const themeOptions: ThemeOptions = {
     regularToska: {
       fontWeight: 300, // Regular 17px
       fontSize: 18.5,
-      color:' #e99939'
+      color: ' #e99939',
     },
     light: {
       lineHeight: 1.5,

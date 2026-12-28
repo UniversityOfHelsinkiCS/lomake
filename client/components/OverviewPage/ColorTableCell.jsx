@@ -164,7 +164,7 @@ const ColorTableCell = ({
   }
 
   // below is a bit 🍝 but the basic idea is that we only want to show the
-  // dialog to explain the icon arrows when they are shown🔥🔥🔥🔥
+  // dialog to explain the icon arrows when they are shown
 
   let IconElement = null
 

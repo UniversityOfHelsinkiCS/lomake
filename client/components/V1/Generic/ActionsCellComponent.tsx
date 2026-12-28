@@ -17,7 +17,7 @@ const ActionsCell = ({
   programmeData,
   metadata,
   reports,
-  yearlyHeight
+  yearlyHeight,
 }: {
   programmeData: KeyDataProgramme
   metadata: KeyDataMetadata[]
@@ -53,7 +53,7 @@ const ActionsCell = ({
         />
       )}
       {actionsBadgeData.showIcon && (
-        <Button onClick={handleOpen}> 
+        <Button onClick={handleOpen}>
           <ChatBubbleOutlineIcon color="secondary" sx={{ fontSize: 32 }} />
         </Button>
       )}

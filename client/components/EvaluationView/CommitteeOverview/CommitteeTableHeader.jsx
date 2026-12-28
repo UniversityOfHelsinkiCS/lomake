@@ -9,14 +9,14 @@ const CommitteeTableHeader = ({ tableIds }) => {
     <>
       <div className={`committee-table-header-${gridColumnSize}-left-padding`} />
       <div className={`committee-table-header-${gridColumnSize}-university`}>
-        <Typography block style={{ minHeight: '5em', height: 'max-content' }}>
+        <Typography variant="regular" block style={{ minHeight: '5em', height: 'max-content' }}>
           {' '}
           {t('overview:uniTableHeaderHY')}
         </Typography>
       </div>
       <div className={`committee-table-header-${gridColumnSize}-gap`} />
       <div className={`committee-table-header-${gridColumnSize}-committee`}>
-        <Typography sx={{ minHeight: '5em', height: 'max-content' }}>
+        <Typography variant="regular" sx={{ minHeight: '5em', height: 'max-content' }}>
           {' '}
           {t('overview:uniTableHeaderCommittee')}
         </Typography>

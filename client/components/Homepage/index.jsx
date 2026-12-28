@@ -45,7 +45,7 @@ const Homepage = () => {
       <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-around', marginTop: 5 }}>
         <Card sx={{ width: 400, marginTop: 5 }}>
           <CardMedia alt="rypsi" component="img" height="120" image={WritingImage} />
-          <CardContent sx={{ height: 200 }}>
+          <CardContent sx={{ height: 180 }}>
             <Typography component="div" gutterBottom sx={{ pb: 2, pt: 1 }} variant="h4regular">
               {t('landingPage:yearlyCardTitle')}
             </Typography>
@@ -64,7 +64,7 @@ const Homepage = () => {
         currentUser.data.iamGroups?.includes('hy-employees') ? (
           <Card sx={{ width: 400, marginTop: 5 }}>
             <CardMedia alt="library" component="img" height="120" image={ArchiveImage} />
-            <CardContent sx={{ height: 200 }}>
+            <CardContent sx={{ height: 180 }}>
               <Typography component="div" gutterBottom sx={{ pb: 2, pt: 1 }} variant="h4regular">
                 {t('landingPage:archiveCardTitle')}
               </Typography>
@@ -86,13 +86,20 @@ const Homepage = () => {
           </Card>
         ) : null}
       </Box>
-      <Box marginTop={10}>
-        <Typography alignItems="center" sx={{ textAlign: 'center' }}>
-          {t('landingPage:feedback')}
-        </Typography>
+      <Box marginTop={10} sx={{ textAlign: 'center', alignItems: 'center' }}>
+        <Typography variant="lightSmall">{t('landingPage:feedback')}</Typography>
         <a
           href="mailto:paivi.aronen@helsinki.fi"
-          style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4, marginTop: 8 }}
+          style={{
+            color: '#427dbd',
+            fontSize: 16,
+            display: 'flex',
+            textDecoration: 'none',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: 4,
+            marginTop: 8,
+          }}
         >
           <MailOutlined />
           paivi.aronen@helsinki.fi

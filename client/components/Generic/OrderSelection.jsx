@@ -35,7 +35,7 @@ const OrderSelection = ({ label, description, extrainfo, lang, options }) => {
         <h4 className="no-selections">{t('formView:noSystemsSelected')}</h4>
       ) : (
         <Paper sx={{ padding: 1 }}>
-          <Typography size="small">{t('formView:mostUseful')}</Typography>
+          <Typography variant="light">{t('formView:mostUseful')}</Typography>
           <div className="ordered-systems">
             <p>
               <b>1.</b> {systemList[0] ? getLabel(systemList[0]) : ''}

@@ -79,6 +79,7 @@ const FacultyFilter = ({ label }) => {
           data-cy="faculty-filter"
           multiple
           value={selectedFaculties}
+          sx={{ fontSize: 16 }}
           onChange={handleChange}
           input={<OutlinedInput id="select-multiple" label="selected-chips" />}
           renderValue={selected => (
@@ -98,7 +99,9 @@ const FacultyFilter = ({ label }) => {
         >
           {options.map(option => (
             <MenuItem width={500} flex key={option.key} value={option.value}>
-              <Typography data-cy={`faculty-filter_${option.value}`} width={400}>{option.text}</Typography>
+              <Typography variant="light" data-cy={`faculty-filter_${option.value}`} width={400}>
+                {option.text}
+              </Typography>
             </MenuItem>
           ))}
         </Select>

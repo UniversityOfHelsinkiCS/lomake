@@ -14,8 +14,12 @@ const RiskManagementComponent = ({
   return (
     <Modal contentSx={{ width: '100%' }} data-cy="risk-management-modal" open={modalOpen} setOpen={setModalOpen}>
       <Typography variant="h4">{t('riskManagement:header')}</Typography>
-      <Typography variant="light" sx={{ mt: 2 }}>{t('riskManagement:description1')}</Typography>
-      <Typography variant="light" sx={{ mt: 2 }}>{t('riskManagement:description2')}</Typography>
+      <Typography variant="light" sx={{ mt: 2 }}>
+        {t('riskManagement:description1')}
+      </Typography>
+      <Typography variant="light" sx={{ mt: 2 }}>
+        {t('riskManagement:description2')}
+      </Typography>
       <Button
         href="https://suunta.it.helsinki.fi"
         rel="noopener noreferrer"

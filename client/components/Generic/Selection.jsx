@@ -40,12 +40,13 @@ const Selection = ({ id, label, description, required, number, extrainfo, option
                     <Checkbox checked={selections ? selections[optionId] : false} disabled={viewOnly} id={optionId} />
                   }
                   label={options[optionId][lang]}
+                  sx={{ fontSize: 16 }}
                 />
               )
             })}
           </FormGroup>
           <div className="form-textarea">
-            <label>{t('otherTextBox')}</label>
+            <label style={{ fontSize: 16 }}>{t('otherTextBox')}</label>
             {otherText ?? ''}
           </div>
         </div>

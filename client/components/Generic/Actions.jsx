@@ -266,8 +266,8 @@ const Actions = ({
                                 <Box width={250} key={`${id}-${programmeKey}-${i}`}>
                                   <Card variant="outlined" sx={{ marginBottom: 2 }}>
                                     <CardContent>
-                                      <Typography sx={{ fontSize: 15 }}>{answer.title}</Typography>
-                                      <Typography>{answer.content}</Typography>
+                                      <Typography variant="light">{answer.title}</Typography>
+                                      <Typography variant="lightSmall">{answer.content}</Typography>
                                     </CardContent>
                                   </Card>
                                 </Box>

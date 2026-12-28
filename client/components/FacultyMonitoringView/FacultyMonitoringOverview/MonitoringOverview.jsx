@@ -263,7 +263,7 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
               .sort((a, b) => a.text.localeCompare(b.text))
               .map(faculty => (
                 <TableCell className="table-header-cell" key={faculty.key}>
-                  <Typography className="faculty-header">
+                  <Typography variant="h6" className="faculty-header">
                     {faculty.text} {faculty.key}
                   </Typography>
                 </TableCell>

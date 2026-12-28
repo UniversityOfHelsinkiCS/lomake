@@ -22,13 +22,13 @@ export default function SearchInput({ placeholder, setSearchValue }: SearchAutoc
         input: {
           type: 'search',
           startAdornment: (
-            <InputAdornment position="start">
+            <InputAdornment sx={{ fontSize: 16 }} position="start">
               <Search />
             </InputAdornment>
           ),
         },
       }}
-      style={{ minWidth: '300px' }}
+      sx={{ minWidth: '300px', fontSize: 16 }}
     />
   )
 }

@@ -45,10 +45,11 @@ const FormFilter = ({ version = null, comparison = false }) => {
             onChange={handleChange}
             aria-label="choose-form"
             value={filterForm}
+            sx={{ fontSize: 16 }}
           >
             {options.map(option => {
               return (
-                <MenuItem key={option.value} value={option.value}>
+                <MenuItem sx={{ fontSize: 16 }} key={option.value} value={option.value}>
                   {option.text}
                 </MenuItem>
               )
@@ -66,12 +67,13 @@ const FormFilter = ({ version = null, comparison = false }) => {
           labelId="form-filter"
           data-cy="form-filter"
           value={filterForm}
+          sx={{ fontSize: 16 }}
           aria-label="choose-form"
           onChange={handleChange}
         >
           {options.map(option => {
             return (
-              <MenuItem key={option.value} value={option.value}>
+              <MenuItem sx={{ fontSize: 16 }} key={option.value} value={option.value}>
                 {option.text}
               </MenuItem>
             )

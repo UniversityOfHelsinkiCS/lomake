@@ -21,18 +21,19 @@ const DegreeDropdown = ({ marginTop }) => {
           aria-label="degree-drop-down"
           id="degree-drop-down"
           value={level}
+          sx={{ fontSize: 16 }}
           onChange={handleChange}
         >
-          <MenuItem value="allProgrammes" data-cy="bachelorOptionText">
+          <MenuItem sx={{ fontSize: 16 }} value="allProgrammes" data-cy="bachelorOptionText">
             {t('bachelorMasterToggle')}
           </MenuItem>
-          <MenuItem value="doctoral" data-cy="doctoralOptionText">
+          <MenuItem sx={{ fontSize: 16 }} value="doctoral" data-cy="doctoralOptionText">
             {t('doctoral')}
           </MenuItem>
-          <MenuItem value="master" data-cy="masterOptionText">
+          <MenuItem sx={{ fontSize: 16 }} value="master" data-cy="masterOptionText">
             {t('master')}
           </MenuItem>
-          <MenuItem value="bachelor" data-cy="bachelorOptionText">
+          <MenuItem sx={{ fontSize: 16 }} value="bachelor" data-cy="bachelorOptionText">
             {t('bachelor')}
           </MenuItem>
         </Select>

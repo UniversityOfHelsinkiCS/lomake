@@ -54,7 +54,7 @@ const ProgrammeList = ({ programmes, setPicked, picked }) => {
     form === formKeys.EVALUATION_FACULTIES || form === formKeys.FACULTY_MONITORING ? facultyLabels : programmeLabels
   return (
     <>
-      <Typography>Choose programmes</Typography>
+      <Typography variant="regular">Choose programmes</Typography>
       <Accordion active data-cy="report-programmes-list" sx={{ maxHeight: '400px', overflowY: 'auto' }}>
         <AccordionSummary
           data-cy="report-select-all-accordion"

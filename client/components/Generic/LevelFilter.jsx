@@ -35,7 +35,7 @@ const LevelFilter = ({ comparison }) => {
 
   return (
     <FormControl component="fieldset">
-      <FormLabel component="legend" id="comparison-label">
+      <FormLabel sx={{ fontSize: 16 }} component="legend" id="comparison-label">
         {comparison ? t('generic:compareLevel') : t('generic:levelFilter')}
       </FormLabel>
       <RadioGroup
@@ -50,29 +50,34 @@ const LevelFilter = ({ comparison }) => {
           value="allProgrammes"
           control={<Radio />}
           label={t('allProgrammes')}
+          sx={{ fontSize: 16 }}
         />
         <FormControlLabel
           data-cy="bachelor-filter"
           value="bachelor"
           control={<Radio disabled={!levels.bachelor} />}
           label={t('bachelor')}
+          sx={{ fontSize: 16 }}
         />
         <FormControlLabel
           data-cy="master-filter"
           value="master"
           control={<Radio disabled={!levels.master} />}
           label={t('master')}
+          sx={{ fontSize: 16 }}
         />
         <FormControlLabel
           data-cy="doctoral-filter"
           value="doctoral"
           control={<Radio disabled={!levels.doctoral} />}
           label={t('doctoral')}
+          sx={{ fontSize: 16 }}
         />
         <FormControlLabel
           value="international"
           control={<Radio disabled={!levels.international} />}
           label={t('international')}
+          sx={{ fontSize: 16 }}
         />
       </RadioGroup>
     </FormControl>

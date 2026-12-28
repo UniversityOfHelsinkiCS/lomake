@@ -42,9 +42,9 @@ const LevelFilterComponent = () => {
   return (
     <div>
       <FormControl sx={{ width: 350 }}>
-        <Select data-cy="level-filter" onChange={handleChange} value={selectedLevel}>
+        <Select data-cy="level-filter" onChange={handleChange} value={selectedLevel} sx={{ fontSize: 16 }}>
           {allowedLevels.map(option => (
-            <MenuItem data-cy="level-filter-option" key={option.key} value={option.value}>
+            <MenuItem sx={{ fontSize: 16 }} data-cy="level-filter-option" key={option.key} value={option.value}>
               {option.tooltip ? (
                 <Tooltip arrow placement="bottom" title={option.tooltip}>
                   <span>{option.text}</span>
