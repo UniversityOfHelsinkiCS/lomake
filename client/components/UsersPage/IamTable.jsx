@@ -39,11 +39,13 @@ const IamTable = () => {
       }}
     >
       <TableHead>
-        <TableCell sx={{ backgroundColor: colors.background_gray, fontWeight: 700 }}>IAM-ryhmä</TableCell>
-        <TableCell sx={{ backgroundColor: colors.background_gray, fontWeight: 700 }}>
-          Mitä oikeuksia sillä saa?
-        </TableCell>
-        <TableCell sx={{ backgroundColor: colors.background_gray, fontWeight: 700 }}>Keitä ryhmään kuuluu?</TableCell>
+        <TableRow>
+          <TableCell sx={{ backgroundColor: colors.background_gray, fontWeight: 700 }}>IAM-ryhmä</TableCell>
+          <TableCell sx={{ backgroundColor: colors.background_gray, fontWeight: 700 }}>
+            Mitä oikeuksia sillä saa?
+          </TableCell>
+          <TableCell sx={{ backgroundColor: colors.background_gray, fontWeight: 700 }}>Keitä ryhmään kuuluu?</TableCell>
+        </TableRow>
       </TableHead>
       <TableBody>
         {getRowsForAccessGroup(superAdminGroups, 'Super-admin-oikeudet', 'Toska-ryhmä')}
