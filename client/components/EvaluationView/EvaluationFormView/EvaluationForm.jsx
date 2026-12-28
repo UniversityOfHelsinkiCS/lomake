@@ -1,3 +1,4 @@
+// oxlint-disable react/no-array-index-key
 import { useSelector } from 'react-redux'
 import { formKeys } from '../../../../config/data'
 import Textarea from '../../Generic/Textarea'
@@ -115,7 +116,7 @@ const EvaluationForm = ({ questions, programmeKey, summaryData, form, summaryUrl
         return (
           <Section
             form={form}
-            key={`${section.title[lang]}`}
+            key={`${section.title[lang]}-${index}`}
             number={romanize(index + 1)}
             programmeKey={programmeKey}
             title={section.title[lang]}

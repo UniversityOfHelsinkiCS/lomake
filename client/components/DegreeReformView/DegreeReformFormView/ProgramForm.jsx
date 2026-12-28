@@ -138,7 +138,7 @@ const DegreeReformForm = ({ programmeKey, formType, questionData }) => {
                   form={form}
                   formData={formData}
                   formType={formType}
-                  key={`${part.type}-${part.id}-${formType}-${lang}`}
+                  key={`${section.id}-${part.type}-${part.id}-${formType}-${lang}`}
                   lang={lang}
                   number={number}
                   part={part}

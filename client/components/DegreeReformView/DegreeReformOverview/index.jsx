@@ -96,7 +96,7 @@ const DegreeReformOverview = () => {
 
       {usersProgrammes.length > 0 ? (
         <>
-          <Container className="filter-row" secondary size="large">
+          <Container className="filter-row" size="large">
             <Box>
               <h2>{t('degree-reform').toUpperCase()}</h2>
             </Box>

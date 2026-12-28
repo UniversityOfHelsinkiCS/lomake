@@ -48,7 +48,7 @@ const Section = ({ id, title, number, children, programmeKey, formType }) => {
             <List sx={{ display: 'flex', flexDirection: 'column' }}>
               {scaleNames.map(scaleName => (
                 <ListItem
-                  key={scaleName.id}
+                  key={`${id}-${scaleName.number}`}
                   sx={{ marginRight: '1em', padding: '!important 0.21428571em 0', fontSize: '1.1em' }}
                 >
                   <Chip label={scaleName.number} />

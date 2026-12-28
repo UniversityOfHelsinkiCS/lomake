@@ -1,3 +1,4 @@
+// oxlint-disable react/no-array-index-key
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
@@ -93,7 +94,7 @@ const Form = ({ questions, programmeKey, form }) => {
       {questions.map((section, index) => {
         return (
           <Section
-            key={section.title[lang]}
+            key={`${section.title[lang]}-${index}`}
             number={romanize(index)}
             programmeKey={programmeKey}
             title={section.title[lang]}

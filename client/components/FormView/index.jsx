@@ -68,7 +68,7 @@ const FormView = () => {
                 aria-label="back"
                 onClick={() => navigate('/yearly')}
                 size="large"
-                startIcon={<ArrowBackIcon w />}
+                startIcon={<ArrowBackIcon />}
               />
             </div>
             <img alt="form-header-rypsi" className="img-responsive" src={rypsiImage} />

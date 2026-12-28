@@ -22,19 +22,19 @@ const OwnerAccordionUserRow = ({ user, programme }) => {
 
   return (
     <TableRow key={user.id}>
-      <TableCell style={{ textAlign: 'center' }} width={3}>
+      <TableCell sx={{ textAlign: 'center' }} width={3}>
         {`${user.lastname}, ${user.firstname}`}
       </TableCell>
-      <TableCell style={{ textAlign: 'center' }} width={4}>
+      <TableCell sx={{ textAlign: 'center' }} width={4}>
         {user.email}
       </TableCell>
-      <TableCell textAlign="center" width={2}>
+      <TableCell sx={{ textAlign: 'center' }} width={2}>
         <SwitchableBadge currentAccess={read} cyTag={`read-${user.uid}${read ? '' : '-false'}`} />
       </TableCell>
-      <TableCell textAlign="center" width={2}>
+      <TableCell sx={{ textAlign: 'center' }}  width={2}>
         <SwitchableBadge currentAccess={write} cyTag={`write-${user.uid}${write ? '' : '-false'}`} />
       </TableCell>
-      <TableCell textAlign="center" width={2}>
+      <TableCell sx={{ textAlign: 'center' }} width={2}>
         <SwitchableBadge currentAccess={admin} cyTag={`admin-${user.uid}${admin ? '' : '-false'}`} />
       </TableCell>
     </TableRow>

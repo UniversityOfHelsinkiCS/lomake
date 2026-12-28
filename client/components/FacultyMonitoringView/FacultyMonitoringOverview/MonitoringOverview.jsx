@@ -219,7 +219,7 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
           <h2>{t('facultymonitoring').toUpperCase()}</h2>
         </Box>
         <Box>
-          <Button as={Link} data-cy="nav-report" secondary size="big" to="/report?form=8">
+          <Button as={Link} data-cy="nav-report" size="big" to="/report?form=8">
             {t('overview:readAnswers')}
           </Button>
         </Box>
