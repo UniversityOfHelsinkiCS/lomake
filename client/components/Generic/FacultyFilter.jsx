@@ -98,7 +98,7 @@ const FacultyFilter = ({ label }) => {
         >
           {options.map(option => (
             <MenuItem width={500} flex key={option.key} value={option.value}>
-              <Typography width={400}>{option.value}</Typography>
+              <Typography data-cy={`faculty-filter_${option.value}`} width={400}>{option.text}</Typography>
             </MenuItem>
           ))}
         </Select>

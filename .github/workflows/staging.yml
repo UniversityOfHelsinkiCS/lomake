@@ -33,14 +33,23 @@ jobs:
           [
             IAMpermissions1,
             IAMpermissions2,
+            qualityManagement,
+            notificationbadge,
+            keyData,
             ospa,
             permissions,
             textfield,
             overview,
             intervention,
-            qualityManagement,
-            keyData,
-            notificationbadge,
+            degreeReform,
+            evaluation,
+            metaevaluation,
+            misc,
+            yearselector,
+            happypath,
+            programmeHomeView,
+            report,
+            intervention,
           ]
     name: Run tests
     runs-on: ubuntu-latest

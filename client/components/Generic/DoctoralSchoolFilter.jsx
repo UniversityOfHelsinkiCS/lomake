@@ -48,9 +48,9 @@ const DoctoralSchoolFilter = () => {
 
   return (
     <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
-      <InputLabel id="select-doctoral-schools">{t('generic:doctoralSchoolFilter')}</InputLabel>
+      <InputLabel id="sc">{t('generic:doctoralSchoolFilter')}</InputLabel>
       <Select
-        labelId="select colors"
+        labelId="doctoral-school-filter"
         data-cy="doctoral-school-filter"
         value={doctoralSchool}
         label="colors"
@@ -58,7 +58,7 @@ const DoctoralSchoolFilter = () => {
       >
         {options.map(option => {
           return (
-            <MenuItem key={option.key} value={option.value}>
+            <MenuItem data-cy={`doctoral-school-filter_${option.value}`} key={option.key} value={option.value}>
               {option.text}
             </MenuItem>
           )
