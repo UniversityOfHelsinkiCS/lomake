@@ -19,7 +19,9 @@ Cypress.Commands.add('writeToTextField', (editorName, textToBeTyped) => {
 
 Cypress.Commands.add('getYearSelector', () => {
   cy.get('[data-cy=yearSelector]').click()
-  cy.get('.MuiList-root').children().should('have.length', ARCHIVE_LAST_YEAR - 2018)
+  cy.get('.MuiList-root')
+    .children()
+    .should('have.length', ARCHIVE_LAST_YEAR - 2018)
 })
 
 Cypress.Commands.add('selectYear', year => {

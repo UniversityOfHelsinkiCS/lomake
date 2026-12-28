@@ -83,7 +83,10 @@ describe('ReportPage tests', () => {
     cy.get('[data-cy=doctoral-filter]').click()
     cy.wait(1000)
     cy.get('[data-cy=doctoral-school-filter]').click()
-    cy.get('[data-cy=doctoral-school-filter_sciences]').contains('Doctoral school in natural sciences').should('be.visible').click()
+    cy.get('[data-cy=doctoral-school-filter_sciences]')
+      .contains('Doctoral school in natural sciences')
+      .should('be.visible')
+      .click()
     cy.get('[data-cy=report-select-all-accordion]').click()
     cy.get('[data-cy=report-list-programme-T923104]').should('be.visible')
     cy.get('[data-cy=report-list-programme-T923107]').should('be.visible')
@@ -105,8 +108,8 @@ describe('ReportPage tests', () => {
     cy.wait(3000)
 
     cy.get('[data-cy=companion-filter]').should('be.visible')
-    cy.get('[data-cy=companion-filter]').click({force: true})
-    
+    cy.get('[data-cy=companion-filter]').click({ force: true })
+
     // Companion programmes
     cy.get('[data-cy=report-list-programme-T921107]').should('be.visible')
     cy.get('[data-cy=report-list-programme-T923102]').should('be.visible')
