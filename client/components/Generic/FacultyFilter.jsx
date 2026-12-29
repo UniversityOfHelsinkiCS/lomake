@@ -87,7 +87,7 @@ const FacultyFilter = ({ label }) => {
               {selected.map(value => (
                 <Chip
                   key={value}
-                  label={value}
+                  label={options.find(o => o.value === value).text}
                   clickable
                   deleteIcon={<CloseIcon onMouseDown={event => event.stopPropagation()} />}
                   onDelete={e => handleDelete(e, value)}
