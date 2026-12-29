@@ -31,7 +31,7 @@ const OwnerAccordionUserRow = ({ user, programme }) => {
       <TableCell sx={{ textAlign: 'center' }} width={2}>
         <SwitchableBadge currentAccess={read} cyTag={`read-${user.uid}${read ? '' : '-false'}`} />
       </TableCell>
-      <TableCell sx={{ textAlign: 'center' }}  width={2}>
+      <TableCell sx={{ textAlign: 'center' }} width={2}>
         <SwitchableBadge currentAccess={write} cyTag={`write-${user.uid}${write ? '' : '-false'}`} />
       </TableCell>
       <TableCell sx={{ textAlign: 'center' }} width={2}>

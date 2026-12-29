@@ -38,9 +38,7 @@ const ColorLegend = () => {
   const selectedLegends = legends[form] ?? legends.default
 
   return (
-    <Paper
-      sx={{ padding: 2, textAlign: 'left' }}
-    >
+    <Paper sx={{ padding: 2, textAlign: 'left' }}>
       {selectedLegends.map(({ colorClass, text }, index) => (
         // oxlint-disable-next-line react/no-array-index-key
         <LegendItem key={index} colorClass={colorClass} text={text} />
