@@ -190,7 +190,7 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
             lengthAngle={360}
             lineWidth={100}
             paddingAngle={0}
-            radius={50}
+            radius={40}
             startAngle={270}
             viewBoxSize={[100, 100]}
           />
@@ -215,11 +215,11 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
   return (
     <div className="monitoring-overview">
       <Container maxWidth={'xl'} sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
-        <Box className="menu-item-header">
+        <Box className="menu-item-header" header>
           <h2>{t('facultymonitoring').toUpperCase()}</h2>
         </Box>
         <Box>
-          <Button as={Link} data-cy="nav-report" size="big" to="/report?form=8">
+          <Button as={Link} data-cy="nav-report" secondary size="big" to="/report?form=8">
             {t('overview:readAnswers')}
           </Button>
         </Box>
@@ -249,8 +249,8 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
 
       <Table>
         <TableHead>
-          <TableRow>
-            <TableCell>
+          <TableRow maxWidth={1550}>
+            <TableCell width={300}>
               <FormGroup>
                 <FormControlLabel
                   label={t('showAll')}
@@ -263,7 +263,7 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
               .sort((a, b) => a.text.localeCompare(b.text))
               .map(faculty => (
                 <TableCell className="table-header-cell" key={faculty.key}>
-                  <Typography variant="h6" className="faculty-header">
+                  <Typography variant="regular" className="faculty-header"  width={100} >
                     {faculty.text} {faculty.key}
                   </Typography>
                 </TableCell>
@@ -272,10 +272,10 @@ const MonitoringOverview = ({ t, lang, faculties }) => {
         </TableHead>
         <TableBody>
           {questionData.map((section, index) => (
-            <React.Fragment key={section.title[lang]}>
+            <React.Fragment key={section.id}>
               <TableRow>
-                <TableCell className="table-header-cell">
-                  <Button onClick={() => handleAccordion(index)}>
+                <TableCell>
+                  <Button onClick={() => handleAccordion(index)} color="secondary">
                     <Typography variant={'h5'}>{section.title[lang]}</Typography>
                   </Button>
                 </TableCell>
