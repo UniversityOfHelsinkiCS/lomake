@@ -58,11 +58,11 @@ const Actions = ({
       return {
         fontStyle: 'italic',
         background: '#CDCDCD',
-        padding: 10,
+        padding: 1,
       }
     }
     return {
-      padding: 10,
+      padding: 1,
     }
   }
 
@@ -153,19 +153,18 @@ const Actions = ({
                   justifyContent: 'space-between',
                   alignItems: 'flex-start',
                 }}
-                columns={4}
+                columns={3}
               >
-                <Box sx={getStyleForm('bachelor')} width={400}>
+                <Box sx={getStyleForm('bachelor')} maxWidth={300}>
                   {t('bachelor')}
                 </Box>
-                <Box sx={getStyleForm('master')} width={400}>
+                <Box sx={getStyleForm('master')} maxWidth={300}>
                   {t('master')}
                 </Box>
-                <Box sx={getStyleForm('doctoral')} width={400}>
+                <Box sx={getStyleForm('doctoral')} maxWidth={300}>
                   {t('doctoral')}
                 </Box>
 
-                <Box width={20} />
               </Grid>
             )}
 
@@ -177,9 +176,9 @@ const Actions = ({
                   justifyContent: 'space-between',
                   alignItems: 'flex-start',
                 }}
-                columns={4}
+                columns={formKeys.EVALUATION_COMMTTEES ? 1 : 3}
               >
-                <Box width={300}>
+                <Box maxWidth={300}>
                   <ProgrammeAnswerSummaryList
                     data={summaryData.bachelor}
                     handleShowSpecific={handleShowSpecific}
@@ -192,7 +191,7 @@ const Actions = ({
                     {showText?.level === 'bachelor' ? t('formView:hideAnswers') : t('formView:showAnswers')}
                   </Button>
                 </Box>
-                <Box width={300}>
+                <Box maxWidth={300}>
                   <ProgrammeAnswerSummaryList
                     data={summaryData.master}
                     handleShowSpecific={handleShowSpecific}
@@ -205,7 +204,7 @@ const Actions = ({
                     {showText?.level === 'master' ? t('formView:hideAnswers') : t('formView:showAnswers')}
                   </Button>
                 </Box>
-                <Box width={300}>
+                <Box maxWidth={300}>
                   <ProgrammeAnswerSummaryList
                     data={summaryData.doctoral}
                     handleShowSpecific={handleShowSpecific}
@@ -214,14 +213,14 @@ const Actions = ({
                     showSpecific={showSpecific}
                     showText={showText.doctoral}
                   />
-                  <Button onClick={() => handleShowText('doctoral', !showText.doctoral)}>
+                  <Button  onClick={() => handleShowText('doctoral', !showText.doctoral)}>
                     {showText?.level === 'doctoral' ? t('formView:hideAnswers') : t('formView:showAnswers')}
                   </Button>
                 </Box>
               </Grid>
             )}
             {form === formKeys.EVALUATION_COMMTTEES && (
-              <Box width={300}>
+              <Box maxWidth={300}>
                 <ProgrammeAnswerSummaryList
                   data={summaryData.faculty}
                   handleShowSpecific={handleShowSpecific}
@@ -263,8 +262,8 @@ const Actions = ({
                               }
                               return (
                                 // eslint-disable-next-line react/no-array-index-key
-                                <Box width={250} key={`${id}-${programmeKey}-${i}`}>
-                                  <Card variant="outlined" sx={{ marginBottom: 2 }}>
+                                <Box minWidth={200} maxWidth={250} key={`${id}-${programmeKey}-${i}`}>
+                                  <Card variant="outlined" sx={{ marginRight:1, marginBottom: 1 }}>
                                     <CardContent>
                                       <Typography variant="light">{answer.title}</Typography>
                                       <Typography variant="lightSmall">{answer.content}</Typography>
