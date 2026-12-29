@@ -221,10 +221,9 @@ export default {
     noSystemsSelected: 'Ei valittuja palautejärjestelmiä.',
     selectSystems: 'Valitkaa järjestelmä klikkaamalla',
     mostUseful: 'Hyödyllisimmät palautejärjestelmät',
-    developmentArea: 'Nimeä kehittämiskohde',
+    developmentArea: 'Lisätyt kehittämiskohteet',
     actions: 'Toimenpide-ehdotukset',
     requiredActions: 'Tarvittavat toimenpiteet',
-    addDevelopmentArea: 'Lisää kehittämiskohde',
     removeDevelopmentArea: 'Poista viimeinen kehittämiskohde',
     allYearlyAnswerYears: 'Kaikki vuosiseurannan vuodet',
     evaluationUniTopInfo:

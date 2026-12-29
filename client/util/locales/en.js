@@ -226,10 +226,9 @@ export default {
     noSystemsSelected: 'No feedback systems selected.',
     selectSystems: 'Chooce a system by clicking',
     mostUseful: 'Most useful feedback systems',
-    developmentArea: 'Development area',
+    developmentArea: 'Added development area',
     actions: 'Suggestion for corrective actions',
     requiredActions: 'Actions required',
-    addDevelopmentArea: 'Add development area',
     removeDevelopmentArea: 'Delete last',
     allYearlyAnswerYears: 'All annual follow-up report years',
     evaluationUniTopInfo:

@@ -226,9 +226,8 @@ export default {
     },
     savingAnswers: 'Svaren sparas automatiskt utom för textfält. Sista dagen för att svara på blanketten:',
     noSystemsSelected: 'Inget responssystem har valts',
-    developmentArea: 'Utvecklingsobjekt',
+    developmentArea: 'Tillagda utvecklingsobjekt',
     actions: 'Åtgärdsförslag',
-    addDevelopmentArea: 'Lägg till utvecklingsobjekt', // Not from translation (FIX?)
     allYearlyAnswerYears: 'Alla år i årsuppföljningen',
     evaluationUniTopInfo:
       '<strong>OBS!</strong> Ansvaret för att sammanställa uppgifter på universitetsnivå ligger utbildningsrådet (ONE) för kandidat- och magisterprogram, och hos styrgruppen för forskarskolan och det vetenskapliga rådet (TINE) för doktorandprogram.<br /><br />Utbildningsrådet, vetenskapliga rådet och styrgruppen för forskarskolan gör sina noteringar på samma formulär som utvärderingsgruppen kommer att använda.',

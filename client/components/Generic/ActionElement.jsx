@@ -1,7 +1,5 @@
 import { useSelector } from 'react-redux'
-import TextField from '@mui/material/TextField'
-import FormControl from '@mui/material/FormControl'
-import FormControlLabel from '@mui/material/FormControlLabel'
+import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
 import './Generic.scss'
 import { formKeys } from '../../../config/data'
@@ -14,17 +12,7 @@ const ActionElement = ({ id, form, index }) => {
 
   return (
     <div key={index}>
-      <FormControl>
-        <FormControlLabel
-          sx={{ alignItems: 'start', top: '-2em', margin: 2, color: 'red' }}
-          label={t('formView:developmentArea')}
-          value={title ?? ''}
-          labelPlacement="start"
-          control={
-            <TextField data-cy={`${id}-development-area-${index}`} disabled id="title" rows={1} sx={{ width: 500 }} />
-          }
-        />
-      </FormControl>
+      <Typography variant="h4" data-cy={`${id}-development-area-${index}`}>{title ?? ''}</Typography>
       <div className="form-textarea">
         <label>{t(form === formKeys.EVALUATION_PROGRAMMES ? 'formView:actions' : 'formView:requiredActions')}</label>
         {actions}
