@@ -136,8 +136,10 @@ const ProgrammeYearlyView = () => {
   const studyprogrammeKey = programmeCode ?? ''
   const level = getProgrammeLevel(studyprogrammeKey)
 
-  const { nextDeadline } = useAppSelector(state => state.deadlines)
+  const { nextDeadline, draftYear } = useAppSelector(state => state.deadlines)
+
   const formDeadline = nextDeadline ? nextDeadline.find((d: Record<string, any>) => d.form === form) : null
+
   const user = useAppSelector(state => state.currentUser.data)
 
   const writeAccess = user.access[studyprogrammeKey]?.write || isAdmin(user)
@@ -172,10 +174,10 @@ const ProgrammeYearlyView = () => {
 
   useEffect(() => {
     if (!studyprogrammeKey || !programme) return
-    if (new Date(formDeadline?.date).getFullYear().toString() !== year || !writeAccess) {
-      dispatch(setViewOnly(true))
-    } else {
+    if (formDeadline.date && draftYear.year.toString() === year || !writeAccess) {
       dispatch(setViewOnly(false))
+    } else {
+      dispatch(setViewOnly(true))
     }
   }, [studyprogrammeKey, form, programme])
 
