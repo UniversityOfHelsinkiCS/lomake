@@ -13,10 +13,12 @@ import { sortedItems } from '../../util/common'
 import './Generic.scss'
 import { formKeys } from '../../../config/data'
 
-const Programme = ({ p, lang, selectedFaculties, form }) => {
+const Programme = ({ dataCy, p, lang, selectedFaculties, form }) => {
   return (
     <Fragment key={p.key}>
-      <span style={{ cursor: 'pointer' }}>{p.name[lang]}</span>
+      <span data-cy={dataCy} style={{ cursor: 'pointer' }}>
+        {p.name[lang]}
+      </span>
       {form &&
       form !== formKeys.EVALUATION_FACULTIES &&
       form !== formKeys.FACULTY_MONITORING &&
@@ -72,14 +74,14 @@ const ProgrammeList = ({ programmes, setPicked, picked }) => {
                 }
                 return (
                   programmes.chosen.includes(p) && (
-                    <p
-                      className="list-included"
-                      data-cy={`report-list-programme-${pKey}`}
-                      key={pKey}
-                      onClick={() => addToList(p)}
-                      role="presentation"
-                    >
-                      <Programme form={form} lang={lang} p={p} selectedFaculties={selectedFaculties} />
+                    <p className="list-included" key={pKey} onClick={() => addToList(p)} role="presentation">
+                      <Programme
+                        dataCy={`report-list-programme-${pKey}`}
+                        form={form}
+                        lang={lang}
+                        p={p}
+                        selectedFaculties={selectedFaculties}
+                      />
                     </p>
                   )
                 )
@@ -95,14 +97,14 @@ const ProgrammeList = ({ programmes, setPicked, picked }) => {
                 }
                 return (
                   !programmes.chosen.includes(p) && (
-                    <p
-                      className="list-excluded"
-                      data-cy={`report-list-programme-${pKey}`}
-                      key={pKey}
-                      onClick={() => addToList(p)}
-                      role="presentation"
-                    >
-                      <Programme form={form} lang={lang} p={p} selectedFaculties={selectedFaculties} />
+                    <p className="list-excluded" key={pKey} onClick={() => addToList(p)} role="presentation">
+                      <Programme
+                        dataCy={`report-list-programme-${pKey}`}
+                        form={form}
+                        lang={lang}
+                        p={p}
+                        selectedFaculties={selectedFaculties}
+                      />
                     </p>
                   )
                 )

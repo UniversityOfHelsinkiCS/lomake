@@ -51,27 +51,23 @@ const LevelFilter = ({ comparison }) => {
         onChange={handleChange}
       >
         <FormControlLabel
-          data-cy="allProgrammes-filter"
           value="allProgrammes"
-          control={<Radio />}
+          control={<Radio data-cy="allProgrammes-filter" />}
           label={<Typography variant="regularSmall">{t('allProgrammes')}</Typography>}
         />
         <FormControlLabel
-          data-cy="bachelor-filter"
           value="bachelor"
-          control={<Radio disabled={!levels.bachelor} />}
+          control={<Radio disabled={!levels.bachelor} data-cy="bachelor-filter" />}
           label={<Typography variant="regularSmall">{t('bachelor')}</Typography>}
         />
         <FormControlLabel
-          data-cy="master-filter"
           value="master"
-          control={<Radio disabled={!levels.master} />}
+          control={<Radio disabled={!levels.master} data-cy="master-filter" />}
           label={<Typography variant="regularSmall">{t('master')}</Typography>}
         />
         <FormControlLabel
-          data-cy="doctoral-filter"
           value="doctoral"
-          control={<Radio disabled={!levels.doctoral} />}
+          control={<Radio disabled={!levels.doctoral} data-cy="doctoral-filter" />}
           label={<Typography variant="regularSmall">{t('doctoral')}</Typography>}
         />
         <FormControlLabel

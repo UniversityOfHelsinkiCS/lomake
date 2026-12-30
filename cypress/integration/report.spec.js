@@ -81,7 +81,6 @@ describe('ReportPage tests', () => {
     cy.get('[data-cy=doctoral-school-filter]').should('not.exist')
 
     cy.get('[data-cy=doctoral-filter]').click()
-    cy.wait(1000)
     cy.get('[data-cy=doctoral-school-filter]').click()
     cy.get('[data-cy=doctoral-school-filter_sciences]')
       .contains('Doctoral school in natural sciences')
@@ -93,17 +92,17 @@ describe('ReportPage tests', () => {
     cy.get('[data-cy=report-list-programme-T922104]').should('not.exist')
   })
 
-  it.skip('Filtering works for companion programmes', () => {
+  it('Filtering works for companion programmes', () => {
     cy.login(adminUser)
     cy.request(`/api/cypress/createAnswers/${form}`)
     cy.visit('/yearly')
     cy.get('[data-cy=nav-report]').click()
     cy.get('[data-cy=companion-filter]').should('not.exist')
-    cy.get('[data-cy=doctoral-filter]').should('be.visible').click().click()
+    cy.get('[data-cy=doctoral-filter]').should('be.visible').click()
     cy.get('[data-cy=report-select-all-accordion]').click()
     cy.get('[data-cy=faculty-filter]').should('be.visible').click()
     cy.wait(1000)
-    cy.get('[data-cy=faculty-filter_H20]').should('be.visible').click()
+    cy.get('[data-cy=faculty-filter_H40]').should('be.visible').click()
     cy.get('[data-cy=faculty-filter]').should('be.visible').click({ force: true })
     cy.wait(3000)
 
@@ -120,7 +119,7 @@ describe('ReportPage tests', () => {
     cy.get('[data-cy=report-list-programme-MH40_003]').should('not.exist')
     cy.get('[data-cy=report-list-programme-T922105]').should('not.exist')
 
-    cy.get('[data-cy=master-filter').click()
+    cy.get('[data-cy=master-filter').click({ force: true })
     cy.get('[data-cy=report-list-programme-MH40_003]').should('be.visible')
   })
 })
