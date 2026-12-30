@@ -12,7 +12,9 @@ const ActionElement = ({ id, form, index }) => {
 
   return (
     <div key={index}>
-      <Typography variant="h4" data-cy={`${id}-development-area-${index}`}>{title ?? ''}</Typography>
+      <Typography variant="h4" data-cy={`${id}-development-area-${index}`}>
+        {title ?? ''}
+      </Typography>
       <div className="form-textarea">
         <label>{t(form === formKeys.EVALUATION_PROGRAMMES ? 'formView:actions' : 'formView:requiredActions')}</label>
         {actions}

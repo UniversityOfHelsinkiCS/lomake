@@ -164,7 +164,6 @@ const Actions = ({
                 <Box sx={getStyleForm('doctoral')} maxWidth={300}>
                   {t('doctoral')}
                 </Box>
-
               </Grid>
             )}
 
@@ -213,7 +212,7 @@ const Actions = ({
                     showSpecific={showSpecific}
                     showText={showText.doctoral}
                   />
-                  <Button  onClick={() => handleShowText('doctoral', !showText.doctoral)}>
+                  <Button onClick={() => handleShowText('doctoral', !showText.doctoral)}>
                     {showText?.level === 'doctoral' ? t('formView:hideAnswers') : t('formView:showAnswers')}
                   </Button>
                 </Box>
@@ -263,7 +262,7 @@ const Actions = ({
                               return (
                                 // eslint-disable-next-line react/no-array-index-key
                                 <Box minWidth={200} maxWidth={250} key={`${id}-${programmeKey}-${i}`}>
-                                  <Card variant="outlined" sx={{ marginRight:1, marginBottom: 1 }}>
+                                  <Card variant="outlined" sx={{ marginRight: 1, marginBottom: 1 }}>
                                     <CardContent>
                                       <Typography variant="light">{answer.title}</Typography>
                                       <Typography variant="lightSmall">{answer.content}</Typography>

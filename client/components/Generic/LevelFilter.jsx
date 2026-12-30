@@ -37,7 +37,11 @@ const LevelFilter = ({ comparison }) => {
   return (
     <FormControl component="fieldset">
       <FormLabel component="legend" id="comparison-label">
-        {<Typography variant="regularSmall">{comparison ? t('generic:compareLevel') : t('generic:levelFilter')}</Typography>}
+        {
+          <Typography variant="regularSmall">
+            {comparison ? t('generic:compareLevel') : t('generic:levelFilter')}
+          </Typography>
+        }
       </FormLabel>
       <RadioGroup
         aria-labelledby={`comparison-level-group`}
