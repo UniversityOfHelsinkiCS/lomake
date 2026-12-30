@@ -19,21 +19,21 @@ describe('SuperAdmin user tests', () => {
 
     // Try adding deadline for another draft year
     cy.get('[data-cy=draft-year-selector]').click()
-    cy.get(`[data-cy=draft-year-2026`).click()
+    cy.get(`[data-cy=draft-year-${defaultYears[0]}]`).click()
+
     cy.get('[data-cy=form-selector]').click()
     cy.get(`[data-cy=form-yearlyAssessment-10]`).click()
-    const day = new Date().getDate()
-    const dayString = day < 10 ? `00${day}` : `0${day}`
-    cy.get('.react-datepicker__input-container > input').click() // Open datepicker
+    cy.get('.react-datepicker__input-container > input').click() // Open datepicked
+    cy.get('.react-datepicker__navigation--next').click() // Go to next month
+    cy.get('.react-datepicker__day--014').click() // Select 14th day
 
-    cy.get(`.react-datepicker__day--${dayString}`).click() // take same day, tests will fail just once a year, if year not set
-    cy.get('[data-cy=updateDeadline]').click()
-    cy.get('[data-cy=previousDeadline-warning]').should('not.exist')
-
+    cy.get('[data-cy=updateDeadline]').click({ force: true }) // sometimes still behind the datepicker
+    cy.get('[data-cy=form-10-deadline]').contains('14.')
+  
     cy.get('[data-cy=draft-year-selector]').click()
     cy.get(`[data-cy=draft-year-${defaultYears[1]}]`).click()
     cy.get('[data-cy=updateDeadline]').should('be.disabled')
-    cy.get('[data-cy=previousDeadline-warning]')
+    cy.get('[data-cy=previousDeadline-warning]').should('exist')
   })
 
   it('Old text exist', () => {
