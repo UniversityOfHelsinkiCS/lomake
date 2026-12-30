@@ -174,7 +174,7 @@ const ProgrammeYearlyView = () => {
 
   useEffect(() => {
     if (!studyprogrammeKey || !programme) return
-    if (formDeadline.date && draftYear.year.toString() === year || !writeAccess) {
+    if (formDeadline.date && draftYear.year.toString() === year && writeAccess) {
       dispatch(setViewOnly(false))
     } else {
       dispatch(setViewOnly(true))
