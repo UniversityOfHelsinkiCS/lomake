@@ -15,7 +15,7 @@ import { Typography, Button, Box, Select, MenuItem, FormControl } from '@mui/mat
 const DeadlineSetting = () => {
   const { t } = useTranslation()
   const [newDate, setNewDate] = useState(null)
-  const [newDraftYear, setNewDraftYear] = useState(null)
+  const [newDraftYear, setNewDraftYear] = useState('')
   const [yearOptions, setYearOptions] = useState([])
   const [form, setForm] = useState(null)
   const [formDeadline, setFormDeadline] = useState(null)
@@ -91,7 +91,7 @@ const DeadlineSetting = () => {
     const acualDate = new Date(Date.UTC(newDate.getFullYear(), newDate.getMonth(), newDate.getDate()))
     dispatch(setDeadlineAndDraftYear({ deadline: acualDate.toISOString(), draftYear: newDraftYear, form }))
     setNewDate(null)
-    setNewDraftYear(null)
+    setNewDraftYear('')
     setForm(null)
     setFormDeadline(null)
   }
@@ -99,7 +99,7 @@ const DeadlineSetting = () => {
   const handleDelete = () => {
     dispatch(deleteDeadlineAndDraftYear({ form }))
     setNewDate(null)
-    setNewDraftYear(null)
+    setNewDraftYear('')
     setForm(null)
     setFormDeadline(null)
   }
@@ -121,7 +121,7 @@ const DeadlineSetting = () => {
             id="draft-year-selector"
             labelId="draft-year-label"
             onChange={e => setNewDraftYear(e.target.value)}
-            value={newDraftYear ?? ''}
+            value={newDraftYear}
           >
             {yearOptions.map(y => (
               <MenuItem data-cy={`draft-year-${y.value}`} key={y.key} value={y.value}>
