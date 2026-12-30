@@ -29,7 +29,7 @@ describe('SuperAdmin user tests', () => {
 
     cy.get('[data-cy=updateDeadline]').click({ force: true }) // sometimes still behind the datepicker
     cy.get('[data-cy=form-10-deadline]').contains('14.')
-  
+
     cy.get('[data-cy=draft-year-selector]').click()
     cy.get(`[data-cy=draft-year-${defaultYears[1]}]`).click()
     cy.get('[data-cy=updateDeadline]').should('be.disabled')
