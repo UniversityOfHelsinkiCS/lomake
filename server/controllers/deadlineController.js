@@ -2,7 +2,6 @@
 /* eslint-disable @typescript-eslint/await-thenable */
 import db from '../models/index.js'
 import logger from '../util/logger.js'
-import { getFormType } from '../util/common.js'
 import { createDraftAnswers, createFinalAnswers } from '../scripts/draftAndFinalAnswers.js'
 import Studyprogramme from '../models/studyprogramme.js'
 
@@ -14,19 +13,6 @@ const createOrUpdate = async (req, res) => {
   }
 
   try {
-    if ([1, 2, 4].includes(form)) {
-      // Unlock all programmes
-      const formType = getFormType(form)
-      const studyprogrammes = await Studyprogramme.findAll({})
-
-      await studyprogrammes.forEach(async programme => {
-        programme.lockedForms = { ...programme.lockedForms, [formType]: false }
-        await programme.save()
-      })
-
-      // await Studyprogramme.update({ lockedForms: { [formType]: false } }, { where: {} })
-    }
-
     // Create new or update old deadline
     const existingDeadlines = await db.deadline.findAll({ where: { form } })
     if (existingDeadlines.length === 0) {
@@ -37,8 +23,6 @@ const createOrUpdate = async (req, res) => {
     } else {
       existingDeadlines[0].date = deadline
       await existingDeadlines[0].save()
-      const allDeadlines = await db.deadline.findAll({})
-      return res.status(200).json({ deadline: allDeadlines })
     }
 
     // Create new or update old draft year
