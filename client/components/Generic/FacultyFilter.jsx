@@ -30,7 +30,8 @@ const FacultyFilter = ({ label }) => {
       return
     }
     const tempNewValue = value
-    if (value[0] === 'allFaculties') {
+
+    if (value[0] === 'allFaculties' && selectedFaculties.length > 0) {
       tempNewValue.shift()
     }
     if (tempNewValue.includes('allFaculties')) {
@@ -43,6 +44,7 @@ const FacultyFilter = ({ label }) => {
   const handleDelete = (_e, value) => {
     dispatch(setFaculty(selectedFaculties.filter(option => option !== value)))
   }
+
   const ITEM_HEIGHT = 48
   const ITEM_PADDING_TOP = 8
   const MenuProps = {
